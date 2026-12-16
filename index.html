@@ -4,15 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>Ofertas de programador</title>
     <style>
         :root {
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --accent: #3b82f6;
-            --border: #e2e8f0;
+            --bg: #f6f7fb;
+            --surface: #ffffff;
+            --surface-2: #f0f2f8;
+            --text: #161a2b;
+            --muted: #6b7290;
+            --border: #e4e7f1;
+            --shadow: 0 1px 2px rgba(22, 26, 43, .05), 0 8px 24px -12px rgba(22, 26, 43, .12);
+            --shadow-hover: 0 2px 4px rgba(22, 26, 43, .06), 0 18px 36px -14px rgba(22, 26, 43, .22);
+            --good: #16a34a;
+            --ok: #d97706;
+            --low: #94a3b8;
+            --radius: 18px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0d0f1a;
+                --surface: #161a2b;
+                --surface-2: #1d2238;
+                --text: #eceffd;
+                --muted: #8f97b8;
+                --border: #262c47;
+                --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
+                --shadow-hover: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 36px -14px rgba(0, 0, 0, .8);
+                --good: #4ade80;
+                --ok: #fbbf24;
+                --low: #64708f;
+            }
         }
 
         * {
@@ -21,330 +44,749 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
             background: var(--bg);
             color: var(--text);
-            padding: 2rem 1rem;
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
+        a {
+            color: inherit;
         }
 
-        header {
-            margin-bottom: 2rem;
+        button {
+            font: inherit;
+            color: inherit;
+        }
+
+        /* ---------- hero ---------- */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 3.5rem 1.25rem 4.5rem;
             text-align: center;
+            background:
+                radial-gradient(60rem 24rem at 15% -10%, #6366f155, transparent 60%),
+                radial-gradient(50rem 22rem at 90% 0%, #ec489944, transparent 60%),
+                radial-gradient(40rem 20rem at 50% 120%, #10b98133, transparent 60%),
+                var(--bg);
         }
 
-        header h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: .25rem;
+        .hero h1 {
+            font-size: clamp(1.9rem, 4.5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -.03em;
+            background: linear-gradient(120deg, #6366f1, #ec4899 55%, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
-        header p {
+        .hero p.sub {
             color: var(--muted);
+            margin-top: .5rem;
+            font-size: .98rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: .6rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .stat {
+            background: color-mix(in srgb, var(--surface) 80%, transparent);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: .4rem .95rem;
+            font-size: .85rem;
+            color: var(--muted);
+        }
+
+        .stat b {
+            color: var(--text);
             font-size: .95rem;
         }
 
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .5rem;
-            justify-content: center;
-            margin: 1.5rem 0 2rem;
+        /* ---------- barra ---------- */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            margin-top: -2rem;
+            padding: 0 1rem;
         }
 
-        .controls input,
-        .controls select {
-            padding: .55rem .9rem;
+        .toolbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: color-mix(in srgb, var(--surface) 88%, transparent);
+            backdrop-filter: blur(14px);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: .9rem;
-            background: #fff;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: .8rem;
+            display: flex;
+            flex-direction: column;
+            gap: .7rem;
+        }
+
+        .search {
+            position: relative;
+        }
+
+        .search svg {
+            position: absolute;
+            left: .9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--muted);
+        }
+
+        .search input {
+            width: 100%;
+            padding: .7rem 1rem .7rem 2.6rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
             color: var(--text);
+            font-size: .95rem;
+            outline: none;
         }
 
-        .controls input {
-            flex: 1 1 240px;
-            max-width: 320px;
+        .search input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px #6366f133;
         }
 
-        .controls select {
-            flex: 0 1 auto;
+        .pills {
+            display: flex;
+            gap: .45rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .pill {
+            --c: #6366f1;
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .38rem .8rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            cursor: pointer;
+            font-size: .83rem;
+            font-weight: 600;
+            transition: all .15s;
+        }
+
+        .pill .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--c);
+        }
+
+        .pill .n {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .pill:hover {
+            border-color: var(--c);
+        }
+
+        .pill.on {
+            background: color-mix(in srgb, var(--c) 14%, var(--surface));
+            border-color: var(--c);
+        }
+
+        .pill.toggle {
+            --c: #64748b;
+        }
+
+        .sep {
+            width: 1px;
+            height: 22px;
+            background: var(--border);
+            margin: 0 .25rem;
+        }
+
+        /* ---------- secciones ---------- */
+        main {
+            max-width: 1100px;
+            margin: 2rem auto 0;
+            padding: 0 1rem 3rem;
+        }
+
+        details.cat {
+            --c: #6366f1;
+            margin-bottom: 2rem;
+        }
+
+        details.cat>summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .4rem .2rem .9rem;
+            user-select: none;
+        }
+
+        details.cat>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .cat-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 1rem;
+            color: #fff;
+            background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #000));
+            box-shadow: 0 6px 16px -6px var(--c);
+        }
+
+        .cat-title {
+            font-size: 1.2rem;
+            font-weight: 750;
+            letter-spacing: -.01em;
+        }
+
+        .cat-meta {
+            color: var(--muted);
+            font-size: .83rem;
+        }
+
+        .cat-line {
+            flex: 1;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, color-mix(in srgb, var(--c) 45%, transparent), transparent);
+        }
+
+        .chev {
+            color: var(--muted);
+            transition: transform .2s;
+        }
+
+        details.cat[open] .chev {
+            transform: rotate(90deg);
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 1rem;
         }
 
+        /* ---------- tarjeta ---------- */
         .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.15rem;
+            --c: #6366f1;
+            position: relative;
             display: flex;
             flex-direction: column;
-            gap: .5rem;
-            transition: box-shadow .15s, transform .15s;
+            gap: .6rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.1rem 1.1rem .9rem;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform .18s, box-shadow .18s, border-color .18s;
+            animation: rise .35s ease both;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 40%, transparent));
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(18rem 8rem at 100% 0%, color-mix(in srgb, var(--c) 9%, transparent), transparent 70%);
         }
 
         .card:hover {
-            box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: color-mix(in srgb, var(--c) 50%, var(--border));
         }
 
-        .card h2 {
-            font-size: 1.05rem;
-            font-weight: 600;
-            line-height: 1.35;
+        .card.fav {
+            border-color: #f59e0b;
         }
 
-        .card h2 a {
-            color: var(--text);
+        .card.dim {
+            opacity: .5;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+        }
+
+        .row {
+            display: flex;
+            gap: .8rem;
+            align-items: flex-start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card h3 {
+            flex: 1;
+            font-size: 1.02rem;
+            font-weight: 650;
+            line-height: 1.3;
+        }
+
+        .card h3 a {
             text-decoration: none;
         }
 
-        .card h2 a:hover {
-            color: var(--accent);
-            text-decoration: underline;
+        .card h3 a:hover {
+            color: var(--c);
+        }
+
+        .ring {
+            --p: 0;
+            --rc: var(--low);
+            flex: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: conic-gradient(var(--rc) calc(var(--p) * 1%), var(--surface-2) 0);
+        }
+
+        .ring span {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--surface);
+            font-size: .8rem;
+            font-weight: 800;
+        }
+
+        .ring.good {
+            --rc: var(--good);
+        }
+
+        .ring.ok {
+            --rc: var(--ok);
         }
 
         .meta {
             color: var(--muted);
-            font-size: .85rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: .35rem .75rem;
+            font-size: .86rem;
+            position: relative;
+            z-index: 1;
         }
 
+        .meta b {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .badges,
         .tags {
             display: flex;
             flex-wrap: wrap;
             gap: .35rem;
-            margin-top: .25rem;
+            position: relative;
+            z-index: 1;
         }
 
-        .tag {
-            background: #eff6ff;
-            color: #1d4ed8;
-            font-size: .75rem;
-            font-weight: 500;
-            padding: .2rem .55rem;
+        .badge {
+            font-size: .7rem;
+            font-weight: 700;
+            padding: .18rem .55rem;
             border-radius: 999px;
-        }
-
-        .source {
-            font-size: .75rem;
+            background: var(--surface-2);
             color: var(--muted);
             text-transform: uppercase;
             letter-spacing: .03em;
-            margin-top: auto;
-            padding-top: .5rem;
         }
 
+        .badge.new {
+            background: #6366f1;
+            color: #fff;
+        }
+
+        .badge.junior {
+            background: #16a34a22;
+            color: var(--good);
+        }
+
+        .badge.senior {
+            background: #ef444422;
+            color: #ef4444;
+        }
+
+        .badge.remoto {
+            background: #8b5cf622;
+            color: #8b5cf6;
+        }
+
+        .badge.híbrido {
+            background: #f9731622;
+            color: #f97316;
+        }
+
+        .badge.presencial {
+            background: #0ea5e922;
+            color: #0ea5e9;
+        }
+
+        .warn {
+            font-size: .78rem;
+            color: #b45309;
+            background: #f59e0b1f;
+            border-radius: 10px;
+            padding: .3rem .6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .warn {
+                color: #fbbf24;
+            }
+        }
+
+        .tag {
+            font-size: .74rem;
+            padding: .16rem .55rem;
+            border-radius: 8px;
+            border: 0;
+            cursor: pointer;
+            background: color-mix(in srgb, var(--c) 12%, var(--surface));
+            color: color-mix(in srgb, var(--c) 75%, var(--text));
+            font-weight: 600;
+        }
+
+        .tag:hover {
+            background: color-mix(in srgb, var(--c) 24%, var(--surface));
+        }
+
+        .foot {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: .4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .open {
+            font-size: .8rem;
+            font-weight: 650;
+            color: var(--c);
+            text-decoration: none;
+        }
+
+        .open:hover {
+            text-decoration: underline;
+        }
+
+        .icon-btn {
+            border: 0;
+            background: none;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            color: var(--muted);
+            display: inline-grid;
+            place-items: center;
+            font-size: 1.05rem;
+        }
+
+        .icon-btn:hover {
+            background: var(--surface-2);
+        }
+
+        .icon-btn.on {
+            color: #f59e0b;
+        }
+
+        /* ---------- estados ---------- */
         .empty {
             text-align: center;
             color: var(--muted);
-            padding: 3rem 1rem;
-            grid-column: 1/-1;
+            padding: 4rem 1rem;
         }
 
+        .empty .big {
+            font-size: 2.5rem;
+        }
 
-        .stats { display:flex; gap:.5rem 1.25rem; justify-content:center; flex-wrap:wrap; margin-top:.5rem; font-size:.85rem; color:var(--muted); }
-        .stats b { color: var(--text); }
-        .controls label.chk { display:flex; align-items:center; gap:.35rem; font-size:.85rem; color:var(--muted); padding:.35rem .5rem; cursor:pointer; user-select:none; }
-        .card { position:relative; }
-        .card.fav { border-color:#f59e0b; box-shadow:0 0 0 1px #f59e0b33; }
-        .card.hidden-card { opacity:.5; }
-        .top { display:flex; gap:.6rem; align-items:flex-start; }
-        .top h2 { flex:1; }
-        .score { flex:none; min-width:2.6rem; text-align:center; font-weight:700; font-size:.85rem; padding:.25rem .45rem; border-radius:8px; background:#f1f5f9; color:#475569; }
-        .score.hi { background:#dcfce7; color:#166534; }
-        .score.mid { background:#fef9c3; color:#854d0e; }
-        .badges { display:flex; flex-wrap:wrap; gap:.3rem; }
-        .badge { font-size:.7rem; font-weight:600; padding:.15rem .5rem; border-radius:6px; background:#f1f5f9; color:#475569; }
-        .badge.junior { background:#dcfce7; color:#166534; }
-        .badge.senior { background:#fee2e2; color:#991b1b; }
-        .badge.new { background:#dbeafe; color:#1e40af; }
-        .badge.remoto { background:#ede9fe; color:#5b21b6; }
-        .badge.híbrido { background:#ffedd5; color:#9a3412; }
-        .tag { cursor:pointer; border:0; font-family:inherit; }
-        .tag:hover { background:#dbeafe; }
-        .actions { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:.5rem; }
-        .actions .source { margin:0; padding:0; }
-        .actions button { border:0; background:none; cursor:pointer; font-size:1.05rem; padding:.15rem .35rem; border-radius:6px; color:var(--muted); }
-        .actions button:hover { background:#f1f5f9; }
-        .actions button.on { color:#f59e0b; }
-        footer { text-align:center; color:var(--muted); font-size:.78rem; margin-top:2.5rem; }
-        footer a { color:var(--muted); }
+        .skeleton {
+            height: 150px;
+            border-radius: var(--radius);
+            background: linear-gradient(90deg, var(--surface), var(--surface-2), var(--surface));
+            background-size: 200% 100%;
+            animation: sh 1.2s infinite;
+        }
 
-        @media (max-width: 480px) {
-            header h1 {
-                font-size: 1.4rem;
+        @keyframes sh {
+            to {
+                background-position: -200% 0;
             }
+        }
 
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: .8rem;
+            padding: 0 1rem 3rem;
+        }
+
+        footer a,
+        footer button {
+            color: var(--muted);
+            background: none;
+            border: 0;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 520px) {
             .grid {
                 grid-template-columns: 1fr;
+            }
+
+            .sep {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <header>
-            <h1>Ofertas de programador</h1>
-            <p id="updated">Cargando…</p>
-            <div class="stats" id="stats"></div>
-        </header>
+    <section class="hero">
+        <h1>Ofertas de programador</h1>
+        <p class="sub" id="updated">Cargando…</p>
+        <div class="stats" id="stats"></div>
+    </section>
 
-        <div class="controls">
-            <input id="search" type="search" placeholder="Buscar por título, empresa o tag…">
-            <select id="source-filter"><option value="">Todas las fuentes</option></select>
-            <select id="modality-filter">
-                <option value="">Cualquier modalidad</option>
-                <option value="remoto">Remoto</option>
-                <option value="híbrido">Híbrido</option>
-                <option value="presencial">Presencial</option>
-                <option value="none">No indicada</option>
-            </select>
-            <select id="level-filter">
-                <option value="nosenior">Sin senior</option>
-                <option value="junior">Solo junior</option>
-                <option value="">Todos los niveles</option>
-            </select>
-            <select id="sort">
-                <option value="score">Mejor encaje</option>
-                <option value="new">Más recientes</option>
-                <option value="company">Empresa A-Z</option>
-            </select>
-            <label class="chk"><input type="checkbox" id="only-new"> Nuevas</label>
-            <label class="chk"><input type="checkbox" id="only-fav"> ★ Favoritas</label>
-            <label class="chk"><input type="checkbox" id="show-hidden"> Ver descartadas</label>
+    <div class="toolbar">
+        <div class="toolbar-inner">
+            <label class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                </svg>
+                <input id="search" type="search" placeholder="Buscar por título, empresa, ciudad o tecnología…"
+                    autocomplete="off">
+            </label>
+            <div class="pills" id="pills"></div>
         </div>
-
-        <div id="grid" class="grid"></div>
-        <footer>Ofertas de InfoJobs, LinkedIn, Indeed, Tecnoempleo, getManfred y
-            <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>. Orden por encaje con perfil junior Java/Angular.</footer>
     </div>
 
+    <main id="main">
+        <div class="grid">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Ordenadas por encaje con tu perfil (Java · Angular · TypeScript · Android, nivel junior).
+            Ofertas de InfoJobs, LinkedIn, Indeed, Tecnoempleo, getManfred y
+            <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>.</p>
+        <p id="hidden-note" style="margin-top:.5rem"></p>
+    </footer>
+
     <script>
-        let allOffers = [];
+        const SOURCES = {
+            linkedin: { name: 'LinkedIn', color: '#3b82f6', letter: 'in' },
+            infojobs: { name: 'InfoJobs', color: '#f97316', letter: 'IJ' },
+            indeed: { name: 'Indeed', color: '#8b5cf6', letter: 'In' },
+            tecnoempleo: { name: 'Tecnoempleo', color: '#10b981', letter: 'T' },
+            getmanfred: { name: 'getManfred', color: '#ec4899', letter: 'M' },
+            remoteok: { name: 'Remote OK', color: '#f59e0b', letter: 'R' }
+        };
+        const FALLBACK = { name: '', color: '#64748b', letter: '•' };
+        const srcOf = s => SOURCES[s] || { ...FALLBACK, name: s || 'Otras' };
+
         const $ = id => document.getElementById(id);
         const store = {
             get: k => { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch { return new Set(); } },
-            set: (k, set) => localStorage.setItem(k, JSON.stringify([...set]))
+            set: (k, v) => { try { localStorage.setItem(k, JSON.stringify([...v])); } catch { } }
         };
-        let favs = store.get('favs'), hidden = store.get('hidden');
-        const today = new Date().toISOString().slice(0, 10);
+        const state = { offers: [], src: '', remote: false, junior: false, fav: false, showHidden: false,
+            favs: store.get('favs'), hidden: store.get('hidden') };
+        const today = new Date().toLocaleDateString('sv-SE');
+
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
 
         async function load() {
             try {
                 const res = await fetch('ofertas.json', { cache: 'no-store' });
                 const data = await res.json();
-                allOffers = Array.isArray(data) ? data : (data.offers || []);
-                populateSources();
-                const updated = data.updated || data.generated_at;
-                $('updated').textContent = updated ? 'Actualizado: ' + new Date(updated).toLocaleString('es-ES') : 'Listo';
+                state.offers = (Array.isArray(data) ? data : (data.offers || [])).filter(o => o && o.url);
+                const upd = data.updated || data.generated_at;
+                $('updated').textContent = upd
+                    ? 'Actualizado el ' + new Date(upd).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' })
+                    : 'Listo';
                 render();
             } catch (e) {
-                $('grid').innerHTML = '<p class="empty">No se pudo cargar ofertas.json. Revisa que el cron haya hecho push.</p>';
+                $('main').innerHTML = '<div class="empty"><div class="big">⚠️</div><p>No se pudo cargar ofertas.json.<br>Revisa que el cron haya hecho push.</p></div>';
                 $('updated').textContent = 'Error de carga';
             }
         }
 
-        function populateSources() {
-            const sel = $('source-filter');
-            [...new Set(allOffers.map(o => o.source).filter(Boolean))].sort().forEach(s => {
-                const opt = document.createElement('option');
-                opt.value = s; opt.textContent = s;
-                sel.appendChild(opt);
-            });
+        function visibleBase() {
+            return state.offers.filter(o => state.showHidden || !state.hidden.has(o.url));
         }
 
-        const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
+        function renderPills() {
+            const base = visibleBase();
+            const counts = {};
+            base.forEach(o => counts[o.source] = (counts[o.source] || 0) + 1);
+            const order = Object.keys(SOURCES).filter(k => counts[k]).concat(Object.keys(counts).filter(k => !SOURCES[k]));
+            const pill = (key, label, color, n, on, attr) =>
+                `<button class="pill ${on ? 'on' : ''}" style="--c:${color}" ${attr}>${color ? `<span class="dot"></span>` : ''}${esc(label)}${n != null ? ` <span class="n">${n}</span>` : ''}</button>`;
+            $('pills').innerHTML =
+                pill('', 'Todas', '#6366f1', base.length, !state.src, 'data-src=""') +
+                order.map(k => pill(k, srcOf(k).name, srcOf(k).color, counts[k], state.src === k, `data-src="${esc(k)}"`)).join('') +
+                '<span class="sep"></span>' +
+                `<button class="pill toggle ${state.remote ? 'on' : ''}" data-t="remote">🏠 Remoto</button>` +
+                `<button class="pill toggle ${state.junior ? 'on' : ''}" data-t="junior">🌱 Junior</button>` +
+                `<button class="pill toggle ${state.fav ? 'on' : ''}" data-t="fav">★ Favoritas</button>`;
+        }
+
+        function card(o) {
+            const s = srcOf(o.source), sc = o.score || 0;
+            const cls = sc >= 65 ? 'good' : sc >= 40 ? 'ok' : '';
+            const fav = state.favs.has(o.url), hid = state.hidden.has(o.url);
+            const badges = [
+                o.added === today ? '<span class="badge new">Nueva</span>' : '',
+                o.level ? `<span class="badge ${esc(o.level)}">${esc(o.level)}</span>` : '',
+                o.modality ? `<span class="badge ${esc(o.modality)}">${esc(o.modality)}</span>` : ''
+            ].join('');
+            return `<article class="card ${fav ? 'fav' : ''} ${hid ? 'dim' : ''}" style="--c:${s.color}">
+                <div class="row">
+                    <h3><a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener noreferrer">${esc(o.title || 'Sin título')}</a></h3>
+                    ${o.score != null ? `<div class="ring ${cls}" style="--p:${Math.max(0, Math.min(100, sc))}" title="Encaje con tu perfil"><span>${sc}</span></div>` : ''}
+                </div>
+                <div class="meta">${o.company ? `<b>${esc(o.company)}</b>` : ''}${o.company && o.location ? ' · ' : ''}${esc(o.location || '')}</div>
+                ${badges ? `<div class="badges">${badges}</div>` : ''}
+                ${(o.missing && o.missing.length) ? `<div class="warn">⚠ Pide: ${o.missing.map(esc).join(', ')}</div>` : ''}
+                ${(o.tags && o.tags.length) ? `<div class="tags">${o.tags.map(t => `<button class="tag" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+                <div class="foot">
+                    <a class="open" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener noreferrer">Ver oferta →</a>
+                    <span>
+                        <button class="icon-btn ${fav ? 'on' : ''}" data-fav="${esc(o.url)}" title="Favorita">${fav ? '★' : '☆'}</button>
+                        <button class="icon-btn" data-hide="${esc(o.url)}" title="${hid ? 'Recuperar' : 'Descartar'}">${hid ? '↺' : '✕'}</button>
+                    </span>
+                </div>
+            </article>`;
+        }
 
         function render() {
+            renderPills();
             const q = $('search').value.toLowerCase().trim();
-            const src = $('source-filter').value, mod = $('modality-filter').value, lvl = $('level-filter').value;
-            const onlyNew = $('only-new').checked, onlyFav = $('only-fav').checked, showHidden = $('show-hidden').checked;
-
-            let list = allOffers.filter(o => {
-                if (src && o.source !== src) return false;
-                if (mod === 'none' ? o.modality : (mod && o.modality !== mod)) return false;
-                if (lvl === 'nosenior' && o.level === 'senior') return false;
-                if (lvl === 'junior' && o.level !== 'junior') return false;
-                if (onlyNew && o.added !== today) return false;
-                if (onlyFav && !favs.has(o.url)) return false;
-                if (!showHidden && hidden.has(o.url)) return false;
+            const list = visibleBase().filter(o => {
+                if (state.src && o.source !== state.src) return false;
+                if (state.remote && o.modality !== 'remoto') return false;
+                if (state.junior && o.level !== 'junior') return false;
+                if (state.fav && !state.favs.has(o.url)) return false;
                 if (!q) return true;
                 return [o.title, o.company, o.location, ...(o.tags || [])].join(' ').toLowerCase().includes(q);
             });
-            const sort = $('sort').value;
-            list.sort((a, b) => sort === 'new' ? (b.added || '').localeCompare(a.added || '') || (b.score || 0) - (a.score || 0)
-                : sort === 'company' ? (a.company || '~').localeCompare(b.company || '~')
-                : (b.score || 0) - (a.score || 0));
 
-            const nNew = allOffers.filter(o => o.added === today).length;
-            const nJr = allOffers.filter(o => o.level === 'junior').length;
-            const nRem = allOffers.filter(o => o.modality === 'remoto').length;
-            $('stats').innerHTML = `<span><b>${list.length}</b> mostradas de ${allOffers.length}</span><span><b>${nJr}</b> junior</span><span><b>${nRem}</b> remotas</span><span><b>${nNew}</b> nuevas hoy</span>`;
+            const all = state.offers;
+            $('stats').innerHTML =
+                `<span class="stat"><b>${all.length}</b> ofertas</span>` +
+                `<span class="stat"><b>${all.filter(o => o.level === 'junior').length}</b> junior</span>` +
+                `<span class="stat"><b>${all.filter(o => o.modality === 'remoto').length}</b> remotas</span>` +
+                `<span class="stat"><b>${all.filter(o => o.added === today).length}</b> nuevas hoy</span>`;
+
+            const nh = state.hidden.size;
+            $('hidden-note').innerHTML = nh
+                ? `<button id="toggle-hidden">${state.showHidden ? 'Ocultar' : 'Mostrar'} ${nh} descartada${nh > 1 ? 's' : ''}</button>` : '';
 
             if (!list.length) {
-                $('grid').innerHTML = '<p class="empty">No hay ofertas que coincidan con el filtro.</p>';
+                $('main').innerHTML = '<div class="empty"><div class="big">🔎</div><p>No hay ofertas con estos filtros.</p></div>';
                 return;
             }
-            $('grid').innerHTML = list.map(o => {
-                const sc = o.score || 0, cls = sc >= 60 ? 'hi' : sc >= 35 ? 'mid' : '';
-                const isFav = favs.has(o.url), isHid = hidden.has(o.url);
-                const badges = [
-                    o.added === today ? '<span class="badge new">Nueva</span>' : '',
-                    o.level ? `<span class="badge ${escapeHtml(o.level)}">${escapeHtml(o.level)}</span>` : '',
-                    o.modality ? `<span class="badge ${escapeHtml(o.modality)}">${escapeHtml(o.modality)}</span>` : ''
-                ].join('');
-                return `
-        <article class="card ${isFav ? 'fav' : ''} ${isHid ? 'hidden-card' : ''}">
-          <div class="top">
-            <h2><a href="${escapeHtml(safeUrl(o.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(o.title || 'Sin título')}</a></h2>
-            ${o.score != null ? `<span class="score ${cls}" title="Puntuación de encaje">${sc}</span>` : ''}
-          </div>
-          <div class="meta">
-            ${o.company ? `<span>${escapeHtml(o.company)}</span>` : ''}
-            ${o.location ? `<span>${escapeHtml(o.location)}</span>` : ''}
-          </div>
-          ${badges ? `<div class="badges">${badges}</div>` : ''}
-          ${(o.tags && o.tags.length) ? `<div class="tags">${o.tags.map(t => `<button class="tag" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('')}</div>` : ''}
-          <div class="actions">
-            <span class="source">${escapeHtml(o.source || 'desconocida')}</span>
-            <span>
-              <button class="${isFav ? 'on' : ''}" data-fav="${escapeHtml(o.url)}" title="Favorita">${isFav ? '★' : '☆'}</button>
-              <button data-hide="${escapeHtml(o.url)}" title="${isHid ? 'Recuperar' : 'Descartar'}">${isHid ? '↺' : '✕'}</button>
-            </span>
-          </div>
-        </article>`;
+            const groups = {};
+            list.forEach(o => (groups[o.source] = groups[o.source] || []).push(o));
+            const keys = Object.keys(SOURCES).filter(k => groups[k]).concat(Object.keys(groups).filter(k => !SOURCES[k]));
+            const openState = JSON.parse(sessionStorage.getItem('closed') || '[]');
+            $('main').innerHTML = keys.map(k => {
+                const items = groups[k].sort((a, b) => (b.score || 0) - (a.score || 0));
+                const s = srcOf(k), best = Math.max(...items.map(o => o.score || 0));
+                return `<details class="cat" data-k="${esc(k)}" style="--c:${s.color}" ${openState.includes(k) ? '' : 'open'}>
+                    <summary>
+                        <span class="cat-badge">${esc(s.letter)}</span>
+                        <span><span class="cat-title">${esc(s.name)}</span><br><span class="cat-meta">${items.length} oferta${items.length > 1 ? 's' : ''} · mejor encaje ${best}</span></span>
+                        <span class="cat-line"></span><span class="chev">▶</span>
+                    </summary>
+                    <div class="grid">${items.map(card).join('')}</div>
+                </details>`;
             }).join('');
         }
 
-        function escapeHtml(s) {
-            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        }
+        const toggle = (set, key, url) => { set.has(url) ? set.delete(url) : set.add(url); store.set(key, set); render(); };
 
-        function toggle(set, key, url) { set.has(url) ? set.delete(url) : set.add(url); store.set(key, set); render(); }
-
-        $('grid').addEventListener('click', e => {
+        document.addEventListener('click', e => {
             const b = e.target.closest('button'); if (!b) return;
-            if (b.dataset.tag) { $('search').value = b.dataset.tag; render(); }
-            else if (b.dataset.fav) toggle(favs, 'favs', b.dataset.fav);
-            else if (b.dataset.hide) toggle(hidden, 'hidden', b.dataset.hide);
+            if (b.dataset.src !== undefined) { state.src = state.src === b.dataset.src ? '' : b.dataset.src; render(); }
+            else if (b.dataset.t) { state[b.dataset.t] = !state[b.dataset.t]; render(); }
+            else if (b.dataset.tag) { $('search').value = b.dataset.tag; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            else if (b.dataset.fav) toggle(state.favs, 'favs', b.dataset.fav);
+            else if (b.dataset.hide) toggle(state.hidden, 'hidden', b.dataset.hide);
+            else if (b.id === 'toggle-hidden') { state.showHidden = !state.showHidden; render(); }
         });
-        ['search'].forEach(id => $(id).addEventListener('input', render));
-        ['source-filter', 'modality-filter', 'level-filter', 'sort', 'only-new', 'only-fav', 'show-hidden']
-            .forEach(id => $(id).addEventListener('change', render));
+        // recordar secciones plegadas durante la sesión
+        document.addEventListener('toggle', e => {
+            const d = e.target; if (!d.classList || !d.classList.contains('cat')) return;
+            const closed = new Set(JSON.parse(sessionStorage.getItem('closed') || '[]'));
+            d.open ? closed.delete(d.dataset.k) : closed.add(d.dataset.k);
+            sessionStorage.setItem('closed', JSON.stringify([...closed]));
+        }, true);
+        $('search').addEventListener('input', render);
         load();
     </script>
 </body>
