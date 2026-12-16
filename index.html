@@ -8,33 +8,37 @@
     <title>Ofertas de programador</title>
     <style>
         :root {
-            --bg: #f6f7fb;
-            --surface: #ffffff;
-            --surface-2: #f0f2f8;
-            --text: #161a2b;
-            --muted: #6b7290;
-            --border: #e4e7f1;
-            --shadow: 0 1px 2px rgba(22, 26, 43, .05), 0 8px 24px -12px rgba(22, 26, 43, .12);
-            --shadow-hover: 0 2px 4px rgba(22, 26, 43, .06), 0 18px 36px -14px rgba(22, 26, 43, .22);
-            --good: #16a34a;
-            --ok: #d97706;
-            --low: #94a3b8;
-            --radius: 18px;
+            --bg: #f7f5f1;
+            --surface: #fffefb;
+            --hover: #fbf9f4;
+            --chip: #efece5;
+            --text: #2b2926;
+            --muted: #7a756c;
+            --border: #e6e1d7;
+            --accent: #5b6f8a;
+            --good: #5d8a66;
+            --ok: #b58a3c;
+            --low: #a8a296;
+            --warn-bg: #f5ead6;
+            --warn-text: #8a6420;
+            --radius: 12px;
         }
 
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg: #0d0f1a;
-                --surface: #161a2b;
-                --surface-2: #1d2238;
-                --text: #eceffd;
-                --muted: #8f97b8;
-                --border: #262c47;
-                --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .6);
-                --shadow-hover: 0 2px 4px rgba(0, 0, 0, .35), 0 18px 36px -14px rgba(0, 0, 0, .8);
-                --good: #4ade80;
-                --ok: #fbbf24;
-                --low: #64708f;
+                --bg: #1c1b19;
+                --surface: #242321;
+                --hover: #292826;
+                --chip: #302e2b;
+                --text: #e9e6df;
+                --muted: #9a958a;
+                --border: #34322e;
+                --accent: #8fa3bf;
+                --good: #86b592;
+                --ok: #d1a85a;
+                --low: #6f6a60;
+                --warn-bg: #3a3225;
+                --warn-text: #d9b576;
             }
         }
 
@@ -44,20 +48,13 @@
             padding: 0;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
-            font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
-            line-height: 1.45;
+            line-height: 1.5;
+            font-size: 15px;
             -webkit-font-smoothing: antialiased;
-        }
-
-        a {
-            color: inherit;
         }
 
         button {
@@ -65,657 +62,436 @@
             color: inherit;
         }
 
-        /* ---------- hero ---------- */
-        .hero {
-            position: relative;
-            overflow: hidden;
-            padding: 3.5rem 1.25rem 4.5rem;
-            text-align: center;
-            background:
-                radial-gradient(60rem 24rem at 15% -10%, #6366f155, transparent 60%),
-                radial-gradient(50rem 22rem at 90% 0%, #ec489944, transparent 60%),
-                radial-gradient(40rem 20rem at 50% 120%, #10b98133, transparent 60%),
-                var(--bg);
+        .wrap {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1.1rem;
         }
 
-        .hero h1 {
-            font-size: clamp(1.9rem, 4.5vw, 3rem);
-            font-weight: 800;
-            letter-spacing: -.03em;
-            background: linear-gradient(120deg, #6366f1, #ec4899 55%, #f59e0b);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+        /* ---------- cabecera ---------- */
+        header {
+            padding: 2.5rem 0 1.25rem;
         }
 
-        .hero p.sub {
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -.01em;
+        }
+
+        .sub {
             color: var(--muted);
-            margin-top: .5rem;
-            font-size: .98rem;
+            font-size: .9rem;
+            margin-top: .2rem;
         }
 
         .stats {
-            display: flex;
-            gap: .6rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 1.5rem;
-        }
-
-        .stat {
-            background: color-mix(in srgb, var(--surface) 80%, transparent);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: .4rem .95rem;
-            font-size: .85rem;
             color: var(--muted);
+            font-size: .88rem;
+            margin-top: .6rem;
         }
 
-        .stat b {
+        .stats b {
             color: var(--text);
-            font-size: .95rem;
+            font-weight: 600;
         }
 
-        /* ---------- barra ---------- */
-        .toolbar {
+        /* ---------- filtros ---------- */
+        .filters {
             position: sticky;
             top: 0;
-            z-index: 10;
-            margin-top: -2rem;
-            padding: 0 1rem;
-        }
-
-        .toolbar-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            background: color-mix(in srgb, var(--surface) 88%, transparent);
-            backdrop-filter: blur(14px);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            box-shadow: var(--shadow);
-            padding: .8rem;
-            display: flex;
-            flex-direction: column;
-            gap: .7rem;
-        }
-
-        .search {
-            position: relative;
-        }
-
-        .search svg {
-            position: absolute;
-            left: .9rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 18px;
-            height: 18px;
-            color: var(--muted);
+            z-index: 5;
+            background: var(--bg);
+            padding: .6rem 0 .9rem;
+            border-bottom: 1px solid var(--border);
         }
 
         .search input {
             width: 100%;
-            padding: .7rem 1rem .7rem 2.6rem;
-            border-radius: 12px;
+            padding: .65rem .9rem;
+            border-radius: var(--radius);
             border: 1px solid var(--border);
-            background: var(--surface-2);
+            background: var(--surface);
             color: var(--text);
-            font-size: .95rem;
+            font: inherit;
             outline: none;
         }
 
+        .search input::placeholder {
+            color: var(--muted);
+        }
+
         .search input:focus {
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px #6366f133;
+            border-color: var(--accent);
         }
 
         .pills {
             display: flex;
-            gap: .45rem;
             flex-wrap: wrap;
-            align-items: center;
+            gap: .4rem;
+            margin-top: .65rem;
         }
 
         .pill {
-            --c: #6366f1;
+            --c: var(--accent);
             display: inline-flex;
             align-items: center;
-            gap: .45rem;
-            padding: .38rem .8rem;
+            gap: .4rem;
+            padding: .28rem .7rem;
             border-radius: 999px;
             border: 1px solid var(--border);
-            background: var(--surface);
+            background: transparent;
+            color: var(--muted);
             cursor: pointer;
             font-size: .83rem;
-            font-weight: 600;
-            transition: all .15s;
-        }
-
-        .pill .dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--c);
-        }
-
-        .pill .n {
-            color: var(--muted);
-            font-weight: 500;
         }
 
         .pill:hover {
-            border-color: var(--c);
+            background: var(--chip);
         }
 
         .pill.on {
-            background: color-mix(in srgb, var(--c) 14%, var(--surface));
+            background: var(--chip);
+            color: var(--text);
             border-color: var(--c);
         }
 
-        .pill.toggle {
-            --c: #64748b;
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--c);
+            flex: none;
         }
 
         .sep {
             width: 1px;
-            height: 22px;
             background: var(--border);
-            margin: 0 .25rem;
+            margin: .2rem .3rem;
         }
 
-        /* ---------- secciones ---------- */
+        /* ---------- lista ---------- */
         main {
-            max-width: 1100px;
-            margin: 2rem auto 0;
-            padding: 0 1rem 3rem;
+            padding: 1rem 0 2rem;
         }
 
-        details.cat {
-            --c: #6366f1;
-            margin-bottom: 2rem;
-        }
-
-        details.cat>summary {
-            list-style: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: .75rem;
-            padding: .4rem .2rem .9rem;
-            user-select: none;
-        }
-
-        details.cat>summary::-webkit-details-marker {
-            display: none;
-        }
-
-        .cat-badge {
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
+        .offer {
+            --c: var(--accent);
             display: grid;
-            place-items: center;
-            font-weight: 800;
-            font-size: 1rem;
-            color: #fff;
-            background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #000));
-            box-shadow: 0 6px 16px -6px var(--c);
-        }
-
-        .cat-title {
-            font-size: 1.2rem;
-            font-weight: 750;
-            letter-spacing: -.01em;
-        }
-
-        .cat-meta {
-            color: var(--muted);
-            font-size: .83rem;
-        }
-
-        .cat-line {
-            flex: 1;
-            height: 2px;
-            border-radius: 2px;
-            background: linear-gradient(90deg, color-mix(in srgb, var(--c) 45%, transparent), transparent);
-        }
-
-        .chev {
-            color: var(--muted);
-            transition: transform .2s;
-        }
-
-        details.cat[open] .chev {
-            transform: rotate(90deg);
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1rem;
-        }
-
-        /* ---------- tarjeta ---------- */
-        .card {
-            --c: #6366f1;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            gap: .6rem;
+            grid-template-columns: 2.9rem 1fr auto;
+            gap: .9rem;
+            align-items: start;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 1.1rem 1.1rem .9rem;
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            transition: transform .18s, box-shadow .18s, border-color .18s;
-            animation: rise .35s ease both;
+            padding: 1rem 1.1rem;
+            margin-bottom: .65rem;
+            transition: background .15s, border-color .15s;
         }
 
-        .card::before {
-            content: "";
-            position: absolute;
-            inset: 0 0 auto 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 40%, transparent));
+        .offer:hover {
+            background: var(--hover);
+            border-color: color-mix(in srgb, var(--c) 40%, var(--border));
         }
 
-        .card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: radial-gradient(18rem 8rem at 100% 0%, color-mix(in srgb, var(--c) 9%, transparent), transparent 70%);
+        .offer.fav {
+            border-left: 3px solid var(--ok);
         }
 
-        .card:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-hover);
-            border-color: color-mix(in srgb, var(--c) 50%, var(--border));
+        .offer.dim {
+            opacity: .55;
         }
 
-        .card.fav {
-            border-color: #f59e0b;
+        .score {
+            text-align: center;
+            padding-top: .1rem;
         }
 
-        .card.dim {
-            opacity: .5;
+        .score .n {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--low);
+            font-variant-numeric: tabular-nums;
         }
 
-        @keyframes rise {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
+        .score.good .n {
+            color: var(--good);
         }
 
-        .row {
-            display: flex;
-            gap: .8rem;
-            align-items: flex-start;
-            position: relative;
-            z-index: 1;
+        .score.ok .n {
+            color: var(--ok);
         }
 
-        .card h3 {
-            flex: 1;
+        .score .l {
+            font-size: .62rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .body {
+            min-width: 0;
+        }
+
+        .title {
             font-size: 1.02rem;
-            font-weight: 650;
-            line-height: 1.3;
-        }
-
-        .card h3 a {
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--text);
             text-decoration: none;
         }
 
-        .card h3 a:hover {
-            color: var(--c);
-        }
-
-        .ring {
-            --p: 0;
-            --rc: var(--low);
-            flex: none;
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            background: conic-gradient(var(--rc) calc(var(--p) * 1%), var(--surface-2) 0);
-        }
-
-        .ring span {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            background: var(--surface);
-            font-size: .8rem;
-            font-weight: 800;
-        }
-
-        .ring.good {
-            --rc: var(--good);
-        }
-
-        .ring.ok {
-            --rc: var(--ok);
+        .title:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         .meta {
             color: var(--muted);
-            font-size: .86rem;
-            position: relative;
-            z-index: 1;
+            font-size: .88rem;
+            margin-top: .1rem;
         }
 
         .meta b {
             color: var(--text);
-            font-weight: 600;
+            font-weight: 500;
         }
 
-        .badges,
-        .tags {
+        .chips {
             display: flex;
             flex-wrap: wrap;
             gap: .35rem;
-            position: relative;
-            z-index: 1;
+            margin-top: .55rem;
+            align-items: center;
         }
 
-        .badge {
-            font-size: .7rem;
-            font-weight: 700;
-            padding: .18rem .55rem;
-            border-radius: 999px;
-            background: var(--surface-2);
+        .chip {
+            font-size: .75rem;
+            padding: .12rem .55rem;
+            border-radius: 6px;
+            background: var(--chip);
             color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: .03em;
+            border: 0;
         }
 
-        .badge.new {
-            background: #6366f1;
-            color: #fff;
+        button.chip {
+            cursor: pointer;
         }
 
-        .badge.junior {
-            background: #16a34a22;
+        button.chip:hover {
+            color: var(--text);
+        }
+
+        .chip.junior {
+            background: color-mix(in srgb, var(--good) 18%, transparent);
             color: var(--good);
         }
 
-        .badge.senior {
-            background: #ef444422;
-            color: #ef4444;
+        .chip.senior {
+            background: color-mix(in srgb, #b5574a 18%, transparent);
+            color: #b5574a;
         }
 
-        .badge.remoto {
-            background: #8b5cf622;
-            color: #8b5cf6;
+        .chip.new {
+            background: color-mix(in srgb, var(--accent) 20%, transparent);
+            color: var(--accent);
         }
 
-        .badge.híbrido {
-            background: #f9731622;
-            color: #f97316;
-        }
-
-        .badge.presencial {
-            background: #0ea5e922;
-            color: #0ea5e9;
+        .chip.mod {
+            color: var(--text);
         }
 
         .warn {
-            font-size: .78rem;
-            color: #b45309;
-            background: #f59e0b1f;
-            border-radius: 10px;
-            padding: .3rem .6rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .warn {
-                color: #fbbf24;
-            }
-        }
-
-        .tag {
-            font-size: .74rem;
-            padding: .16rem .55rem;
-            border-radius: 8px;
-            border: 0;
-            cursor: pointer;
-            background: color-mix(in srgb, var(--c) 12%, var(--surface));
-            color: color-mix(in srgb, var(--c) 75%, var(--text));
-            font-weight: 600;
-        }
-
-        .tag:hover {
-            background: color-mix(in srgb, var(--c) 24%, var(--surface));
-        }
-
-        .foot {
-            margin-top: auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: .4rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .open {
             font-size: .8rem;
-            font-weight: 650;
-            color: var(--c);
-            text-decoration: none;
+            color: var(--warn-text);
+            background: var(--warn-bg);
+            border-radius: 8px;
+            padding: .25rem .6rem;
+            margin-top: .55rem;
+            display: inline-block;
         }
 
-        .open:hover {
-            text-decoration: underline;
+        .side {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: .5rem;
+        }
+
+        .src {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .78rem;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .actions {
+            display: flex;
+            gap: .1rem;
         }
 
         .icon-btn {
             border: 0;
             background: none;
             cursor: pointer;
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
             color: var(--muted);
-            display: inline-grid;
-            place-items: center;
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
 
         .icon-btn:hover {
-            background: var(--surface-2);
+            background: var(--chip);
+            color: var(--text);
         }
 
         .icon-btn.on {
-            color: #f59e0b;
+            color: var(--ok);
         }
 
-        /* ---------- estados ---------- */
         .empty {
             text-align: center;
             color: var(--muted);
-            padding: 4rem 1rem;
-        }
-
-        .empty .big {
-            font-size: 2.5rem;
-        }
-
-        .skeleton {
-            height: 150px;
-            border-radius: var(--radius);
-            background: linear-gradient(90deg, var(--surface), var(--surface-2), var(--surface));
-            background-size: 200% 100%;
-            animation: sh 1.2s infinite;
-        }
-
-        @keyframes sh {
-            to {
-                background-position: -200% 0;
-            }
+            padding: 3rem 1rem;
         }
 
         footer {
-            text-align: center;
             color: var(--muted);
             font-size: .8rem;
-            padding: 0 1rem 3rem;
+            padding: 0 0 3rem;
+            text-align: center;
         }
 
         footer a,
         footer button {
-            color: var(--muted);
+            color: inherit;
             background: none;
             border: 0;
             cursor: pointer;
             text-decoration: underline;
+            font-size: inherit;
         }
 
-        @media (max-width: 520px) {
-            .grid {
-                grid-template-columns: 1fr;
+        @media (max-width: 560px) {
+            .offer {
+                grid-template-columns: 2.4rem 1fr;
             }
 
-            .sep {
-                display: none;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation: none !important;
-                transition: none !important;
+            .side {
+                grid-column: 2;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
             }
         }
     </style>
 </head>
 
 <body>
-    <section class="hero">
-        <h1>Ofertas de programador</h1>
-        <p class="sub" id="updated">Cargando…</p>
-        <div class="stats" id="stats"></div>
-    </section>
+    <div class="wrap">
+        <header>
+            <h1>Ofertas de programador</h1>
+            <p class="sub" id="updated">Cargando…</p>
+            <p class="stats" id="stats"></p>
+        </header>
 
-    <div class="toolbar">
-        <div class="toolbar-inner">
-            <label class="search">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="m20 20-3.5-3.5" />
-                </svg>
-                <input id="search" type="search" placeholder="Buscar por título, empresa, ciudad o tecnología…"
-                    autocomplete="off">
-            </label>
+        <div class="filters">
+            <div class="search"><input id="search" type="search" placeholder="Buscar por título, empresa, ciudad o tecnología…" autocomplete="off"></div>
             <div class="pills" id="pills"></div>
         </div>
+
+        <main id="main"></main>
+
+        <footer>
+            <p>Ordenadas por encaje con tu perfil. Fuentes: InfoJobs, LinkedIn, Indeed, Tecnoempleo, getManfred y
+                <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>.</p>
+            <p id="hidden-note" style="margin-top:.4rem"></p>
+        </footer>
     </div>
 
-    <main id="main">
-        <div class="grid">
-            <div class="skeleton"></div>
-            <div class="skeleton"></div>
-            <div class="skeleton"></div>
-        </div>
-    </main>
-
-    <footer>
-        <p>Ordenadas por encaje con tu perfil (Java · Angular · TypeScript · Android, nivel junior).
-            Ofertas de InfoJobs, LinkedIn, Indeed, Tecnoempleo, getManfred y
-            <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>.</p>
-        <p id="hidden-note" style="margin-top:.5rem"></p>
-    </footer>
-
     <script>
+        // colores apagados, solo para distinguir la fuente
         const SOURCES = {
-            linkedin: { name: 'LinkedIn', color: '#3b82f6', letter: 'in' },
-            infojobs: { name: 'InfoJobs', color: '#f97316', letter: 'IJ' },
-            indeed: { name: 'Indeed', color: '#8b5cf6', letter: 'In' },
-            tecnoempleo: { name: 'Tecnoempleo', color: '#10b981', letter: 'T' },
-            getmanfred: { name: 'getManfred', color: '#ec4899', letter: 'M' },
-            remoteok: { name: 'Remote OK', color: '#f59e0b', letter: 'R' }
+            linkedin: { name: 'LinkedIn', color: '#5b7fa8' },
+            infojobs: { name: 'InfoJobs', color: '#c98a52' },
+            indeed: { name: 'Indeed', color: '#8a78ab' },
+            tecnoempleo: { name: 'Tecnoempleo', color: '#6a9a7b' },
+            getmanfred: { name: 'getManfred', color: '#b97a8d' },
+            remoteok: { name: 'Remote OK', color: '#b39a4e' }
         };
-        const FALLBACK = { name: '', color: '#64748b', letter: '•' };
-        const srcOf = s => SOURCES[s] || { ...FALLBACK, name: s || 'Otras' };
+        const srcOf = s => SOURCES[s] || { name: s || 'Otras', color: '#8a8578' };
 
         const $ = id => document.getElementById(id);
         const store = {
-            get: k => { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch { return new Set(); } },
-            set: (k, v) => { try { localStorage.setItem(k, JSON.stringify([...v])); } catch { } }
+            get: k => { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch (e) { return new Set(); } },
+            set: (k, v) => { try { localStorage.setItem(k, JSON.stringify([...v])); } catch (e) { } }
         };
         const state = { offers: [], src: '', remote: false, junior: false, fav: false, showHidden: false,
             favs: store.get('favs'), hidden: store.get('hidden') };
         const today = new Date().toLocaleDateString('sv-SE');
 
-        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
 
         async function load() {
             try {
                 const res = await fetch('ofertas.json', { cache: 'no-store' });
                 const data = await res.json();
-                state.offers = (Array.isArray(data) ? data : (data.offers || [])).filter(o => o && o.url);
+                state.offers = (Array.isArray(data) ? data : (data.offers || [])).filter(o => o && o.url)
+                    .sort((a, b) => (b.score || 0) - (a.score || 0));
                 const upd = data.updated || data.generated_at;
                 $('updated').textContent = upd
-                    ? 'Actualizado el ' + new Date(upd).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' })
-                    : 'Listo';
+                    ? 'Actualizado el ' + new Date(upd).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' }) : '';
                 render();
             } catch (e) {
-                $('main').innerHTML = '<div class="empty"><div class="big">⚠️</div><p>No se pudo cargar ofertas.json.<br>Revisa que el cron haya hecho push.</p></div>';
+                $('main').innerHTML = '<div class="empty">No se pudo cargar ofertas.json. Revisa que el cron haya hecho push.</div>';
                 $('updated').textContent = 'Error de carga';
             }
         }
 
-        function visibleBase() {
-            return state.offers.filter(o => state.showHidden || !state.hidden.has(o.url));
-        }
+        const base = () => state.offers.filter(o => state.showHidden || !state.hidden.has(o.url));
 
         function renderPills() {
-            const base = visibleBase();
             const counts = {};
-            base.forEach(o => counts[o.source] = (counts[o.source] || 0) + 1);
-            const order = Object.keys(SOURCES).filter(k => counts[k]).concat(Object.keys(counts).filter(k => !SOURCES[k]));
-            const pill = (key, label, color, n, on, attr) =>
-                `<button class="pill ${on ? 'on' : ''}" style="--c:${color}" ${attr}>${color ? `<span class="dot"></span>` : ''}${esc(label)}${n != null ? ` <span class="n">${n}</span>` : ''}</button>`;
+            base().forEach(o => counts[o.source] = (counts[o.source] || 0) + 1);
+            const keys = Object.keys(SOURCES).filter(k => counts[k]).concat(Object.keys(counts).filter(k => !SOURCES[k]));
+            const pill = (label, n, color, on, attr) =>
+                `<button class="pill ${on ? 'on' : ''}" ${color ? `style="--c:${color}"` : ''} ${attr}>${color ? '<span class="dot"></span>' : ''}${esc(label)}${n != null ? ' ' + n : ''}</button>`;
             $('pills').innerHTML =
-                pill('', 'Todas', '#6366f1', base.length, !state.src, 'data-src=""') +
-                order.map(k => pill(k, srcOf(k).name, srcOf(k).color, counts[k], state.src === k, `data-src="${esc(k)}"`)).join('') +
+                pill('Todas', base().length, null, !state.src, 'data-src=""') +
+                keys.map(k => pill(srcOf(k).name, counts[k], srcOf(k).color, state.src === k, `data-src="${esc(k)}"`)).join('') +
                 '<span class="sep"></span>' +
-                `<button class="pill toggle ${state.remote ? 'on' : ''}" data-t="remote">🏠 Remoto</button>` +
-                `<button class="pill toggle ${state.junior ? 'on' : ''}" data-t="junior">🌱 Junior</button>` +
-                `<button class="pill toggle ${state.fav ? 'on' : ''}" data-t="fav">★ Favoritas</button>`;
+                pill('Remoto', null, null, state.remote, 'data-t="remote"') +
+                pill('Junior', null, null, state.junior, 'data-t="junior"') +
+                pill('★ Favoritas', null, null, state.fav, 'data-t="fav"');
         }
 
-        function card(o) {
+        function row(o) {
             const s = srcOf(o.source), sc = o.score || 0;
             const cls = sc >= 65 ? 'good' : sc >= 40 ? 'ok' : '';
             const fav = state.favs.has(o.url), hid = state.hidden.has(o.url);
-            const badges = [
-                o.added === today ? '<span class="badge new">Nueva</span>' : '',
-                o.level ? `<span class="badge ${esc(o.level)}">${esc(o.level)}</span>` : '',
-                o.modality ? `<span class="badge ${esc(o.modality)}">${esc(o.modality)}</span>` : ''
+            const chips = [
+                o.added === today ? '<span class="chip new">Nueva</span>' : '',
+                o.level ? `<span class="chip ${esc(o.level)}">${esc(o.level)}</span>` : '',
+                o.modality ? `<span class="chip mod">${esc(o.modality)}</span>` : '',
+                ...(o.tags || []).map(t => `<button class="chip" data-tag="${esc(t)}">${esc(t)}</button>`)
             ].join('');
-            return `<article class="card ${fav ? 'fav' : ''} ${hid ? 'dim' : ''}" style="--c:${s.color}">
-                <div class="row">
-                    <h3><a href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener noreferrer">${esc(o.title || 'Sin título')}</a></h3>
-                    ${o.score != null ? `<div class="ring ${cls}" style="--p:${Math.max(0, Math.min(100, sc))}" title="Encaje con tu perfil"><span>${sc}</span></div>` : ''}
+            return `<article class="offer ${fav ? 'fav' : ''} ${hid ? 'dim' : ''}" style="--c:${s.color}">
+                <div class="score ${cls}" title="Encaje con tu perfil"><span class="n">${o.score != null ? sc : '·'}</span><span class="l">encaje</span></div>
+                <div class="body">
+                    <a class="title" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener noreferrer">${esc(o.title || 'Sin título')}</a>
+                    <div class="meta">${o.company ? `<b>${esc(o.company)}</b>` : ''}${o.company && o.location ? ' · ' : ''}${esc(o.location || '')}</div>
+                    <div class="chips">${chips}</div>
+                    ${(o.missing && o.missing.length) ? `<div class="warn">Pide algo que no tienes: ${o.missing.map(esc).join(', ')}</div>` : ''}
                 </div>
-                <div class="meta">${o.company ? `<b>${esc(o.company)}</b>` : ''}${o.company && o.location ? ' · ' : ''}${esc(o.location || '')}</div>
-                ${badges ? `<div class="badges">${badges}</div>` : ''}
-                ${(o.missing && o.missing.length) ? `<div class="warn">⚠ Pide: ${o.missing.map(esc).join(', ')}</div>` : ''}
-                ${(o.tags && o.tags.length) ? `<div class="tags">${o.tags.map(t => `<button class="tag" data-tag="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
-                <div class="foot">
-                    <a class="open" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener noreferrer">Ver oferta →</a>
-                    <span>
+                <div class="side">
+                    <span class="src"><span class="dot" style="--c:${s.color}"></span>${esc(s.name)}</span>
+                    <span class="actions">
                         <button class="icon-btn ${fav ? 'on' : ''}" data-fav="${esc(o.url)}" title="Favorita">${fav ? '★' : '☆'}</button>
                         <button class="icon-btn" data-hide="${esc(o.url)}" title="${hid ? 'Recuperar' : 'Descartar'}">${hid ? '↺' : '✕'}</button>
                     </span>
@@ -726,46 +502,18 @@
         function render() {
             renderPills();
             const q = $('search').value.toLowerCase().trim();
-            const list = visibleBase().filter(o => {
+            const list = base().filter(o => {
                 if (state.src && o.source !== state.src) return false;
                 if (state.remote && o.modality !== 'remoto') return false;
                 if (state.junior && o.level !== 'junior') return false;
                 if (state.fav && !state.favs.has(o.url)) return false;
-                if (!q) return true;
-                return [o.title, o.company, o.location, ...(o.tags || [])].join(' ').toLowerCase().includes(q);
+                return !q || [o.title, o.company, o.location, ...(o.tags || [])].join(' ').toLowerCase().includes(q);
             });
-
             const all = state.offers;
-            $('stats').innerHTML =
-                `<span class="stat"><b>${all.length}</b> ofertas</span>` +
-                `<span class="stat"><b>${all.filter(o => o.level === 'junior').length}</b> junior</span>` +
-                `<span class="stat"><b>${all.filter(o => o.modality === 'remoto').length}</b> remotas</span>` +
-                `<span class="stat"><b>${all.filter(o => o.added === today).length}</b> nuevas hoy</span>`;
-
+            $('stats').innerHTML = `<b>${all.length}</b> ofertas · <b>${all.filter(o => o.level === 'junior').length}</b> junior · <b>${all.filter(o => o.modality === 'remoto').length}</b> remotas · <b>${all.filter(o => o.added === today).length}</b> nuevas hoy`;
             const nh = state.hidden.size;
-            $('hidden-note').innerHTML = nh
-                ? `<button id="toggle-hidden">${state.showHidden ? 'Ocultar' : 'Mostrar'} ${nh} descartada${nh > 1 ? 's' : ''}</button>` : '';
-
-            if (!list.length) {
-                $('main').innerHTML = '<div class="empty"><div class="big">🔎</div><p>No hay ofertas con estos filtros.</p></div>';
-                return;
-            }
-            const groups = {};
-            list.forEach(o => (groups[o.source] = groups[o.source] || []).push(o));
-            const keys = Object.keys(SOURCES).filter(k => groups[k]).concat(Object.keys(groups).filter(k => !SOURCES[k]));
-            const openState = JSON.parse(sessionStorage.getItem('closed') || '[]');
-            $('main').innerHTML = keys.map(k => {
-                const items = groups[k].sort((a, b) => (b.score || 0) - (a.score || 0));
-                const s = srcOf(k), best = Math.max(...items.map(o => o.score || 0));
-                return `<details class="cat" data-k="${esc(k)}" style="--c:${s.color}" ${openState.includes(k) ? '' : 'open'}>
-                    <summary>
-                        <span class="cat-badge">${esc(s.letter)}</span>
-                        <span><span class="cat-title">${esc(s.name)}</span><br><span class="cat-meta">${items.length} oferta${items.length > 1 ? 's' : ''} · mejor encaje ${best}</span></span>
-                        <span class="cat-line"></span><span class="chev">▶</span>
-                    </summary>
-                    <div class="grid">${items.map(card).join('')}</div>
-                </details>`;
-            }).join('');
+            $('hidden-note').innerHTML = nh ? `<button id="toggle-hidden">${state.showHidden ? 'Ocultar' : 'Mostrar'} ${nh} descartada${nh > 1 ? 's' : ''}</button>` : '';
+            $('main').innerHTML = list.length ? list.map(row).join('') : '<div class="empty">No hay ofertas con estos filtros.</div>';
         }
 
         const toggle = (set, key, url) => { set.has(url) ? set.delete(url) : set.add(url); store.set(key, set); render(); };
@@ -779,13 +527,6 @@
             else if (b.dataset.hide) toggle(state.hidden, 'hidden', b.dataset.hide);
             else if (b.id === 'toggle-hidden') { state.showHidden = !state.showHidden; render(); }
         });
-        // recordar secciones plegadas durante la sesión
-        document.addEventListener('toggle', e => {
-            const d = e.target; if (!d.classList || !d.classList.contains('cat')) return;
-            const closed = new Set(JSON.parse(sessionStorage.getItem('closed') || '[]'));
-            d.open ? closed.delete(d.dataset.k) : closed.add(d.dataset.k);
-            sessionStorage.setItem('closed', JSON.stringify([...closed]));
-        }, true);
         $('search').addEventListener('input', render);
         load();
     </script>
