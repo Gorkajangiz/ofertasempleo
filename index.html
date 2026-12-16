@@ -154,6 +154,35 @@
             grid-column: 1/-1;
         }
 
+
+        .stats { display:flex; gap:.5rem 1.25rem; justify-content:center; flex-wrap:wrap; margin-top:.5rem; font-size:.85rem; color:var(--muted); }
+        .stats b { color: var(--text); }
+        .controls label.chk { display:flex; align-items:center; gap:.35rem; font-size:.85rem; color:var(--muted); padding:.35rem .5rem; cursor:pointer; user-select:none; }
+        .card { position:relative; }
+        .card.fav { border-color:#f59e0b; box-shadow:0 0 0 1px #f59e0b33; }
+        .card.hidden-card { opacity:.5; }
+        .top { display:flex; gap:.6rem; align-items:flex-start; }
+        .top h2 { flex:1; }
+        .score { flex:none; min-width:2.6rem; text-align:center; font-weight:700; font-size:.85rem; padding:.25rem .45rem; border-radius:8px; background:#f1f5f9; color:#475569; }
+        .score.hi { background:#dcfce7; color:#166534; }
+        .score.mid { background:#fef9c3; color:#854d0e; }
+        .badges { display:flex; flex-wrap:wrap; gap:.3rem; }
+        .badge { font-size:.7rem; font-weight:600; padding:.15rem .5rem; border-radius:6px; background:#f1f5f9; color:#475569; }
+        .badge.junior { background:#dcfce7; color:#166534; }
+        .badge.senior { background:#fee2e2; color:#991b1b; }
+        .badge.new { background:#dbeafe; color:#1e40af; }
+        .badge.remoto { background:#ede9fe; color:#5b21b6; }
+        .badge.híbrido { background:#ffedd5; color:#9a3412; }
+        .tag { cursor:pointer; border:0; font-family:inherit; }
+        .tag:hover { background:#dbeafe; }
+        .actions { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:.5rem; }
+        .actions .source { margin:0; padding:0; }
+        .actions button { border:0; background:none; cursor:pointer; font-size:1.05rem; padding:.15rem .35rem; border-radius:6px; color:var(--muted); }
+        .actions button:hover { background:#f1f5f9; }
+        .actions button.on { color:#f59e0b; }
+        footer { text-align:center; color:var(--muted); font-size:.78rem; margin-top:2.5rem; }
+        footer a { color:var(--muted); }
+
         @media (max-width: 480px) {
             header h1 {
                 font-size: 1.4rem;
@@ -171,20 +200,47 @@
         <header>
             <h1>Ofertas de programador</h1>
             <p id="updated">Cargando…</p>
+            <div class="stats" id="stats"></div>
         </header>
 
         <div class="controls">
             <input id="search" type="search" placeholder="Buscar por título, empresa o tag…">
-            <select id="source-filter">
-                <option value="">Todas las fuentes</option>
+            <select id="source-filter"><option value="">Todas las fuentes</option></select>
+            <select id="modality-filter">
+                <option value="">Cualquier modalidad</option>
+                <option value="remoto">Remoto</option>
+                <option value="híbrido">Híbrido</option>
+                <option value="presencial">Presencial</option>
             </select>
+            <select id="level-filter">
+                <option value="nosenior">Sin senior</option>
+                <option value="junior">Solo junior</option>
+                <option value="">Todos los niveles</option>
+            </select>
+            <select id="sort">
+                <option value="score">Mejor encaje</option>
+                <option value="new">Más recientes</option>
+                <option value="company">Empresa A-Z</option>
+            </select>
+            <label class="chk"><input type="checkbox" id="only-new"> Nuevas</label>
+            <label class="chk"><input type="checkbox" id="only-fav"> ★ Favoritas</label>
+            <label class="chk"><input type="checkbox" id="show-hidden"> Ver descartadas</label>
         </div>
 
         <div id="grid" class="grid"></div>
+        <footer>Ofertas de InfoJobs, LinkedIn, Indeed, Tecnoempleo, getManfred y
+            <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>. Orden por encaje con perfil junior Java/Angular.</footer>
     </div>
 
     <script>
         let allOffers = [];
+        const $ = id => document.getElementById(id);
+        const store = {
+            get: k => { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch { return new Set(); } },
+            set: (k, set) => localStorage.setItem(k, JSON.stringify([...set]))
+        };
+        let favs = store.get('favs'), hidden = store.get('hidden');
+        const today = new Date().toISOString().slice(0, 10);
 
         async function load() {
             try {
@@ -192,65 +248,102 @@
                 const data = await res.json();
                 allOffers = Array.isArray(data) ? data : (data.offers || []);
                 populateSources();
-                render();
                 const updated = data.updated || data.generated_at;
-                document.getElementById('updated').textContent =
-                    updated ? 'Actualizado: ' + new Date(updated).toLocaleString('es-ES') : 'Listo';
+                $('updated').textContent = updated ? 'Actualizado: ' + new Date(updated).toLocaleString('es-ES') : 'Listo';
+                render();
             } catch (e) {
-                document.getElementById('grid').innerHTML =
-                    '<p class="empty">No se pudo cargar ofertas.json. Revisa que el cron haya hecho push.</p>';
-                document.getElementById('updated').textContent = 'Error de carga';
+                $('grid').innerHTML = '<p class="empty">No se pudo cargar ofertas.json. Revisa que el cron haya hecho push.</p>';
+                $('updated').textContent = 'Error de carga';
             }
         }
 
         function populateSources() {
-            const sel = document.getElementById('source-filter');
-            const sources = [...new Set(allOffers.map(o => o.source).filter(Boolean))].sort();
-            sources.forEach(s => {
+            const sel = $('source-filter');
+            [...new Set(allOffers.map(o => o.source).filter(Boolean))].sort().forEach(s => {
                 const opt = document.createElement('option');
                 opt.value = s; opt.textContent = s;
                 sel.appendChild(opt);
             });
         }
 
+        const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
+
         function render() {
-            const q = document.getElementById('search').value.toLowerCase().trim();
-            const src = document.getElementById('source-filter').value;
-            const grid = document.getElementById('grid');
+            const q = $('search').value.toLowerCase().trim();
+            const src = $('source-filter').value, mod = $('modality-filter').value, lvl = $('level-filter').value;
+            const onlyNew = $('only-new').checked, onlyFav = $('only-fav').checked, showHidden = $('show-hidden').checked;
 
-            const filtered = allOffers.filter(o => {
+            let list = allOffers.filter(o => {
                 if (src && o.source !== src) return false;
+                if (mod && o.modality !== mod) return false;
+                if (lvl === 'nosenior' && o.level === 'senior') return false;
+                if (lvl === 'junior' && o.level !== 'junior') return false;
+                if (onlyNew && o.added !== today) return false;
+                if (onlyFav && !favs.has(o.url)) return false;
+                if (!showHidden && hidden.has(o.url)) return false;
                 if (!q) return true;
-                const hay = [o.title, o.company, ...(o.tags || [])].join(' ').toLowerCase();
-                return hay.includes(q);
+                return [o.title, o.company, o.location, ...(o.tags || [])].join(' ').toLowerCase().includes(q);
             });
+            const sort = $('sort').value;
+            list.sort((a, b) => sort === 'new' ? (b.added || '').localeCompare(a.added || '') || (b.score || 0) - (a.score || 0)
+                : sort === 'company' ? (a.company || '~').localeCompare(b.company || '~')
+                : (b.score || 0) - (a.score || 0));
 
-            if (!filtered.length) {
-                grid.innerHTML = '<p class="empty">No hay ofertas que coincidan con el filtro.</p>';
+            const nNew = allOffers.filter(o => o.added === today).length;
+            const nJr = allOffers.filter(o => o.level === 'junior').length;
+            const nRem = allOffers.filter(o => o.modality === 'remoto').length;
+            $('stats').innerHTML = `<span><b>${list.length}</b> mostradas de ${allOffers.length}</span><span><b>${nJr}</b> junior</span><span><b>${nRem}</b> remotas</span><span><b>${nNew}</b> nuevas hoy</span>`;
+
+            if (!list.length) {
+                $('grid').innerHTML = '<p class="empty">No hay ofertas que coincidan con el filtro.</p>';
                 return;
             }
-
-            grid.innerHTML = filtered.map(o => `
-        <article class="card">
-          <h2><a href="${o.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(o.title || 'Sin título')}</a></h2>
+            $('grid').innerHTML = list.map(o => {
+                const sc = o.score || 0, cls = sc >= 60 ? 'hi' : sc >= 35 ? 'mid' : '';
+                const isFav = favs.has(o.url), isHid = hidden.has(o.url);
+                const badges = [
+                    o.added === today ? '<span class="badge new">Nueva</span>' : '',
+                    o.level ? `<span class="badge ${escapeHtml(o.level)}">${escapeHtml(o.level)}</span>` : '',
+                    o.modality ? `<span class="badge ${escapeHtml(o.modality)}">${escapeHtml(o.modality)}</span>` : ''
+                ].join('');
+                return `
+        <article class="card ${isFav ? 'fav' : ''} ${isHid ? 'hidden-card' : ''}">
+          <div class="top">
+            <h2><a href="${escapeHtml(safeUrl(o.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(o.title || 'Sin título')}</a></h2>
+            ${o.score != null ? `<span class="score ${cls}" title="Puntuación de encaje">${sc}</span>` : ''}
+          </div>
           <div class="meta">
             ${o.company ? `<span>${escapeHtml(o.company)}</span>` : ''}
             ${o.location ? `<span>${escapeHtml(o.location)}</span>` : ''}
           </div>
-          ${(o.tags && o.tags.length) ? `<div class="tags">${o.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
-          <span class="source">${escapeHtml(o.source || 'desconocida')}</span>
-        </article>
-      `).join('');
+          ${badges ? `<div class="badges">${badges}</div>` : ''}
+          ${(o.tags && o.tags.length) ? `<div class="tags">${o.tags.map(t => `<button class="tag" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join('')}</div>` : ''}
+          <div class="actions">
+            <span class="source">${escapeHtml(o.source || 'desconocida')}</span>
+            <span>
+              <button class="${isFav ? 'on' : ''}" data-fav="${escapeHtml(o.url)}" title="Favorita">${isFav ? '★' : '☆'}</button>
+              <button data-hide="${escapeHtml(o.url)}" title="${isHid ? 'Recuperar' : 'Descartar'}">${isHid ? '↺' : '✕'}</button>
+            </span>
+          </div>
+        </article>`;
+            }).join('');
         }
 
         function escapeHtml(s) {
-            return String(s).replace(/[&<>"']/g, c => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[c]));
+            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
-        document.getElementById('search').addEventListener('input', render);
-        document.getElementById('source-filter').addEventListener('change', render);
+        function toggle(set, key, url) { set.has(url) ? set.delete(url) : set.add(url); store.set(key, set); render(); }
+
+        $('grid').addEventListener('click', e => {
+            const b = e.target.closest('button'); if (!b) return;
+            if (b.dataset.tag) { $('search').value = b.dataset.tag; render(); }
+            else if (b.dataset.fav) toggle(favs, 'favs', b.dataset.fav);
+            else if (b.dataset.hide) toggle(hidden, 'hidden', b.dataset.hide);
+        });
+        ['search'].forEach(id => $(id).addEventListener('input', render));
+        ['source-filter', 'modality-filter', 'level-filter', 'sort', 'only-new', 'only-fav', 'show-hidden']
+            .forEach(id => $(id).addEventListener('change', render));
         load();
     </script>
 </body>
