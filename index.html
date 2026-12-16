@@ -211,6 +211,7 @@
                 <option value="remoto">Remoto</option>
                 <option value="híbrido">Híbrido</option>
                 <option value="presencial">Presencial</option>
+                <option value="none">No indicada</option>
             </select>
             <select id="level-filter">
                 <option value="nosenior">Sin senior</option>
@@ -275,7 +276,7 @@
 
             let list = allOffers.filter(o => {
                 if (src && o.source !== src) return false;
-                if (mod && o.modality !== mod) return false;
+                if (mod === 'none' ? o.modality : (mod && o.modality !== mod)) return false;
                 if (lvl === 'nosenior' && o.level === 'senior') return false;
                 if (lvl === 'junior' && o.level !== 'junior') return false;
                 if (onlyNew && o.added !== today) return false;
