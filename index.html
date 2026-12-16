@@ -4,42 +4,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="light">
     <title>Ofertas de programador</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23dbe7fb'/%3E%3Cpath d='M26 20 14 32l12 12M38 20l12 12-12 12' fill='none' stroke='%235b86d6' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <style>
         :root {
-            --bg: #f7f5f1;
-            --surface: #fffefb;
-            --hover: #fbf9f4;
-            --chip: #efece5;
-            --text: #2b2926;
-            --muted: #7a756c;
-            --border: #e6e1d7;
-            --accent: #5b6f8a;
-            --good: #5d8a66;
-            --ok: #b58a3c;
-            --low: #a8a296;
-            --warn-bg: #f5ead6;
-            --warn-text: #8a6420;
-            --radius: 12px;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #1c1b19;
-                --surface: #242321;
-                --hover: #292826;
-                --chip: #302e2b;
-                --text: #e9e6df;
-                --muted: #9a958a;
-                --border: #34322e;
-                --accent: #8fa3bf;
-                --good: #86b592;
-                --ok: #d1a85a;
-                --low: #6f6a60;
-                --warn-bg: #3a3225;
-                --warn-text: #d9b576;
-            }
+            --bg: #fbfcfe;
+            --surface: #ffffff;
+            --chip: #f3f5fa;
+            --text: #2f3747;
+            --muted: #8a94a8;
+            --border: #edf0f6;
+            --accent: #6f9fe0;
+            --good: #6fc19a;
+            --ok: #eab96a;
+            --low: #c6cedb;
+            --good-text: #3f9068;
+            --ok-text: #b98532;
+            --shadow: 0 1px 2px rgba(60, 80, 120, .04), 0 12px 32px -16px rgba(60, 80, 120, .14);
+            --shadow-hover: 0 2px 4px rgba(60, 80, 120, .05), 0 20px 40px -16px rgba(60, 80, 120, .22);
+            --radius: 22px;
         }
 
         * {
@@ -63,32 +48,33 @@
         }
 
         .wrap {
-            max-width: 800px;
+            max-width: 1360px;
             margin: 0 auto;
-            padding: 0 1.1rem;
+            padding: 0 1.5rem;
         }
 
         /* ---------- cabecera ---------- */
         header {
-            padding: 2.5rem 0 1.25rem;
+            padding: 3rem 0 1.5rem;
+            text-align: center;
         }
 
         h1 {
-            font-size: 1.5rem;
-            font-weight: 600;
+            font-size: 1.75rem;
+            font-weight: 500;
             letter-spacing: -.01em;
         }
 
         .sub {
             color: var(--muted);
-            font-size: .9rem;
-            margin-top: .2rem;
+            font-size: .92rem;
+            margin-top: .3rem;
         }
 
         .stats {
             color: var(--muted);
-            font-size: .88rem;
-            margin-top: .6rem;
+            font-size: .9rem;
+            margin-top: .7rem;
         }
 
         .stats b {
@@ -99,19 +85,24 @@
         /* ---------- filtros ---------- */
         .filters {
             position: sticky;
-            top: 0;
+            top: .75rem;
             z-index: 5;
-            background: var(--bg);
-            padding: .6rem 0 .9rem;
-            border-bottom: 1px solid var(--border);
+            max-width: 920px;
+            margin: 0 auto 1.75rem;
+            background: rgba(255, 255, 255, .92);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            box-shadow: var(--shadow);
+            padding: .8rem;
         }
 
         .search input {
             width: 100%;
-            padding: .65rem .9rem;
-            border-radius: var(--radius);
+            padding: .7rem 1.1rem;
+            border-radius: 18px;
             border: 1px solid var(--border);
-            background: var(--surface);
+            background: var(--chip);
             color: var(--text);
             font: inherit;
             outline: none;
@@ -122,14 +113,16 @@
         }
 
         .search input:focus {
+            background: #fff;
             border-color: var(--accent);
         }
 
         .pills {
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: .4rem;
-            margin-top: .65rem;
+            margin-top: .7rem;
         }
 
         .pill {
@@ -137,13 +130,14 @@
             display: inline-flex;
             align-items: center;
             gap: .4rem;
-            padding: .28rem .7rem;
+            padding: .3rem .8rem;
             border-radius: 999px;
             border: 1px solid var(--border);
-            background: transparent;
+            background: #fff;
             color: var(--muted);
             cursor: pointer;
             font-size: .83rem;
+            transition: background .15s, border-color .15s;
         }
 
         .pill:hover {
@@ -151,9 +145,9 @@
         }
 
         .pill.on {
-            background: var(--chip);
+            background: color-mix(in srgb, var(--c) 14%, #fff);
+            border-color: color-mix(in srgb, var(--c) 55%, #fff);
             color: var(--text);
-            border-color: var(--c);
         }
 
         .dot {
@@ -170,72 +164,50 @@
             margin: .2rem .3rem;
         }
 
-        /* ---------- lista ---------- */
+        /* ---------- cuadrícula ---------- */
         main {
-            padding: 1rem 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 1.1rem;
+            padding-bottom: 2.5rem;
         }
 
-        .offer {
+        .card {
             --c: var(--accent);
-            display: grid;
-            grid-template-columns: 2.9rem 1fr auto;
-            gap: .9rem;
-            align-items: start;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: .65rem;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 1rem 1.1rem;
-            margin-bottom: .65rem;
-            transition: background .15s, border-color .15s;
+            padding: 1.2rem 1.25rem 1rem;
+            box-shadow: var(--shadow);
+            transition: transform .2s, box-shadow .2s;
         }
 
-        .offer:hover {
-            background: var(--hover);
-            border-color: color-mix(in srgb, var(--c) 40%, var(--border));
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
         }
 
-        .offer.fav {
-            border-left: 3px solid var(--ok);
+        .card.fav {
+            border-color: color-mix(in srgb, var(--ok) 60%, #fff);
         }
 
-        .offer.dim {
-            opacity: .55;
+        .card.dim {
+            opacity: .5;
         }
 
-        .score {
-            text-align: center;
-            padding-top: .1rem;
+        .top {
+            display: flex;
+            gap: .9rem;
+            align-items: flex-start;
         }
 
-        .score .n {
-            display: block;
-            font-size: 1.25rem;
-            font-weight: 600;
-            line-height: 1.1;
-            color: var(--low);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .score.good .n {
-            color: var(--good);
-        }
-
-        .score.ok .n {
-            color: var(--ok);
-        }
-
-        .score .l {
-            font-size: .62rem;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: .05em;
-        }
-
-        .body {
-            min-width: 0;
-        }
-
+        /* enlace extendido: toda la tarjeta es el enlace */
         .title {
+            flex: 1;
             font-size: 1.02rem;
             font-weight: 600;
             line-height: 1.35;
@@ -243,15 +215,66 @@
             text-decoration: none;
         }
 
-        .title:hover {
-            text-decoration: underline;
-            text-underline-offset: 3px;
+        .title::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius);
+        }
+
+        .title:focus-visible {
+            outline: none;
+        }
+
+        .title:focus-visible::after {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .ring {
+            --p: 0;
+            --rc: var(--low);
+            flex: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: conic-gradient(var(--rc) calc(var(--p) * 1%), var(--chip) 0);
+        }
+
+        .ring span {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fff;
+            display: grid;
+            place-items: center;
+            font-size: .85rem;
+            font-weight: 650;
+            font-variant-numeric: tabular-nums;
+            color: var(--muted);
+        }
+
+        .ring.good {
+            --rc: var(--good);
+        }
+
+        .ring.good span {
+            color: var(--good-text);
+        }
+
+        .ring.ok {
+            --rc: var(--ok);
+        }
+
+        .ring.ok span {
+            color: var(--ok-text);
         }
 
         .meta {
             color: var(--muted);
             font-size: .88rem;
-            margin-top: .1rem;
         }
 
         .meta b {
@@ -263,14 +286,13 @@
             display: flex;
             flex-wrap: wrap;
             gap: .35rem;
-            margin-top: .55rem;
             align-items: center;
         }
 
         .chip {
             font-size: .75rem;
-            padding: .12rem .55rem;
-            border-radius: 6px;
+            padding: .15rem .6rem;
+            border-radius: 999px;
             background: var(--chip);
             color: var(--muted);
             border: 0;
@@ -278,55 +300,60 @@
 
         button.chip {
             cursor: pointer;
+            position: relative;
+            z-index: 1;
         }
 
         button.chip:hover {
+            background: #e8ecf5;
             color: var(--text);
         }
 
         .chip.junior {
-            background: color-mix(in srgb, var(--good) 18%, transparent);
-            color: var(--good);
+            background: #e6f5ed;
+            color: var(--good-text);
         }
 
         .chip.senior {
-            background: color-mix(in srgb, #b5574a 18%, transparent);
+            background: #fbe9e6;
             color: #b5574a;
         }
 
         .chip.new {
-            background: color-mix(in srgb, var(--accent) 20%, transparent);
-            color: var(--accent);
+            background: #e3edfc;
+            color: #4f7bc4;
         }
 
         .chip.mod {
-            color: var(--text);
+            background: #eeeafa;
+            color: #7260ad;
         }
 
         .warn {
             font-size: .8rem;
-            color: var(--warn-text);
-            background: var(--warn-bg);
-            border-radius: 8px;
-            padding: .25rem .6rem;
-            margin-top: .55rem;
-            display: inline-block;
+            color: var(--ok-text);
+            background: #fdf3e1;
+            border-radius: 12px;
+            padding: .3rem .7rem;
         }
 
-        .side {
+        .foot {
+            margin-top: auto;
             display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: .5rem;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: .35rem;
         }
 
         .src {
             display: inline-flex;
             align-items: center;
-            gap: .4rem;
-            font-size: .78rem;
-            color: var(--muted);
-            white-space: nowrap;
+            font-size: .76rem;
+            font-weight: 500;
+            padding: .18rem .65rem;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--c) 14%, #fff);
+            color: color-mix(in srgb, var(--c) 65%, #2f3747);
         }
 
         .actions {
@@ -335,14 +362,16 @@
         }
 
         .icon-btn {
+            position: relative;
+            z-index: 1;
             border: 0;
             background: none;
             cursor: pointer;
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
             color: var(--muted);
-            font-size: 1rem;
+            font-size: 1.05rem;
         }
 
         .icon-btn:hover {
@@ -355,6 +384,7 @@
         }
 
         .empty {
+            grid-column: 1 / -1;
             text-align: center;
             color: var(--muted);
             padding: 3rem 1rem;
@@ -363,7 +393,7 @@
         footer {
             color: var(--muted);
             font-size: .8rem;
-            padding: 0 0 3rem;
+            padding: 0 1rem 3rem;
             text-align: center;
         }
 
@@ -377,16 +407,19 @@
             font-size: inherit;
         }
 
-        @media (max-width: 560px) {
-            .offer {
-                grid-template-columns: 2.4rem 1fr;
+        @media (max-width: 480px) {
+            .wrap {
+                padding: 0 .9rem;
             }
 
-            .side {
-                grid-column: 2;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
             }
         }
     </style>
@@ -415,16 +448,16 @@
     </div>
 
     <script>
-        // colores apagados, solo para distinguir la fuente
+        // tonos pastel, solo para distinguir la fuente
         const SOURCES = {
-            linkedin: { name: 'LinkedIn', color: '#5b7fa8' },
-            infojobs: { name: 'InfoJobs', color: '#c98a52' },
-            indeed: { name: 'Indeed', color: '#8a78ab' },
-            tecnoempleo: { name: 'Tecnoempleo', color: '#6a9a7b' },
-            getmanfred: { name: 'getManfred', color: '#b97a8d' },
-            remoteok: { name: 'Remote OK', color: '#b39a4e' }
+            linkedin: { name: 'LinkedIn', color: '#6f9fe0' },
+            infojobs: { name: 'InfoJobs', color: '#f0a672' },
+            indeed: { name: 'Indeed', color: '#a994dd' },
+            tecnoempleo: { name: 'Tecnoempleo', color: '#78c4a0' },
+            getmanfred: { name: 'getManfred', color: '#e59ab4' },
+            remoteok: { name: 'Remote OK', color: '#e3c06b' }
         };
-        const srcOf = s => SOURCES[s] || { name: s || 'Otras', color: '#8a8578' };
+        const srcOf = s => SOURCES[s] || { name: s || 'Otras', color: '#9aa5b8' };
 
         const $ = id => document.getElementById(id);
         const store = {
@@ -471,7 +504,7 @@
                 pill('★ Favoritas', null, null, state.fav, 'data-t="fav"');
         }
 
-        function row(o) {
+        function card(o) {
             const s = srcOf(o.source), sc = o.score || 0;
             const cls = sc >= 65 ? 'good' : sc >= 40 ? 'ok' : '';
             const fav = state.favs.has(o.url), hid = state.hidden.has(o.url);
@@ -481,16 +514,16 @@
                 o.modality ? `<span class="chip mod">${esc(o.modality)}</span>` : '',
                 ...(o.tags || []).map(t => `<button class="chip" data-tag="${esc(t)}">${esc(t)}</button>`)
             ].join('');
-            return `<article class="offer ${fav ? 'fav' : ''} ${hid ? 'dim' : ''}" style="--c:${s.color}">
-                <div class="score ${cls}" title="Encaje con tu perfil"><span class="n">${o.score != null ? sc : '·'}</span><span class="l">encaje</span></div>
-                <div class="body">
+            return `<article class="card ${fav ? 'fav' : ''} ${hid ? 'dim' : ''}" style="--c:${s.color}">
+                <div class="top">
                     <a class="title" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener noreferrer">${esc(o.title || 'Sin título')}</a>
-                    <div class="meta">${o.company ? `<b>${esc(o.company)}</b>` : ''}${o.company && o.location ? ' · ' : ''}${esc(o.location || '')}</div>
-                    <div class="chips">${chips}</div>
-                    ${(o.missing && o.missing.length) ? `<div class="warn">Pide algo que no tienes: ${o.missing.map(esc).join(', ')}</div>` : ''}
+                    ${o.score != null ? `<div class="ring ${cls}" style="--p:${Math.max(0, Math.min(100, sc))}" title="Encaje con tu perfil"><span>${sc}</span></div>` : ''}
                 </div>
-                <div class="side">
-                    <span class="src"><span class="dot" style="--c:${s.color}"></span>${esc(s.name)}</span>
+                <div class="meta">${o.company ? `<b>${esc(o.company)}</b>` : ''}${o.company && o.location ? ' · ' : ''}${esc(o.location || '')}</div>
+                <div class="chips">${chips}</div>
+                ${(o.missing && o.missing.length) ? `<div class="warn">Pide algo que no tienes: ${o.missing.map(esc).join(', ')}</div>` : ''}
+                <div class="foot">
+                    <span class="src">${esc(s.name)}</span>
                     <span class="actions">
                         <button class="icon-btn ${fav ? 'on' : ''}" data-fav="${esc(o.url)}" title="Favorita">${fav ? '★' : '☆'}</button>
                         <button class="icon-btn" data-hide="${esc(o.url)}" title="${hid ? 'Recuperar' : 'Descartar'}">${hid ? '↺' : '✕'}</button>
@@ -513,7 +546,7 @@
             $('stats').innerHTML = `<b>${all.length}</b> ofertas · <b>${all.filter(o => o.level === 'junior').length}</b> junior · <b>${all.filter(o => o.modality === 'remoto').length}</b> remotas · <b>${all.filter(o => o.added === today).length}</b> nuevas hoy`;
             const nh = state.hidden.size;
             $('hidden-note').innerHTML = nh ? `<button id="toggle-hidden">${state.showHidden ? 'Ocultar' : 'Mostrar'} ${nh} descartada${nh > 1 ? 's' : ''}</button>` : '';
-            $('main').innerHTML = list.length ? list.map(row).join('') : '<div class="empty">No hay ofertas con estos filtros.</div>';
+            $('main').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">No hay ofertas con estos filtros.</div>';
         }
 
         const toggle = (set, key, url) => { set.has(url) ? set.delete(url) : set.add(url); store.set(key, set); render(); };
