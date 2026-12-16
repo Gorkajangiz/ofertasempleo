@@ -1,13 +1,745 @@
 {
-  "updated": "2026-12-16T08:00:00Z",
+  "updated": "2026-12-16T14:04:21Z",
   "offers": [
     {
-      "title": "Prueba",
-      "url": "https://www.linkedin.com/jobs/view/123456",
-      "company": "Acme Corp",
-      "location": "Remoto (España)",
-      "tags": ["python", "fastapi", "postgresql"],
-      "source": "linkedin"
+      "title": "Senior Full Stack Engineer - Java 100% Remote",
+      "url": "https://es.linkedin.com/jobs/view/senior-full-stack-engineer-java-100%25-remote-at-ust-4491632412",
+      "company": "UST",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "angular",
+        "typescript",
+        "java",
+        "spring boot",
+        "spring"
+      ],
+      "source": "linkedin",
+      "score": 94
+    },
+    {
+      "title": "Desarrollador/a Backend Java / Spring Boot (Híbrido - Madrid)",
+      "url": "https://www.infojobs.net/madrid/desarrollador-backend-java-spring-boot-hibrido-madrid/of-i35d5df01d4415dbe522e6e467a65d7",
+      "company": "CAS Training",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "desarrollador",
+        "sql"
+      ],
+      "source": "infojobs",
+      "score": 70
+    },
+    {
+      "title": "Desarrollador de back-end",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-de-back-end-at-axpe-consulting-4500684342",
+      "company": "Axpe Consulting",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "junior",
+        "desarrollador"
+      ],
+      "source": "linkedin",
+      "score": 68
+    },
+    {
+      "title": "Senior Front-End Engineer",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-front-end-engineer-cdw-1139006",
+      "company": "CDW",
+      "location": "US Only",
+      "tags": [
+        "typescript",
+        "java",
+        "spring boot",
+        "spring",
+        "developer"
+      ],
+      "source": "remoteok",
+      "score": 67
+    },
+    {
+      "title": "Desarrollador/a java Spring boot kafka remoto",
+      "url": "https://www.infojobs.net/madrid/desarrollador-java-spring-boot-kafka-remoto/of-i951b6e27284b9888fbf1f4bf52d4f1",
+      "company": "CAS Training",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "desarrollador",
+        "developer"
+      ],
+      "source": "infojobs",
+      "score": 63
+    },
+    {
+      "title": "Desarrollador/a Senior Java - Arquitectura APX",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-senior-java-arquitectura-apx-at-apiux-tech-4492448543",
+      "company": "Apiux Tech",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "desarrollador",
+        "sql"
+      ],
+      "source": "linkedin",
+      "score": 61
+    },
+    {
+      "title": "Full-Stack Developer (Java &amp;amp; Python, Angular)",
+      "url": "https://www.infojobs.net/barcelona/full-stack-developer-java-amp-python-angular/of-i78c846b67b4300a094b79661365585",
+      "company": "Aubay",
+      "location": "Barcelona (Barcelona)",
+      "tags": [
+        "angular",
+        "typescript",
+        "java",
+        "full-stack",
+        "developer"
+      ],
+      "source": "infojobs",
+      "score": 60
+    },
+    {
+      "title": "Analista Programador/a Java. Remoto",
+      "url": "https://es.linkedin.com/jobs/view/analista-programador-a-java-remoto-at-experience-it-solutions-4501941886",
+      "company": "eXperience IT Solutions",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "angular",
+        "java",
+        "spring boot",
+        "spring",
+        "programador"
+      ],
+      "source": "linkedin",
+      "score": 60
+    },
+    {
+      "title": "Backend Squad Tech Lead",
+      "url": "https://es.linkedin.com/jobs/view/backend-squad-tech-lead-at-grupo-kutxabank-4499714130",
+      "company": "Grupo Kutxabank",
+      "location": "Bilbao, Basque Country, Spain",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "desarrollador",
+        "developer"
+      ],
+      "source": "linkedin",
+      "score": 58
+    },
+    {
+      "title": "Analista Programador/a Java",
+      "url": "https://es.linkedin.com/jobs/view/analista-programador-a-java-at-procesia-4501361055",
+      "company": "Procesia",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "programador",
+        "javascript"
+      ],
+      "source": "linkedin",
+      "score": 58
+    },
+    {
+      "title": "Desarrollador/a Backend Java Microservicios",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-backend-java-microservicios-at-scalian-spain-4501343843",
+      "company": "Scalian Spain",
+      "location": "Spain",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "desarrollador",
+        "developer"
+      ],
+      "source": "linkedin",
+      "score": 55
+    },
+    {
+      "title": "Desarrollador/a Java Spring Boot – 100% REMOTO",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-java-spring-boot-%E2%80%93-100%25-remoto-at-infortec-consultores-4501998467",
+      "company": "Infortec Consultores",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "desarrollador",
+        "developer"
+      ],
+      "source": "linkedin",
+      "score": 53
+    },
+    {
+      "title": "Programador/a full stack (React/Angular &amp;amp; Node)",
+      "url": "https://www.infojobs.net/barcelona/programador-full-stack-react-angular-amp-node/of-i43338412764ac693093ecbbaff47fc",
+      "company": "Aubay",
+      "location": "Barcelona (Barcelona)",
+      "tags": [
+        "angular",
+        "typescript",
+        "full stack",
+        "programador",
+        "javascript"
+      ],
+      "source": "infojobs",
+      "score": 51
+    },
+    {
+      "title": "Java Angular Developer",
+      "url": "https://es.linkedin.com/jobs/view/java-angular-developer-at-scalian-spain-4427962139",
+      "company": "Scalian Spain",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "angular",
+        "java",
+        "full stack",
+        "developer",
+        "teletrabajo"
+      ],
+      "source": "linkedin",
+      "score": 50
+    },
+    {
+      "title": "Senior Java Developer",
+      "url": "https://es.linkedin.com/jobs/view/senior-java-developer-at-scalian-4502618798",
+      "company": "Scalian",
+      "location": "Spain",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "developer",
+        "teletrabajo"
+      ],
+      "source": "linkedin",
+      "score": 49
+    },
+    {
+      "title": "Senior Software Engineer - Java",
+      "url": "https://es.linkedin.com/jobs/view/senior-software-engineer-java-at-fever-4355960195",
+      "company": "Fever",
+      "location": "Barcelona, Catalonia, Spain",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "developer",
+        "sql"
+      ],
+      "source": "linkedin",
+      "score": 47
+    },
+    {
+      "title": "AI Software Engineer",
+      "url": "https://remoteok.com/remote-jobs/remote-ai-software-engineer-ensono-1138911",
+      "company": "Ensono",
+      "location": "Europe",
+      "tags": [
+        "typescript",
+        "full-stack",
+        "javascript",
+        "sql",
+        "postgresql"
+      ],
+      "source": "remoteok",
+      "score": 47
+    },
+    {
+      "title": "Desarrollador/a Java Spring Boot - 100% REMOTO | Mid y Senior",
+      "url": "https://www.infojobs.net/madrid/desarrollador-java-spring-boot-100-remoto-mid-senior/of-i790340c22e49daa48cb8d6d0aca08a",
+      "company": "Abalia",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "desarrollador",
+        "developer"
+      ],
+      "source": "infojobs",
+      "score": 45
+    },
+    {
+      "title": "Desarrollador/a Java Spring Boot - 100% REMOTO",
+      "url": "https://www.infojobs.net/madrid/desarrollador-java-spring-boot-100-remoto/of-i3faebe532d4c609f728092b043ca36",
+      "company": "Infortec Consultores, S.A.U",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "desarrollador",
+        "developer"
+      ],
+      "source": "infojobs",
+      "score": 45
+    },
+    {
+      "title": "Deloitte SW Engineer - Experience Cloud Native AWS Bilbao",
+      "url": "https://es.linkedin.com/jobs/view/deloitte-sw-engineer-experience-cloud-native-aws-bilbao-at-deloitte-4500746172",
+      "company": "Deloitte",
+      "location": "Greater Bilbao Metropolitan Area",
+      "tags": [
+        "java",
+        "junior",
+        "desarrollador",
+        "developer",
+        "teletrabajo"
+      ],
+      "source": "linkedin",
+      "score": 45
+    },
+    {
+      "title": "Programador/a J2EE",
+      "url": "https://es.linkedin.com/jobs/view/programador-a-j2ee-at-procesia-4502698388",
+      "company": "Procesia",
+      "location": "Greater Madrid Metropolitan Area",
+      "tags": [
+        "java",
+        "spring",
+        "programador",
+        "javascript",
+        "teletrabajo"
+      ],
+      "source": "linkedin",
+      "score": 45
+    },
+    {
+      "title": "Desarrollador/a Java Backend Senior (Spring Boot, Kafka) - 100 % teletrabajo",
+      "url": "https://www.infojobs.net/alcobendas/desarrollador-java-backend-senior-spring-boot-kafka-100-teletrabajo/of-i9c0a7019ba4d249ca2665d4a070457",
+      "company": "Luca TIC",
+      "location": "Alcobendas (Madrid)",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "desarrollador",
+        "teletrabajo"
+      ],
+      "source": "infojobs",
+      "score": 44
+    },
+    {
+      "title": "Java Backend Developer (APX / ASO) | 100% Teletrabajo (H/M/X)",
+      "url": "https://es.linkedin.com/jobs/view/java-backend-developer-apx-aso-100%25-teletrabajo-h-m-x-at-experis-espa%C3%B1a-4501157208",
+      "company": "Experis España",
+      "location": "Spain",
+      "tags": [
+        "java",
+        "spring",
+        "developer",
+        "sql",
+        "teletrabajo"
+      ],
+      "source": "linkedin",
+      "score": 44
+    },
+    {
+      "title": "Desarrollador/a Java / PowerCenter (Remoto)",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-java-powercenter-remoto-at-experience-it-solutions-4500736637",
+      "company": "eXperience IT Solutions",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "java",
+        "desarrollador",
+        "developer",
+        "sql",
+        "remoto"
+      ],
+      "source": "linkedin",
+      "score": 43
+    },
+    {
+      "title": "PROGRAMADOR/A ORACLE FORMS - REPORTS",
+      "url": "https://www.infojobs.net/basauri/programador-oracle-forms-reports/of-i80079cb1464cb6ac0aa54055e7625f",
+      "company": "FRUTAS IRU",
+      "location": "Basauri (Vizcaya/Bizkaia)",
+      "tags": [
+        "java",
+        "programador",
+        "javascript",
+        "sql",
+        "pl/sql"
+      ],
+      "source": "infojobs",
+      "score": 42
+    },
+    {
+      "title": "Analista Programador/a Full Stack Java y Angular | 100 % remoto (H/M/X)",
+      "url": "https://www.infojobs.net/madrid/analista-programador-full-stack-java-angular-100-remoto-h-m-x/of-ic2f1ef02cf485ab62ecb6de1ab9ef0",
+      "company": "Experis IT",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "angular",
+        "java",
+        "full stack",
+        "programador",
+        "remoto"
+      ],
+      "source": "infojobs",
+      "score": 40
+    },
+    {
+      "title": "Full-Stack Engineer (Frontend Leaning) - ElevenAI",
+      "url": "https://remoteok.com/remote-jobs/remote-full-stack-engineer-frontend-leaning-elevenai-elevenlabs-1138958",
+      "company": "ElevenLabs",
+      "location": "UK Only",
+      "tags": [
+        "typescript",
+        "full-stack",
+        "developer",
+        "javascript",
+        "backend"
+      ],
+      "source": "remoteok",
+      "score": 40
+    },
+    {
+      "title": "Desarrollador/a java Spring Boot  WebFlux",
+      "url": "https://www.tecnoempleo.com/desarrollador-java-spring-boot-webflux-cas-trainin/springboot-sql/rf-f0421c850276e301564b",
+      "company": "CAS TRAINING",
+      "location": "Euskadi (Álava/Bizkaia/Gipuzkoa)",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "desarrollador",
+        "sql"
+      ],
+      "source": "tecnoempleo",
+      "score": 39
+    },
+    {
+      "title": "Fullstack developer Angular .Net - Varsaw Remote",
+      "url": "https://www.infojobs.net/vacante/fullstack-developer-angular-.net-varsaw-remote/of-i68204437e943c0a29ef3dc505cffca",
+      "company": "GESEIN",
+      "location": "Varsovia (Polonia)",
+      "tags": [
+        "angular",
+        "full stack",
+        "fullstack",
+        "desarrollador",
+        "developer"
+      ],
+      "source": "infojobs",
+      "score": 38
+    },
+    {
+      "title": "Desarrolladores de Java y Angular (con flexibilidad de teletrabajo )",
+      "url": "https://www.infojobs.net/sant-cugat-del-valles/desarrolladores-java-angular-con-flexibilidad-teletrabajo/of-ie1829c20754b1b83923643fc3897e3",
+      "company": "Linecom Networks",
+      "location": "Sant Cugat del Vallès (Barcelona)",
+      "tags": [
+        "angular",
+        "java",
+        "desarrollador",
+        "programador",
+        "teletrabajo"
+      ],
+      "source": "infojobs",
+      "score": 38
+    },
+    {
+      "title": "Senior Backend Developer",
+      "url": "https://www.tecnoempleo.com/senior-backend-developer-serem/java-jdk/rf-83671eaa9292d3297543",
+      "company": "Serem",
+      "location": "Euskadi (Álava/Bizkaia/Gipuzkoa)",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "developer",
+        "backend"
+      ],
+      "source": "tecnoempleo",
+      "score": 38
+    },
+    {
+      "title": "Ing desarrollo SW (JAVA)",
+      "url": "https://es.linkedin.com/jobs/view/ing-desarrollo-sw-java-at-caf-construcciones-y-auxiliar-de-ferrocarriles-4463862007",
+      "company": "CAF (Construcciones y Auxiliar de Ferrocarriles)",
+      "location": "Amorebieta-Etxano, Basque Country, Spain",
+      "tags": [
+        "java",
+        "sql",
+        "teletrabajo",
+        "híbrido",
+        "javafx"
+      ],
+      "source": "linkedin",
+      "score": 37
+    },
+    {
+      "title": "Senior Java Software Engineer",
+      "url": "https://es.linkedin.com/jobs/view/senior-java-software-engineer-at-vortech-pci-group-4502717787",
+      "company": "Vortech PCI Group",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "docker",
+        "backend"
+      ],
+      "source": "linkedin",
+      "score": 37
+    },
+    {
+      "title": "Full Stack Developer | Java, JavaScript &amp;amp; Data (100% Remoto)",
+      "url": "https://www.infojobs.net/madrid/full-stack-developer-java-javascript-amp-data-100-remoto/of-id7ee9fe8154cfe844d543cc7920e92",
+      "company": "Infortec Consultores, S.A.U",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "full stack",
+        "developer",
+        "javascript",
+        "remoto"
+      ],
+      "source": "infojobs",
+      "score": 36
+    },
+    {
+      "title": "Desarrollador/a .NET",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-net-at-dibal-weighing-and-labelling-solutions-for-retail-industry-4502656264",
+      "company": "DIBAL | Weighing and Labelling solutions for Retail & Industry",
+      "location": "Derio, Basque Country, Spain",
+      "tags": [
+        "desarrollador",
+        "javascript",
+        "sql",
+        "docker",
+        "backend"
+      ],
+      "source": "linkedin",
+      "score": 36
+    },
+    {
+      "title": "Desarrollador/a Backend experiencia Tesorería",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-backend-experiencia-tesorer%C3%ADa-at-sopra-steria-4501999130",
+      "company": "Sopra Steria",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "java",
+        "spring",
+        "desarrollador",
+        "remoto",
+        "backend"
+      ],
+      "source": "linkedin",
+      "score": 35
+    },
+    {
+      "title": "Desarrollador Java",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-java-at-devoteam-4477151541",
+      "company": "Devoteam",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "java",
+        "desarrollador",
+        "programador",
+        "sql",
+        "teletrabajo"
+      ],
+      "source": "linkedin",
+      "score": 34
+    },
+    {
+      "title": "FullStack Developers",
+      "url": "https://www.tecnoempleo.com/fullstack-developers-seltime/java-angular/rf-313a1dc332208366774d",
+      "company": "Seltime",
+      "location": "Euskadi (Álava/Bizkaia/Gipuzkoa)",
+      "tags": [
+        "angular",
+        "java",
+        "fullstack",
+        "developer"
+      ],
+      "source": "tecnoempleo",
+      "score": 34
+    },
+    {
+      "title": "Senior Java Backend Engineer",
+      "url": "https://www.tecnoempleo.com/senior-java-backend-engineer-baoss/spring-boot-project-reactor/rf-36c9181d426933b31c43",
+      "company": "Baoss",
+      "location": "Euskadi (Álava/Bizkaia/Gipuzkoa)",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "backend"
+      ],
+      "source": "tecnoempleo",
+      "score": 32
+    },
+    {
+      "title": "Senior Design Engineer",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-design-engineer-coder-technologies-inc-1138851",
+      "company": "Coder Technologies Inc.",
+      "location": "US Only",
+      "tags": [
+        "typescript",
+        "developer",
+        "frontend",
+        "html",
+        "css"
+      ],
+      "source": "remoteok",
+      "score": 32
+    },
+    {
+      "title": "Software Engineer C#",
+      "url": "https://es.linkedin.com/jobs/view/software-engineer-c%23-at-lantek-4502633377",
+      "company": "Lantek",
+      "location": "Bilbao, Basque Country, Spain",
+      "tags": [
+        "java",
+        "sql",
+        "oracle",
+        "sql server",
+        "híbrido"
+      ],
+      "source": "linkedin",
+      "score": 31
+    },
+    {
+      "title": "Senior Software Engineer (Backend, C#/.NET)",
+      "url": "https://remoteok.com/remote-jobs/remote-senior-software-engineer-backend-c-net-climavision-1138880",
+      "company": "Climavision",
+      "location": "US Only",
+      "tags": [
+        "junior",
+        "developer",
+        "docker",
+        "backend",
+        "frontend"
+      ],
+      "source": "remoteok",
+      "score": 31
+    },
+    {
+      "title": "Desarrollador/a Full Stack Java (APX / ASO / CELLS) - 100% Teletrabajo",
+      "url": "https://www.infojobs.net/madrid/desarrollador-full-stack-java-apx-aso-cells-100-teletrabajo/of-i9073f8b7be49608180576c8c9b88ff",
+      "company": "Sphera-TI, SA",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "full stack",
+        "desarrollador",
+        "teletrabajo"
+      ],
+      "source": "infojobs",
+      "score": 30
+    },
+    {
+      "title": "Programador/a Fullstack Java | APX, ASO, CELLS y Ciberseguridad | 100% Remoto",
+      "url": "https://www.infojobs.net/barcelona/programador-fullstack-java-apx-aso-cells-ciberseguridad-100-remoto/of-ie2c5618f9c42e5b71dc56cb3ab8959",
+      "company": "KEAPPS",
+      "location": "Barcelona (Barcelona)",
+      "tags": [
+        "java",
+        "fullstack",
+        "programador",
+        "remoto"
+      ],
+      "source": "infojobs",
+      "score": 30
+    },
+    {
+      "title": "Full Stack Developer - .NET / Angular (Remoto)",
+      "url": "https://www.infojobs.net/a-coruna/full-stack-developer-.net-angular-remoto/of-i7219485fb44a48a541fe15624bda0b",
+      "company": "MNprogram",
+      "location": "A Coruña (A Coruña)",
+      "tags": [
+        "angular",
+        "full stack",
+        "developer",
+        "remoto"
+      ],
+      "source": "infojobs",
+      "score": 30
+    },
+    {
+      "title": "Frontend developer - Teletrabajo parcial - Inglés alto",
+      "url": "https://www.infojobs.net/madrid/frontend-developer-teletrabajo-parcial-ingles-alto/of-iff10d641924188a8bd4d549e6c0d58",
+      "company": "CMV Consultores",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "junior",
+        "desarrollador",
+        "developer",
+        "teletrabajo",
+        "frontend"
+      ],
+      "source": "infojobs",
+      "score": 30
+    },
+    {
+      "title": "Senior Full Stack Engineer -  Java",
+      "url": "https://www.tecnoempleo.com/senior-full-stack-engineer-java-ust/javascript-sql/rf-09731c5e225253b92643",
+      "company": "UST",
+      "location": "Euskadi (Álava/Bizkaia/Gipuzkoa)",
+      "tags": [
+        "java",
+        "full stack",
+        "javascript",
+        "sql"
+      ],
+      "source": "tecnoempleo",
+      "score": 30
+    },
+    {
+      "title": "Desarrollador/a Full-Stack · IA generativa, Kubernetes, NestJS / 100% Teletrabajo",
+      "url": "https://www.infojobs.net/madrid/desarrollador-full-stack-ia-generativa-kubernetes-nestjs-100-teletrabajo/of-i01e458241f4074974256fa1354c26a",
+      "company": "METRICA CONSULTING",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "full stack",
+        "full-stack",
+        "desarrollador",
+        "teletrabajo"
+      ],
+      "source": "infojobs",
+      "score": 28
+    },
+    {
+      "title": "Full Stack(Java/Angular)",
+      "url": "https://www.tecnoempleo.com/full-stack-java-angular-second-window/springboot/rf-a9e2182a624843761947",
+      "company": "Second Window",
+      "location": "Euskadi (Álava/Bizkaia/Gipuzkoa)",
+      "tags": [
+        "angular",
+        "java",
+        "full stack"
+      ],
+      "source": "tecnoempleo",
+      "score": 28
+    },
+    {
+      "title": "Programador/a Java, Oracle y Shell Script (Inglés B2) - 100% Teletrabajo",
+      "url": "https://www.infojobs.net/madrid/programador-java-oracle-shell-script-ingles-b2-100-teletrabajo/of-ie77294bd9548cebeec591eebf3de38",
+      "company": "Second Window",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "programador",
+        "teletrabajo",
+        "oracle"
+      ],
+      "source": "infojobs",
+      "score": 27
     }
   ]
 }
