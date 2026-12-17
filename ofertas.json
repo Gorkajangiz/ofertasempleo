@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T15:52:14Z",
+  "updated": "2026-12-17T04:31:38Z",
   "offers": [
     {
       "title": "Desarrollador Full Stack Java + Angular",
@@ -297,6 +297,22 @@
       "added": "2026-12-16"
     },
     {
+      "title": "Consultor/a SAP Junior QM",
+      "url": "https://es.linkedin.com/jobs/view/consultor-a-sap-junior-qm-at-idom-consulting-engineering-architecture-4501188785",
+      "company": "IDOM Consulting, Engineering, Architecture",
+      "location": "Greater Bilbao Metropolitan Area",
+      "tags": [
+        "sap",
+        "junior"
+      ],
+      "source": "linkedin",
+      "score": 53,
+      "level": "junior",
+      "modality": "",
+      "missing": [],
+      "added": "2026-12-17"
+    },
+    {
       "title": "Desarrollador/a Java Spring Boot - 100% REMOTO",
       "url": "https://www.infojobs.net/madrid/desarrollador-java-spring-boot-100-remoto/of-i3faebe532d4c609f728092b043ca36",
       "company": "Infortec Consultores, S.A.U",
@@ -387,6 +403,23 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-16"
+    },
+    {
+      "title": "Consultor/a Junior SAP Product Lifecycle Management",
+      "url": "https://es.linkedin.com/jobs/view/consultor-a-junior-sap-product-lifecycle-management-at-idom-consulting-engineering-architecture-4501188784",
+      "company": "IDOM Consulting, Engineering, Architecture",
+      "location": "Greater Bilbao Metropolitan Area",
+      "tags": [
+        "abap",
+        "sap",
+        "junior"
+      ],
+      "source": "linkedin",
+      "score": 49,
+      "level": "junior",
+      "modality": "",
+      "missing": [],
+      "added": "2026-12-17"
     },
     {
       "title": "Analista Programador/a Java. Remoto",
@@ -684,24 +717,6 @@
       "added": "2026-12-16"
     },
     {
-      "title": "IT Analista Funcional",
-      "url": "https://www.tecnoempleo.com/it-analista-funcional-michael-page/oracle-sql/rf-e411108c82d313dee34b",
-      "company": "Michael Page",
-      "location": "",
-      "tags": [
-        "sql",
-        "oracle",
-        "remoto",
-        "jira"
-      ],
-      "source": "tecnoempleo",
-      "score": 34,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
       "title": "Programador/a J2EE",
       "url": "https://es.linkedin.com/jobs/view/programador-a-j2ee-at-procesia-4502698388",
       "company": "Procesia",
@@ -935,27 +950,6 @@
       "level": "",
       "modality": "remoto",
       "missing": [],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Desarrollador/a Java / PowerCenter (Remoto)",
-      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-java-powercenter-remoto-at-experience-it-solutions-4500736637",
-      "company": "eXperience IT Solutions",
-      "location": "Madrid, Community of Madrid, Spain",
-      "tags": [
-        "java",
-        "sql",
-        "desarrollador",
-        "developer",
-        "remoto"
-      ],
-      "source": "linkedin",
-      "score": 18,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "Azure"
-      ],
       "added": "2026-12-16"
     }
   ]
