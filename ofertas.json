@@ -1,6 +1,44 @@
 {
-  "updated": "2026-12-17T04:31:38Z",
+  "updated": "2026-12-18T04:31:48Z",
   "offers": [
+    {
+      "title": "Desarrollador/a Junior IA & GenAI| Barcelona, Madrid o Bilbao",
+      "url": "https://knowmadmood.teamtailor.com/jobs/8905543-desarrollador-a-junior-ia-genai-barcelona-madrid-o-bilbao",
+      "company": "knowmad mood",
+      "location": "Bilbao,Spain, Bilbao, Spain (Bizkaia)",
+      "tags": [
+        "angular",
+        "java",
+        "spring boot",
+        "spring",
+        "junior"
+      ],
+      "source": "indeed",
+      "score": 105,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-18"
+    },
+    {
+      "title": "DESARROLLADOR JAVA/ANDROID PERFIL JUNIOR",
+      "url": "https://kernet.es/bolsa-de-trabajo/desarrollador-java-android",
+      "company": "kernet",
+      "location": "Erandio, Spain (Bizkaia)",
+      "tags": [
+        "java",
+        "android",
+        "sql",
+        "postgresql",
+        "junior"
+      ],
+      "source": "indeed",
+      "score": 100,
+      "level": "junior",
+      "modality": "híbrido",
+      "missing": [],
+      "added": "2026-12-16"
+    },
     {
       "title": "Desarrollador Full Stack Java + Angular",
       "url": "https://job.tecdata.es/jobs/8128909-desarrollador-full-stack-java-angular",
@@ -19,27 +57,6 @@
       "modality": "remoto",
       "missing": [
         "Kafka/RabbitMQ"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Desarrollador de back-end",
-      "url": "https://es.linkedin.com/jobs/view/desarrollador-de-back-end-at-axpe-consulting-4500684342",
-      "company": "Axpe Consulting",
-      "location": "Madrid, Community of Madrid, Spain",
-      "tags": [
-        "java",
-        "spring boot",
-        "spring",
-        "sql",
-        "junior"
-      ],
-      "source": "linkedin",
-      "score": 78,
-      "level": "junior",
-      "modality": "remoto",
-      "missing": [
-        "COBOL"
       ],
       "added": "2026-12-16"
     },
@@ -145,6 +162,25 @@
       "added": "2026-12-16"
     },
     {
+      "title": "DESARROLLADORES JAVA",
+      "url": "http://www.agmsoft.biz/empleo.html",
+      "company": "AGMSOFT Consulting",
+      "location": "Avenida Madariaga 1, Bilbao, Spain (Bizkaia)",
+      "tags": [
+        "java",
+        "javascript",
+        "sql",
+        "pl/sql",
+        "oracle"
+      ],
+      "source": "indeed",
+      "score": 68,
+      "level": "",
+      "modality": "",
+      "missing": [],
+      "added": "2026-12-16"
+    },
+    {
       "title": "Full Stack en Java",
       "url": "https://lynxview.es/full-stack-java",
       "company": "Lynx View",
@@ -202,6 +238,25 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-16"
+    },
+    {
+      "title": "Full Stack Developer",
+      "url": "https://www.tecnoempleo.com/full-stack-developer-serem/java-spring-boot/rf-a4641c5ed22d83bf6c40",
+      "company": "Serem",
+      "location": "",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "full stack",
+        "developer"
+      ],
+      "source": "tecnoempleo",
+      "score": 62,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-18"
     },
     {
       "title": "Desarrollador/a Angular Java Claude Code",
@@ -330,6 +385,25 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-16"
+    },
+    {
+      "title": "ANALISTA JAVA - SPRING BOOT, MICROSERVICIOS, ORACLE - REMOTO ANDALUCÍA",
+      "url": "https://www.infojobs.net/madrid/analista-java-spring-boot-microservicios-oracle-remoto-andalucia/of-ie17e47ccc0496db37df590d1db0833",
+      "company": "IRIUM SOLUCIONES Y SISTEMAS",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "oracle",
+        "remoto"
+      ],
+      "source": "infojobs",
+      "score": 51,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-18"
     },
     {
       "title": "Desarrollador Java / Microservicios",
@@ -660,7 +734,7 @@
     },
     {
       "title": "Ing desarrollo SW (JAVA)",
-      "url": "https://es.linkedin.com/jobs/view/ing-desarrollo-sw-java-at-caf-construcciones-y-auxiliar-de-ferrocarriles-4463862007",
+      "url": "https://es.linkedin.com/jobs/view/ing-desarrollo-sw-java-at-caf-construcciones-y-auxiliar-de-ferrocarriles-4502447982",
       "company": "CAF (Construcciones y Auxiliar de Ferrocarriles)",
       "location": "Amorebieta-Etxano, Basque Country, Spain",
       "tags": [
@@ -675,7 +749,7 @@
       "level": "",
       "modality": "híbrido",
       "missing": [],
-      "added": "2026-12-16"
+      "added": "2026-12-18"
     },
     {
       "title": "Analista Programador Full Stack (100% teletrabajo)",
@@ -752,23 +826,41 @@
       "added": "2026-12-16"
     },
     {
-      "title": "Desarrollador/a Full-Stack Java - Angular / 100% Teletrabajo",
-      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-full-stack-java-angular-100%25-teletrabajo-at-metrica-4499707122",
-      "company": "METRICA",
-      "location": "Spain",
+      "title": "Consultor/a SAP SuccessFactors ECP – Mantenimiento de Nómina",
+      "url": "https://es.linkedin.com/jobs/view/consultor-a-sap-successfactors-ecp-%E2%80%93-mantenimiento-de-n%C3%B3mina-at-krell-4503742704",
+      "company": "Krell",
+      "location": "Bilbao, Basque Country, Spain",
       "tags": [
-        "angular",
-        "java",
-        "full stack",
-        "full-stack",
-        "desarrollador"
+        "sap",
+        "hibrido"
       ],
       "source": "linkedin",
       "score": 28,
-      "level": "senior",
-      "modality": "remoto",
+      "level": "",
+      "modality": "híbrido",
       "missing": [],
-      "added": "2026-12-16"
+      "added": "2026-12-18"
+    },
+    {
+      "title": "DESARROLLADOR/A FRONTEND - ANGULAR, REACT, TYPESCRIPT - REMOTO",
+      "url": "https://www.infojobs.net/madrid/desarrollador-frontend-angular-react-typescript-remoto/of-i1812eea0fb4407b08f076ea7707380",
+      "company": "IRIUM SOLUCIONES Y SISTEMAS",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "angular",
+        "typescript",
+        "desarrollador",
+        "remoto",
+        "frontend"
+      ],
+      "source": "infojobs",
+      "score": 25,
+      "level": "",
+      "modality": "remoto",
+      "missing": [
+        "React"
+      ],
+      "added": "2026-12-18"
     },
     {
       "title": "Desarrollador/a Frontend Cells - 100 % Remoto",
@@ -840,113 +932,6 @@
       ],
       "source": "tecnoempleo",
       "score": 23,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Analista Funcional ERP (H/M)",
-      "url": "https://www.tecnoempleo.com/analista-funcional-erp-h-m-michael-page/ifs-mes/rf-e595148822dd0341f642",
-      "company": "Michael Page",
-      "location": "Bizkaia",
-      "tags": [
-        "java",
-        "sql",
-        "pl/sql",
-        "oracle",
-        "sap"
-      ],
-      "source": "tecnoempleo",
-      "score": 22,
-      "level": "",
-      "modality": "presencial",
-      "missing": [
-        "C#",
-        "Python"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "AI Software Engineer",
-      "url": "https://remoteok.com/remote-jobs/remote-ai-software-engineer-ensono-1138911",
-      "company": "Ensono",
-      "location": "Europe",
-      "tags": [
-        "typescript",
-        "full-stack",
-        "javascript",
-        "sql",
-        "postgresql"
-      ],
-      "source": "remoteok",
-      "score": 22,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "Python",
-        "React",
-        "Big Data",
-        "IA/ML"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Desarrollador/a Fullstack .NET, hibrido",
-      "url": "https://www.tecnoempleo.com/desarrollador-fullstack-net-ecna/net-sql-server/rf-83161c59f2f6b3b05748",
-      "company": "ECNA",
-      "location": "Spain (Bizkaia)",
-      "tags": [
-        "angular",
-        "typescript",
-        "fullstack",
-        "sql",
-        "sql server"
-      ],
-      "source": "indeed",
-      "score": 21,
-      "level": "",
-      "modality": "híbrido",
-      "missing": [
-        ".NET"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Deloitte SW Engineer - Experience Cloud Native AWS Bilbao",
-      "url": "https://es.linkedin.com/jobs/view/deloitte-sw-engineer-experience-cloud-native-aws-bilbao-at-deloitte-4500746172",
-      "company": "Deloitte",
-      "location": "Greater Bilbao Metropolitan Area",
-      "tags": [
-        "java",
-        "docker",
-        "junior",
-        "desarrollador",
-        "developer"
-      ],
-      "source": "linkedin",
-      "score": 19,
-      "level": "junior",
-      "modality": "híbrido",
-      "missing": [
-        "Python",
-        "AWS",
-        "Kubernetes",
-        "IA/ML"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Platform Engineer",
-      "url": "https://remoteok.com/remote-jobs/remote-platform-engineer-kagi-1138937",
-      "company": "Kagi",
-      "location": "Remote",
-      "tags": [
-        "developer",
-        "backend"
-      ],
-      "source": "remoteok",
-      "score": 19,
       "level": "",
       "modality": "remoto",
       "missing": [],
