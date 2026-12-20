@@ -700,6 +700,14 @@
         const THRESH = 65; // % mínimo de encaje para entrar en la cola
         const saveDone = () => { try { localStorage.setItem('done', JSON.stringify(state.done)); } catch (e) { } };
         const today = new Date().toLocaleDateString('sv-SE');
+        // Borrón y cuenta nueva: lo publicado antes de CUTOFF se da por rellenado (una sola vez por navegador).
+        // Marca 'archivada': no cuenta para la racha ni para el total, y "Deshacer" funciona con normalidad.
+        const CUTOFF = '2026-12-21', SEED_KEY = 'seed-' + CUTOFF;
+        function seedOld() {
+            try { if (localStorage.getItem(SEED_KEY)) return; } catch (e) { return; }
+            state.offers.forEach(o => { if ((o.added || '') < CUTOFF && !state.done[o.url]) state.done[o.url] = 'archivada'; });
+            saveDone(); try { localStorage.setItem(SEED_KEY, '1'); } catch (e) { }
+        }
 
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
@@ -710,6 +718,7 @@
                 const data = await res.json();
                 state.offers = (Array.isArray(data) ? data : (data.offers || [])).filter(o => o && o.url)
                     .sort((a, b) => (b.score || 0) - (a.score || 0));
+                seedOld();
                 const upd = data.updated || data.generated_at;
                 $('updated').textContent = upd
                     ? 'Actualizado el ' + new Date(upd).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' }) : '';
@@ -785,7 +794,7 @@
             $('hidden-note').innerHTML = nh ? `<button id="toggle-hidden">${state.showHidden ? 'Ocultar' : 'Mostrar'} ${nh} descartada${nh > 1 ? 's' : ''}</button>` : '';
             const sc = o => o.score || 0;
             const queue = list.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && sc(o) >= THRESH);
-            const dn = list.filter(o => state.done[o.url]).sort((a, b) => state.done[b.url].localeCompare(state.done[a.url]));
+            const dn = list.filter(o => state.done[o.url]).sort((a, b) => (state.done[b.url] === 'archivada' ? '' : state.done[b.url]).localeCompare(state.done[a.url] === 'archivada' ? '' : state.done[a.url]));
             const rest = list.filter(o => !state.done[o.url] && !queue.includes(o));
             const sec = (t, sub, extra) => `<h2 class="sec">${t} <small>${sub}</small>${extra || ''}</h2>`;
             const arrows = '<span class="arrows"><button data-scroll="-1" aria-label="Anterior">‹</button><button data-scroll="1" aria-label="Siguiente">›</button></span>';
@@ -812,7 +821,7 @@
 
         function renderMission() {
             const doneToday = Object.values(state.done).filter(d => d === today).length;
-            const total = Object.keys(state.done).length;
+            const total = Object.values(state.done).filter(d => d !== 'archivada').length;
             const left = state.offers.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && (o.score || 0) >= THRESH).length;
             const won = left === 0 && doneToday > 0, pct = doneToday + left ? doneToday / (doneToday + left) * 100 : 0;
             const msg = won ? '🎉 ¡Cola vaciada! Mañana, más.'
