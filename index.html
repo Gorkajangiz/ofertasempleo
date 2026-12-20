@@ -469,6 +469,35 @@
             color: var(--muted);
         }
 
+        .queue {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 1.1rem;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            scroll-snap-type: x proximity;
+            padding: .4rem .2rem 1rem;
+            margin: 0 -.2rem;
+        }
+
+        .queue .card {
+            flex: 0 0 min(340px, 85vw);
+            scroll-snap-align: start;
+        }
+
+        .arrows {
+            margin-left: auto;
+            display: flex;
+            gap: .3rem;
+        }
+
+        .arrows button {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            font-size: 1.1rem;
+        }
+
         .m-goal {
             border: 0;
             background: none;
@@ -667,9 +696,8 @@
         const state = { offers: [], src: '', remote: false, junior: false, fav: false, showHidden: false, hideSeen: false,
             favs: store.get('favs'), hidden: store.get('hidden'), seen: store.get('seen'),
             done: (() => { try { return JSON.parse(localStorage.getItem('done') || '{}') || {}; } catch (e) { return {}; } })(),
-            showLow: false, showDone: true,
-            goal: +localStorage.getItem('goal') || 5 };
-        const THRESH = 50; // % mínimo de encaje para ir a "Por rellenar"
+            };
+        const THRESH = 65; // % mínimo de encaje para entrar en la cola
         const saveDone = () => { try { localStorage.setItem('done', JSON.stringify(state.done)); } catch (e) { } };
         const today = new Date().toLocaleDateString('sv-SE');
 
@@ -756,23 +784,19 @@
             const nh = state.hidden.size;
             $('hidden-note').innerHTML = nh ? `<button id="toggle-hidden">${state.showHidden ? 'Ocultar' : 'Mostrar'} ${nh} descartada${nh > 1 ? 's' : ''}</button>` : '';
             const sc = o => o.score || 0;
-            const todo = list.filter(o => !state.done[o.url] && sc(o) >= THRESH);
+            const queue = list.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && sc(o) >= THRESH);
             const dn = list.filter(o => state.done[o.url]).sort((a, b) => state.done[b.url].localeCompare(state.done[a.url]));
-            const low = list.filter(o => !state.done[o.url] && sc(o) < THRESH);
-            const lowOpen = state.showLow || !!q;
-            const sec = (t, sub, btn) => `<h2 class="sec">${t} <small>${sub}</small>${btn || ''}</h2>`;
-            let h = sec('🎯 Por rellenar', `${todo.length} con encaje ≥ ${THRESH}%`);
-            h += todo.length ? todo.map(card).join('')
-                : `<div class="empty">${list.length ? 'Bandeja limpia ✨ No quedan ofertas buenas por rellenar.' : 'No hay ofertas con estos filtros.'}</div>`;
-            if (dn.length) {
-                h += sec('✅ Rellenadas', `${dn.length}`, `<button data-t="showDone">${state.showDone ? 'Plegar' : 'Desplegar'}</button>`);
-                if (state.showDone) h += dn.map(card).join('');
-            }
-            if (low.length) {
-                h += sec('📂 Más ofertas', `${low.length} con encaje < ${THRESH}%`, q ? '' : `<button data-t="showLow">${state.showLow ? 'Plegar' : 'Ver'}</button>`);
-                if (lowOpen) h += low.map(card).join('');
-            }
+            const rest = list.filter(o => !state.done[o.url] && !queue.includes(o));
+            const sec = (t, sub, extra) => `<h2 class="sec">${t} <small>${sub}</small>${extra || ''}</h2>`;
+            const arrows = '<span class="arrows"><button data-scroll="-1" aria-label="Anterior">‹</button><button data-scroll="1" aria-label="Siguiente">›</button></span>';
+            const rowTop = document.getElementById('queue') ? document.getElementById('queue').scrollLeft : 0;
+            let h = sec('🎯 Cola de hoy', `${queue.length} con encaje ≥ ${THRESH}%`, queue.length > 1 ? arrows : '');
+            h += queue.length ? `<div class="queue" id="queue">${queue.map(card).join('')}</div>`
+                : `<div class="empty">${list.length ? 'Cola vaciada ✨ Vuelve cuando entren ofertas nuevas.' : 'No hay ofertas con estos filtros.'}</div>`;
+            if (dn.length) h += sec('✅ Rellenadas', `${dn.length}`) + dn.map(card).join('');
+            if (rest.length) h += sec('📂 Resto de ofertas', `${rest.length}`) + rest.map(card).join('');
             $('main').innerHTML = h;
+            const qe = document.getElementById('queue'); if (qe) qe.scrollLeft = rowTop;
             renderMission();
         }
 
@@ -790,14 +814,15 @@
             const doneToday = Object.values(state.done).filter(d => d === today).length;
             const total = Object.keys(state.done).length;
             const left = state.offers.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && (o.score || 0) >= THRESH).length;
-            const won = doneToday >= state.goal, pct = Math.min(100, doneToday / state.goal * 100);
-            const msg = won ? '🎉 ¡Misión cumplida! Todo lo que hagas ahora es extra.'
-                : doneToday === 0 ? 'Rellena tu primera oferta de hoy para empezar la racha.'
-                    : `Te ${state.goal - doneToday === 1 ? 'falta 1' : 'faltan ' + (state.goal - doneToday)} para la meta de hoy.`;
+            const won = left === 0 && doneToday > 0, pct = doneToday + left ? doneToday / (doneToday + left) * 100 : 0;
+            const msg = won ? '🎉 ¡Cola vaciada! Mañana, más.'
+                : left === 0 ? 'Cola vacía: no hay ofertas nuevas que te encajen.'
+                    : doneToday === 0 ? 'Rellena la primera para empezar la racha.'
+                        : `Quedan ${left} en la cola, ¡sigue así!`;
             $('mission').className = 'mission' + (won ? ' won' : '');
             $('mission').innerHTML = `<div class="m-main">
-                    <div class="m-title">Misión de hoy: ${doneToday} / <button class="m-goal" id="goal" title="Cambiar la meta diaria">${state.goal}</button> ofertas rellenadas</div>
-                    <div class="m-sub">${msg} · ${left} buenas pendientes</div>
+                    <div class="m-title">Cola de hoy: ${doneToday} rellenadas · ${left} pendientes</div>
+                    <div class="m-sub">${msg}</div>
                     <div class="bar"><i style="width:${pct}%"></i></div>
                 </div>
                 <div class="m-badges">
@@ -823,8 +848,9 @@
         function markDone(url) {
             state.done[url] = today; saveDone(); render();
             const n = Object.values(state.done).filter(d => d === today).length;
-            if (n === state.goal) { toast(`🎉 ¡Meta de hoy cumplida! ${n}/${state.goal}`); confetti(); }
-            else toast(n < state.goal ? `+1 · ${n}/${state.goal} hoy 💪` : `+1 extra · ${n} hoy 🚀`);
+            const left = state.offers.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && (o.score || 0) >= THRESH).length;
+            if (left === 0) { toast(`🎉 ¡Cola vaciada! ${n} rellenadas hoy`); confetti(); }
+            else toast(`+1 · ${n} hoy · quedan ${left} 💪`);
         }
 
         const toggle = (set, key, url) => { set.has(url) ? set.delete(url) : set.add(url); store.set(key, set); render(); };
@@ -836,10 +862,7 @@
             else if (b.dataset.tag) { $('search').value = b.dataset.tag; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
             else if (b.dataset.done) markDone(b.dataset.done);
             else if (b.dataset.undo) { delete state.done[b.dataset.undo]; saveDone(); render(); }
-            else if (b.id === 'goal') {
-                const v = parseInt(prompt('¿Cuántas ofertas quieres rellenar al día?', state.goal), 10);
-                if (v > 0) { state.goal = v; localStorage.setItem('goal', v); render(); }
-            }
+            else if (b.dataset.scroll) { const q = document.getElementById('queue'); if (q) q.scrollBy({ left: b.dataset.scroll * q.clientWidth * .8, behavior: 'smooth' }); }
             else if (b.dataset.fav) toggle(state.favs, 'favs', b.dataset.fav);
             else if (b.dataset.hide) toggle(state.hidden, 'hidden', b.dataset.hide);
             else if (b.id === 'toggle-hidden') { state.showHidden = !state.showHidden; render(); }
