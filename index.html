@@ -199,6 +199,16 @@
             opacity: .5;
         }
 
+        .card.seen {
+            opacity: .45;
+            filter: grayscale(1);
+            box-shadow: none;
+        }
+
+        .card.seen:hover {
+            opacity: .8;
+        }
+
         .top {
             display: flex;
             gap: .9rem;
@@ -464,8 +474,8 @@
             get: k => { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch (e) { return new Set(); } },
             set: (k, v) => { try { localStorage.setItem(k, JSON.stringify([...v])); } catch (e) { } }
         };
-        const state = { offers: [], src: '', remote: false, junior: false, fav: false, showHidden: false,
-            favs: store.get('favs'), hidden: store.get('hidden') };
+        const state = { offers: [], src: '', remote: false, junior: false, fav: false, showHidden: false, hideSeen: false,
+            favs: store.get('favs'), hidden: store.get('hidden'), seen: store.get('seen') };
         const today = new Date().toLocaleDateString('sv-SE');
 
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -487,7 +497,7 @@
             }
         }
 
-        const base = () => state.offers.filter(o => state.showHidden || !state.hidden.has(o.url));
+        const base = () => state.offers.filter(o => (state.showHidden || !state.hidden.has(o.url)) && !(state.hideSeen && state.seen.has(o.url)));
 
         function renderPills() {
             const counts = {};
@@ -501,20 +511,21 @@
                 '<span class="sep"></span>' +
                 pill('Remoto', null, null, state.remote, 'data-t="remote"') +
                 pill('Junior', null, null, state.junior, 'data-t="junior"') +
-                pill('★ Favoritas', null, null, state.fav, 'data-t="fav"');
+                pill('★ Favoritas', null, null, state.fav, 'data-t="fav"') +
+                pill('Ocultar abiertas', null, null, state.hideSeen, 'data-t="hideSeen"');
         }
 
         function card(o) {
             const s = srcOf(o.source), sc = o.score || 0;
             const cls = sc >= 65 ? 'good' : sc >= 40 ? 'ok' : '';
-            const fav = state.favs.has(o.url), hid = state.hidden.has(o.url);
+            const fav = state.favs.has(o.url), hid = state.hidden.has(o.url), seen = state.seen.has(o.url);
             const chips = [
                 o.added === today ? '<span class="chip new">Nueva</span>' : '',
                 o.level ? `<span class="chip ${esc(o.level)}">${esc(o.level)}</span>` : '',
                 o.modality ? `<span class="chip mod">${esc(o.modality)}</span>` : '',
                 ...(o.tags || []).map(t => `<button class="chip" data-tag="${esc(t)}">${esc(t)}</button>`)
             ].join('');
-            return `<article class="card ${fav ? 'fav' : ''} ${hid ? 'dim' : ''}" style="--c:${s.color}">
+            return `<article class="card ${fav ? 'fav' : ''} ${hid ? 'dim' : ''} ${seen ? 'seen' : ''}" data-url="${esc(o.url)}" style="--c:${s.color}">
                 <div class="top">
                     <a class="title" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener noreferrer">${esc(o.title || 'Sin título')}</a>
                     ${o.score != null ? `<div class="ring ${cls}" style="--p:${Math.max(0, Math.min(100, sc))}" title="Encaje con tu perfil"><span>${sc}</span></div>` : ''}
@@ -542,6 +553,7 @@
                 if (state.fav && !state.favs.has(o.url)) return false;
                 return !q || [o.title, o.company, o.location, ...(o.tags || [])].join(' ').toLowerCase().includes(q);
             });
+            list.sort((a, b) => state.seen.has(a.url) - state.seen.has(b.url));
             const all = state.offers;
             $('stats').innerHTML = `<b>${all.length}</b> ofertas · <b>${all.filter(o => o.level === 'junior').length}</b> junior · <b>${all.filter(o => o.modality === 'remoto').length}</b> remotas · <b>${all.filter(o => o.added === today).length}</b> nuevas hoy`;
             const nh = state.hidden.size;
@@ -560,6 +572,17 @@
             else if (b.dataset.hide) toggle(state.hidden, 'hidden', b.dataset.hide);
             else if (b.id === 'toggle-hidden') { state.showHidden = !state.showHidden; render(); }
         });
+        // al abrir una oferta (clic, clic central o teclado) se guarda como abierta al instante
+        const markSeen = e => {
+            const a = e.target.closest && e.target.closest('a.title'); if (!a) return;
+            if (e.type === 'auxclick' && e.button !== 1) return;
+            const card = a.closest('.card'), url = card && card.dataset.url;
+            if (!url || state.seen.has(url)) return;
+            state.seen.add(url); store.set('seen', state.seen);
+            card.classList.add('seen');
+        };
+        document.addEventListener('click', markSeen);
+        document.addEventListener('auxclick', markSeen);
         $('search').addEventListener('input', render);
         load();
     </script>
