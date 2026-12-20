@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T04:34:50Z",
+  "updated": "2026-12-20T04:31:51Z",
   "offers": [
     {
       "title": "Desarrollador/a Junior IA & GenAI| Barcelona, Madrid o Bilbao",
@@ -700,23 +700,6 @@
       "added": "2026-12-16"
     },
     {
-      "title": "Analista Programador/a Java",
-      "url": "https://www.tecnoempleo.com/analista-programador-java-grupo-digital/java/rf-116e191552e0a3fc1145",
-      "company": "Grupo Digital",
-      "location": "",
-      "tags": [
-        "java",
-        "programador",
-        "remoto"
-      ],
-      "source": "tecnoempleo",
-      "score": 36,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
       "title": "Ing desarrollo SW (JAVA)",
       "url": "https://es.linkedin.com/jobs/view/ing-desarrollo-sw-java-at-caf-construcciones-y-auxiliar-de-ferrocarriles-4502447982",
       "company": "CAF (Construcciones y Auxiliar de Ferrocarriles)",
@@ -945,6 +928,26 @@
       "modality": "remoto",
       "missing": [
         "PHP"
+      ],
+      "added": "2026-12-16"
+    },
+    {
+      "title": "Desarrollador/a Backend Java - AWS",
+      "url": "https://www.tecnoempleo.com/desarrollador-backend-java-aws-baoss/springboot-jpa/rf-186b1e22d277134dd04a",
+      "company": "Baoss",
+      "location": "",
+      "tags": [
+        "java",
+        "desarrollador",
+        "remoto",
+        "backend"
+      ],
+      "source": "tecnoempleo",
+      "score": 23,
+      "level": "",
+      "modality": "remoto",
+      "missing": [
+        "AWS"
       ],
       "added": "2026-12-16"
     }
