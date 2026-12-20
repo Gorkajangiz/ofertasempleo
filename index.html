@@ -393,6 +393,193 @@
             color: var(--ok);
         }
 
+        /* ---------- misión diaria / secciones ---------- */
+        .mission {
+            max-width: 920px;
+            margin: 0 auto 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.1rem 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .mission.won {
+            border-color: color-mix(in srgb, var(--good) 60%, #fff);
+            background: linear-gradient(180deg, #f4fbf7, #fff);
+        }
+
+        .m-main {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .m-title {
+            font-weight: 600;
+        }
+
+        .m-sub {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-top: .1rem;
+        }
+
+        .bar {
+            height: 10px;
+            border-radius: 999px;
+            background: var(--chip);
+            margin-top: .6rem;
+            overflow: hidden;
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent), var(--good));
+            transition: width .5s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .m-badges {
+            display: flex;
+            gap: .5rem;
+        }
+
+        .badge {
+            text-align: center;
+            background: var(--chip);
+            border-radius: 16px;
+            padding: .4rem .8rem;
+            min-width: 76px;
+        }
+
+        .badge b {
+            display: block;
+            font-size: 1.15rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .badge span {
+            font-size: .72rem;
+            color: var(--muted);
+        }
+
+        .m-goal {
+            border: 0;
+            background: none;
+            cursor: pointer;
+            text-decoration: underline dotted;
+            color: inherit;
+        }
+
+        .sec {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: .8rem;
+        }
+
+        .sec small {
+            font-weight: 400;
+            color: var(--muted);
+            font-size: .85rem;
+        }
+
+        .sec button {
+            margin-left: auto;
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 999px;
+            padding: .25rem .8rem;
+            cursor: pointer;
+            font-size: .82rem;
+            color: var(--muted);
+        }
+
+        .sec button:hover {
+            background: var(--chip);
+        }
+
+        .card.done {
+            border-color: color-mix(in srgb, var(--good) 55%, #fff);
+            background: #f7fcf9;
+        }
+
+        .done-btn {
+            position: relative;
+            z-index: 1;
+            border: 1px solid color-mix(in srgb, var(--good) 55%, #fff);
+            background: #fff;
+            color: var(--good-text);
+            border-radius: 999px;
+            padding: .2rem .8rem;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: .3rem;
+        }
+
+        .done-btn:hover {
+            background: var(--good);
+            color: #fff;
+        }
+
+        .done-btn.undo {
+            border-color: var(--border);
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .done-btn.undo:hover {
+            background: var(--chip);
+            color: var(--text);
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 1.5rem;
+            transform: translate(-50%, 20px);
+            background: #2f3747;
+            color: #fff;
+            padding: .6rem 1.2rem;
+            border-radius: 999px;
+            opacity: 0;
+            transition: opacity .25s, transform .25s;
+            z-index: 20;
+            pointer-events: none;
+            font-size: .9rem;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        .confetti {
+            position: fixed;
+            top: -2rem;
+            z-index: 30;
+            pointer-events: none;
+            font-size: 1.4rem;
+            animation: fall 1.8s ease-in forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(540deg);
+                opacity: .9;
+            }
+        }
+
         .empty {
             grid-column: 1 / -1;
             text-align: center;
@@ -448,7 +635,10 @@
             <div class="pills" id="pills"></div>
         </div>
 
+        <section class="mission" id="mission"></section>
+
         <main id="main"></main>
+        <div class="toast" id="toast"></div>
 
         <footer>
             <p>Ordenadas por encaje con tu perfil. Fuentes: InfoJobs, LinkedIn, Indeed, Tecnoempleo, getManfred y
@@ -475,7 +665,12 @@
             set: (k, v) => { try { localStorage.setItem(k, JSON.stringify([...v])); } catch (e) { } }
         };
         const state = { offers: [], src: '', remote: false, junior: false, fav: false, showHidden: false, hideSeen: false,
-            favs: store.get('favs'), hidden: store.get('hidden'), seen: store.get('seen') };
+            favs: store.get('favs'), hidden: store.get('hidden'), seen: store.get('seen'),
+            done: (() => { try { return JSON.parse(localStorage.getItem('done') || '{}') || {}; } catch (e) { return {}; } })(),
+            showLow: false, showDone: true,
+            goal: +localStorage.getItem('goal') || 5 };
+        const THRESH = 50; // % mínimo de encaje para ir a "Por rellenar"
+        const saveDone = () => { try { localStorage.setItem('done', JSON.stringify(state.done)); } catch (e) { } };
         const today = new Date().toLocaleDateString('sv-SE');
 
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -518,14 +713,14 @@
         function card(o) {
             const s = srcOf(o.source), sc = o.score || 0;
             const cls = sc >= 65 ? 'good' : sc >= 40 ? 'ok' : '';
-            const fav = state.favs.has(o.url), hid = state.hidden.has(o.url), seen = state.seen.has(o.url);
+            const fav = state.favs.has(o.url), hid = state.hidden.has(o.url), seen = state.seen.has(o.url), isDone = !!state.done[o.url];
             const chips = [
                 o.added === today ? '<span class="chip new">Nueva</span>' : '',
                 o.level ? `<span class="chip ${esc(o.level)}">${esc(o.level)}</span>` : '',
                 o.modality ? `<span class="chip mod">${esc(o.modality)}</span>` : '',
                 ...(o.tags || []).map(t => `<button class="chip" data-tag="${esc(t)}">${esc(t)}</button>`)
             ].join('');
-            return `<article class="card ${fav ? 'fav' : ''} ${hid ? 'dim' : ''} ${seen ? 'seen' : ''}" data-url="${esc(o.url)}" style="--c:${s.color}">
+            return `<article class="card ${fav ? 'fav' : ''} ${hid ? 'dim' : ''} ${seen ? 'seen' : ''} ${isDone ? 'done' : ''}" data-url="${esc(o.url)}" style="--c:${s.color}">
                 <div class="top">
                     <a class="title" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener noreferrer">${esc(o.title || 'Sin título')}</a>
                     ${o.score != null ? `<div class="ring ${cls}" style="--p:${Math.max(0, Math.min(100, sc))}" title="Encaje con tu perfil"><span>${sc}</span></div>` : ''}
@@ -536,6 +731,8 @@
                 <div class="foot">
                     <span class="src">${esc(s.name)}</span>
                     <span class="actions">
+                        ${isDone ? `<button class="done-btn undo" data-undo="${esc(o.url)}" title="Volver a Por rellenar">↺ Deshacer</button>`
+                    : `<button class="done-btn" data-done="${esc(o.url)}" title="Marcar como rellenada">✓ Rellenada</button>`}
                         <button class="icon-btn ${fav ? 'on' : ''}" data-fav="${esc(o.url)}" title="Favorita">${fav ? '★' : '☆'}</button>
                         <button class="icon-btn" data-hide="${esc(o.url)}" title="${hid ? 'Recuperar' : 'Descartar'}">${hid ? '↺' : '✕'}</button>
                     </span>
@@ -558,7 +755,76 @@
             $('stats').innerHTML = `<b>${all.length}</b> ofertas · <b>${all.filter(o => o.level === 'junior').length}</b> junior · <b>${all.filter(o => o.modality === 'remoto').length}</b> remotas · <b>${all.filter(o => o.added === today).length}</b> nuevas hoy`;
             const nh = state.hidden.size;
             $('hidden-note').innerHTML = nh ? `<button id="toggle-hidden">${state.showHidden ? 'Ocultar' : 'Mostrar'} ${nh} descartada${nh > 1 ? 's' : ''}</button>` : '';
-            $('main').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">No hay ofertas con estos filtros.</div>';
+            const sc = o => o.score || 0;
+            const todo = list.filter(o => !state.done[o.url] && sc(o) >= THRESH);
+            const dn = list.filter(o => state.done[o.url]).sort((a, b) => state.done[b.url].localeCompare(state.done[a.url]));
+            const low = list.filter(o => !state.done[o.url] && sc(o) < THRESH);
+            const lowOpen = state.showLow || !!q;
+            const sec = (t, sub, btn) => `<h2 class="sec">${t} <small>${sub}</small>${btn || ''}</h2>`;
+            let h = sec('🎯 Por rellenar', `${todo.length} con encaje ≥ ${THRESH}%`);
+            h += todo.length ? todo.map(card).join('')
+                : `<div class="empty">${list.length ? 'Bandeja limpia ✨ No quedan ofertas buenas por rellenar.' : 'No hay ofertas con estos filtros.'}</div>`;
+            if (dn.length) {
+                h += sec('✅ Rellenadas', `${dn.length}`, `<button data-t="showDone">${state.showDone ? 'Plegar' : 'Desplegar'}</button>`);
+                if (state.showDone) h += dn.map(card).join('');
+            }
+            if (low.length) {
+                h += sec('📂 Más ofertas', `${low.length} con encaje < ${THRESH}%`, q ? '' : `<button data-t="showLow">${state.showLow ? 'Plegar' : 'Ver'}</button>`);
+                if (lowOpen) h += low.map(card).join('');
+            }
+            $('main').innerHTML = h;
+            renderMission();
+        }
+
+        const dayStr = d => d.toLocaleDateString('sv-SE');
+        function streak() {
+            const days = new Set(Object.values(state.done));
+            const d = new Date();
+            if (!days.has(dayStr(d))) d.setDate(d.getDate() - 1); // aún no has rellenado hoy: no rompe la racha
+            let n = 0;
+            while (days.has(dayStr(d))) { n++; d.setDate(d.getDate() - 1); }
+            return n;
+        }
+
+        function renderMission() {
+            const doneToday = Object.values(state.done).filter(d => d === today).length;
+            const total = Object.keys(state.done).length;
+            const left = state.offers.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && (o.score || 0) >= THRESH).length;
+            const won = doneToday >= state.goal, pct = Math.min(100, doneToday / state.goal * 100);
+            const msg = won ? '🎉 ¡Misión cumplida! Todo lo que hagas ahora es extra.'
+                : doneToday === 0 ? 'Rellena tu primera oferta de hoy para empezar la racha.'
+                    : `Te ${state.goal - doneToday === 1 ? 'falta 1' : 'faltan ' + (state.goal - doneToday)} para la meta de hoy.`;
+            $('mission').className = 'mission' + (won ? ' won' : '');
+            $('mission').innerHTML = `<div class="m-main">
+                    <div class="m-title">Misión de hoy: ${doneToday} / <button class="m-goal" id="goal" title="Cambiar la meta diaria">${state.goal}</button> ofertas rellenadas</div>
+                    <div class="m-sub">${msg} · ${left} buenas pendientes</div>
+                    <div class="bar"><i style="width:${pct}%"></i></div>
+                </div>
+                <div class="m-badges">
+                    <div class="badge"><b>🔥 ${streak()}</b><span>días de racha</span></div>
+                    <div class="badge"><b>${total}</b><span>rellenadas en total</span></div>
+                </div>`;
+        }
+
+        let toastT;
+        function toast(t) {
+            const el = $('toast'); el.textContent = t; el.classList.add('show');
+            clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+        function confetti() {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            for (let i = 0; i < 28; i++) {
+                const c = document.createElement('span'); c.className = 'confetti';
+                c.textContent = ['🎉', '✨', '⭐', '💙', '🟡'][i % 5];
+                c.style.left = Math.random() * 100 + 'vw'; c.style.animationDelay = Math.random() * .5 + 's';
+                document.body.appendChild(c); setTimeout(() => c.remove(), 2600);
+            }
+        }
+        function markDone(url) {
+            state.done[url] = today; saveDone(); render();
+            const n = Object.values(state.done).filter(d => d === today).length;
+            if (n === state.goal) { toast(`🎉 ¡Meta de hoy cumplida! ${n}/${state.goal}`); confetti(); }
+            else toast(n < state.goal ? `+1 · ${n}/${state.goal} hoy 💪` : `+1 extra · ${n} hoy 🚀`);
         }
 
         const toggle = (set, key, url) => { set.has(url) ? set.delete(url) : set.add(url); store.set(key, set); render(); };
@@ -568,6 +834,12 @@
             if (b.dataset.src !== undefined) { state.src = state.src === b.dataset.src ? '' : b.dataset.src; render(); }
             else if (b.dataset.t) { state[b.dataset.t] = !state[b.dataset.t]; render(); }
             else if (b.dataset.tag) { $('search').value = b.dataset.tag; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            else if (b.dataset.done) markDone(b.dataset.done);
+            else if (b.dataset.undo) { delete state.done[b.dataset.undo]; saveDone(); render(); }
+            else if (b.id === 'goal') {
+                const v = parseInt(prompt('¿Cuántas ofertas quieres rellenar al día?', state.goal), 10);
+                if (v > 0) { state.goal = v; localStorage.setItem('goal', v); render(); }
+            }
             else if (b.dataset.fav) toggle(state.favs, 'favs', b.dataset.fav);
             else if (b.dataset.hide) toggle(state.hidden, 'hidden', b.dataset.hide);
             else if (b.id === 'toggle-hidden') { state.showHidden = !state.showHidden; render(); }
