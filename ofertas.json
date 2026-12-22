@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T04:32:38Z",
+  "updated": "2026-12-22T04:35:45Z",
   "offers": [
     {
       "title": "Desarrollador/a Junior IA & GenAI| Barcelona, Madrid o Bilbao",
@@ -118,25 +118,6 @@
       "added": "2026-12-16"
     },
     {
-      "title": "FullStack Developers",
-      "url": "https://www.tecnoempleo.com/fullstack-developers-seltime/java-angular/rf-313a1dc332208366774d",
-      "company": "Seltime",
-      "location": "",
-      "tags": [
-        "angular",
-        "java",
-        "fullstack",
-        "developer",
-        "remoto"
-      ],
-      "source": "tecnoempleo",
-      "score": 73,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
       "title": "Full Stack Developer – Java / Spring Boot / Angular",
       "url": "https://job.tecdata.es/jobs/8790711-full-stack-developer-java-spring-boot-angular",
       "company": "Tecdata Engineering",
@@ -157,6 +138,25 @@
         "DevOps/CI"
       ],
       "added": "2026-12-16"
+    },
+    {
+      "title": "Desarrollador/a SQL, PL/SQL, Java y JavaScript. Teletrabajo 100%",
+      "url": "https://www.infojobs.net/madrid/desarrollador-sql-pl-sql-java-javascript.-teletrabajo-100/of-iae81d2e07a4291bdd6b16a0c3ef609",
+      "company": "Second Window",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "javascript",
+        "sql",
+        "pl/sql",
+        "oracle"
+      ],
+      "source": "infojobs",
+      "score": 68,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-22"
     },
     {
       "title": "DESARROLLADORES JAVA",
@@ -257,25 +257,6 @@
         "Azure"
       ],
       "added": "2026-12-19"
-    },
-    {
-      "title": "Full Stack Developer",
-      "url": "https://www.tecnoempleo.com/full-stack-developer-serem/java-spring-boot/rf-a4641c5ed22d83bf6c40",
-      "company": "Serem",
-      "location": "",
-      "tags": [
-        "java",
-        "spring boot",
-        "spring",
-        "full stack",
-        "developer"
-      ],
-      "source": "tecnoempleo",
-      "score": 62,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-18"
     },
     {
       "title": "Desarrollador/a Angular Java Claude Code",
@@ -499,25 +480,25 @@
       "added": "2026-12-17"
     },
     {
-      "title": "Analista Programador/a Java. Remoto",
-      "url": "https://es.linkedin.com/jobs/view/analista-programador-a-java-remoto-at-experience-it-solutions-4501941886",
-      "company": "eXperience IT Solutions",
-      "location": "Madrid, Community of Madrid, Spain",
+      "title": "Consultor/a RPA - Junior UiPath",
+      "url": "https://careers.ey.com/ey/job/Bilbao-Consultora-RPA-Junior-UiPath-48009/1459635633",
+      "company": "EY",
+      "location": "Bilbao, Spain (Bizkaia)",
       "tags": [
-        "angular",
         "java",
-        "spring boot",
-        "spring",
-        "oracle"
+        "sql",
+        "sql server",
+        "junior",
+        "desarrollador"
       ],
-      "source": "linkedin",
-      "score": 47,
-      "level": "",
-      "modality": "remoto",
+      "source": "indeed",
+      "score": 49,
+      "level": "junior",
+      "modality": "híbrido",
       "missing": [
-        "Kubernetes"
+        "C#"
       ],
-      "added": "2026-12-16"
+      "added": "2026-12-22"
     },
     {
       "title": "Programadores y Analistas Java",
@@ -594,6 +575,25 @@
       "added": "2026-12-16"
     },
     {
+      "title": "Desarrollador/a Backend experiencia Tesorería",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-backend-experiencia-tesorer%C3%ADa-at-sopra-steria-4501999130",
+      "company": "Sopra Steria",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "java",
+        "spring",
+        "desarrollador",
+        "remoto",
+        "backend"
+      ],
+      "source": "linkedin",
+      "score": 41,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-16"
+    },
+    {
       "title": "Analista Programador/a PL/SQL y Unix | TELETRABAJO",
       "url": "https://www.infojobs.net/madrid/analista-programador-pl-sql-unix-teletrabajo/of-ia20208f4d447709d0fad1ad64f2a81",
       "company": "Grupo Hasten",
@@ -633,6 +633,24 @@
       "added": "2026-12-19"
     },
     {
+      "title": "Analista Programador PL/SQL - Unix, Shell Scripting (Inglés alto)",
+      "url": "https://www.infojobs.net/madrid/analista-programador-pl-sql-unix-shell-scripting-ingles-alto/of-i8d9dced6c94997ba5523e33b523d3b",
+      "company": "M & GT Consulting",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "sql",
+        "pl/sql",
+        "programador",
+        "remoto"
+      ],
+      "source": "infojobs",
+      "score": 38,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-22"
+    },
+    {
       "title": "Desarrollador/a Java | Entorno Industrial",
       "url": "https://www.infojobs.net/onati/desarrollador-java-entorno-industrial/of-i9d70a58ecf46f69befa0198f09364e",
       "company": "BETWEEN Group",
@@ -645,6 +663,23 @@
       "score": 37,
       "level": "",
       "modality": "",
+      "missing": [],
+      "added": "2026-12-16"
+    },
+    {
+      "title": "Analista Programador/a Java",
+      "url": "https://www.tecnoempleo.com/analista-programador-java-grupo-digital/java/rf-116e191552e0a3fc1145",
+      "company": "Grupo Digital",
+      "location": "",
+      "tags": [
+        "java",
+        "programador",
+        "remoto"
+      ],
+      "source": "tecnoempleo",
+      "score": 36,
+      "level": "",
+      "modality": "remoto",
       "missing": [],
       "added": "2026-12-16"
     },
@@ -729,46 +764,6 @@
         "teletrabajo"
       ],
       "source": "infojobs",
-      "score": 34,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Desarrollador/a Java Spring Boot – 100% REMOTO",
-      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-java-spring-boot-%E2%80%93-100%25-remoto-at-infortec-consultores-4501998467",
-      "company": "Infortec Consultores",
-      "location": "Madrid, Community of Madrid, Spain",
-      "tags": [
-        "java",
-        "spring boot",
-        "spring",
-        "docker",
-        "desarrollador"
-      ],
-      "source": "linkedin",
-      "score": 34,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "Kubernetes",
-        "DevOps/CI"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "IT Analista Funcional",
-      "url": "https://www.tecnoempleo.com/it-analista-funcional-michael-page/oracle-sql/rf-e411108c82d313dee34b",
-      "company": "Michael Page",
-      "location": "",
-      "tags": [
-        "sql",
-        "oracle",
-        "remoto",
-        "jira"
-      ],
-      "source": "tecnoempleo",
       "score": 34,
       "level": "",
       "modality": "remoto",
@@ -873,6 +868,22 @@
       "added": "2026-12-19"
     },
     {
+      "title": "Consultores/as SAP SuccessFactors Employee Central (EC) / Employee Central Payroll (ECP)",
+      "url": "https://es.linkedin.com/jobs/view/consultores-as-sap-successfactors-employee-central-ec-employee-central-payroll-ecp-at-arelance-4504803551",
+      "company": "Arelance",
+      "location": "Bizkaia, Basque Country, Spain",
+      "tags": [
+        "sap",
+        "hibrido"
+      ],
+      "source": "linkedin",
+      "score": 28,
+      "level": "",
+      "modality": "híbrido",
+      "missing": [],
+      "added": "2026-12-22"
+    },
+    {
       "title": "DESARROLLADOR/A FRONTEND - ANGULAR, REACT, TYPESCRIPT - REMOTO",
       "url": "https://www.infojobs.net/madrid/desarrollador-frontend-angular-react-typescript-remoto/of-i1812eea0fb4407b08f076ea7707380",
       "company": "IRIUM SOLUCIONES Y SISTEMAS",
@@ -894,6 +905,26 @@
       "added": "2026-12-18"
     },
     {
+      "title": "Desarrollador/a Java e Informatica PowerCenter | ETL · Azure  con inglés (100% remoto, teletrabajo) (NI03)",
+      "url": "https://www.infojobs.net/madrid/desarrollador-java-informatica-powercenter-etl-azure-con-ingles-100-remoto-teletrabajo-ni03/of-i31ccf0cee34ecd82c9ac60ac92c8d3",
+      "company": "Mensoft Consultores, S.L",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "desarrollador",
+        "remoto",
+        "teletrabajo"
+      ],
+      "source": "infojobs",
+      "score": 23,
+      "level": "",
+      "modality": "remoto",
+      "missing": [
+        "Azure"
+      ],
+      "added": "2026-12-22"
+    },
+    {
       "title": "Desarrollador/a Frontend Cells - 100 % Remoto",
       "url": "https://www.infojobs.net/madrid/desarrollador-frontend-cells-100-remoto/of-i244db5b4de44dcb3c57e012e71599c",
       "company": "SEREM Consultoría Empresarial",
@@ -908,47 +939,6 @@
       "level": "",
       "modality": "remoto",
       "missing": [],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Desarrollador/a Fullstack Java, PHP y Angular | 100% TELETRABAJO",
-      "url": "https://www.grupohasten.com/oferta/desarrollador-a-fullstack-java-php-y-angular-100-teletrabajo",
-      "company": "Hasten Group",
-      "location": "En remoto, Spain",
-      "tags": [
-        "angular",
-        "java",
-        "fullstack",
-        "desarrollador",
-        "remoto"
-      ],
-      "source": "indeed",
-      "score": 23,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "PHP"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Desarrollador/a Backend Java - AWS",
-      "url": "https://www.tecnoempleo.com/desarrollador-backend-java-aws-baoss/springboot-jpa/rf-186b1e22d277134dd04a",
-      "company": "Baoss",
-      "location": "",
-      "tags": [
-        "java",
-        "desarrollador",
-        "remoto",
-        "backend"
-      ],
-      "source": "tecnoempleo",
-      "score": 23,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "AWS"
-      ],
       "added": "2026-12-16"
     }
   ]
