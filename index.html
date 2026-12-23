@@ -670,8 +670,8 @@
         <div class="toast" id="toast"></div>
 
         <footer>
-            <p>Ordenadas por encaje con tu perfil. Fuentes: InfoJobs, LinkedIn, Indeed, Tecnoempleo, getManfred y
-                <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>.</p>
+            <p>Ordenadas por encaje con tu perfil. Fuentes: InfoJobs, LinkedIn, Indeed, Tecnoempleo, getManfred,
+                <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>, Jobicy y Remotive.</p>
             <p id="hidden-note" style="margin-top:.4rem"></p>
         </footer>
     </div>
@@ -684,7 +684,9 @@
             indeed: { name: 'Indeed', color: '#a994dd' },
             tecnoempleo: { name: 'Tecnoempleo', color: '#78c4a0' },
             getmanfred: { name: 'getManfred', color: '#e59ab4' },
-            remoteok: { name: 'Remote OK', color: '#e3c06b' }
+            remoteok: { name: 'Remote OK', color: '#e3c06b' },
+            jobicy: { name: 'Jobicy', color: '#7fc8d6' },
+            remotive: { name: 'Remotive', color: '#c9a0e0' }
         };
         const srcOf = s => SOURCES[s] || { name: s || 'Otras', color: '#9aa5b8' };
 
@@ -698,6 +700,9 @@
             done: (() => { try { return JSON.parse(localStorage.getItem('done') || '{}') || {}; } catch (e) { return {}; } })(),
             };
         const THRESH = 65; // % mínimo de encaje para entrar en la cola
+        const NEW_THRESH = 45, NEW_DAYS = 3; // ofertas recientes con encaje decente también entran en la cola
+        const newCutoff = (() => { const d = new Date(); d.setDate(d.getDate() - (NEW_DAYS - 1)); return d.toLocaleDateString('sv-SE'); })();
+        const inQueueScore = o => (o.score || 0) >= THRESH || ((o.score || 0) >= NEW_THRESH && (o.added || '') >= newCutoff);
         const saveDone = () => { try { localStorage.setItem('done', JSON.stringify(state.done)); } catch (e) { } };
         const today = new Date().toLocaleDateString('sv-SE');
         // Borrón y cuenta nueva: lo publicado antes de CUTOFF se da por rellenado (una sola vez por navegador).
@@ -793,13 +798,13 @@
             const nh = state.hidden.size;
             $('hidden-note').innerHTML = nh ? `<button id="toggle-hidden">${state.showHidden ? 'Ocultar' : 'Mostrar'} ${nh} descartada${nh > 1 ? 's' : ''}</button>` : '';
             const sc = o => o.score || 0;
-            const queue = list.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && sc(o) >= THRESH);
+            const queue = list.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && inQueueScore(o));
             const dn = list.filter(o => state.done[o.url]).sort((a, b) => (state.done[b.url] === 'archivada' ? '' : state.done[b.url]).localeCompare(state.done[a.url] === 'archivada' ? '' : state.done[a.url]));
             const rest = list.filter(o => !state.done[o.url] && !queue.includes(o));
             const sec = (t, sub, extra) => `<h2 class="sec">${t} <small>${sub}</small>${extra || ''}</h2>`;
             const arrows = '<span class="arrows"><button data-scroll="-1" aria-label="Anterior">‹</button><button data-scroll="1" aria-label="Siguiente">›</button></span>';
             const rowTop = document.getElementById('queue') ? document.getElementById('queue').scrollLeft : 0;
-            let h = sec('🎯 Cola de hoy', `${queue.length} con encaje ≥ ${THRESH}%`, queue.length > 1 ? arrows : '');
+            let h = sec('🎯 Cola de hoy', `${queue.length} con encaje ≥ ${THRESH}% o nuevas ≥ ${NEW_THRESH}%`, queue.length > 1 ? arrows : '');
             h += queue.length ? `<div class="queue" id="queue">${queue.map(card).join('')}</div>`
                 : `<div class="empty">${list.length ? 'Cola vaciada ✨ Vuelve cuando entren ofertas nuevas.' : 'No hay ofertas con estos filtros.'}</div>`;
             if (dn.length) h += sec('✅ Rellenadas', `${dn.length}`) + dn.map(card).join('');
@@ -822,7 +827,7 @@
         function renderMission() {
             const doneToday = Object.values(state.done).filter(d => d === today).length;
             const total = Object.values(state.done).filter(d => d !== 'archivada').length;
-            const left = state.offers.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && (o.score || 0) >= THRESH).length;
+            const left = state.offers.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && inQueueScore(o)).length;
             const won = left === 0 && doneToday > 0, pct = doneToday + left ? doneToday / (doneToday + left) * 100 : 0;
             const msg = won ? '🎉 ¡Cola vaciada! Mañana, más.'
                 : left === 0 ? 'Cola vacía: no hay ofertas nuevas que te encajen.'
@@ -857,7 +862,7 @@
         function markDone(url) {
             state.done[url] = today; saveDone(); render();
             const n = Object.values(state.done).filter(d => d === today).length;
-            const left = state.offers.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && (o.score || 0) >= THRESH).length;
+            const left = state.offers.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && inQueueScore(o)).length;
             if (left === 0) { toast(`🎉 ¡Cola vaciada! ${n} rellenadas hoy`); confetti(); }
             else toast(`+1 · ${n} hoy · quedan ${left} 💪`);
         }
