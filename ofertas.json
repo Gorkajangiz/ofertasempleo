@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-23T04:27:11Z",
+  "updated": "2026-12-24T07:29:49Z",
   "offers": [
     {
       "title": "Desarrollador/a Junior IA & GenAI| Barcelona, Madrid o Bilbao",
-      "url": "https://knowmadmood.teamtailor.com/jobs/8905543-desarrollador-a-junior-ia-genai-barcelona-madrid-o-bilbao",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-junior-ia-genai-barcelona-madrid-o-bilbao-at-knowmad-mood-4502479396",
       "company": "knowmad mood",
-      "location": "Bilbao,Spain, Bilbao, Spain (Bizkaia)",
+      "location": "Bilbao, Basque Country, Spain",
       "tags": [
         "angular",
         "java",
@@ -13,12 +13,31 @@
         "spring",
         "junior"
       ],
-      "source": "indeed",
+      "source": "linkedin",
       "score": 105,
       "level": "junior",
       "modality": "remoto",
       "missing": [],
-      "added": "2026-12-18"
+      "added": "2026-12-24"
+    },
+    {
+      "title": "Junior Java Engineer + IA (100% teletrabajo)",
+      "url": "https://es.linkedin.com/jobs/view/junior-java-engineer-%2B-ia-100%25-teletrabajo-at-knowmad-mood-4502488115",
+      "company": "knowmad mood",
+      "location": "Spain",
+      "tags": [
+        "angular",
+        "java",
+        "spring boot",
+        "spring",
+        "full stack"
+      ],
+      "source": "linkedin",
+      "score": 105,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-24"
     },
     {
       "title": "DESARROLLADOR JAVA/ANDROID PERFIL JUNIOR",
@@ -218,6 +237,26 @@
       "added": "2026-12-16"
     },
     {
+      "title": "Ingeniero/a de Documentación y Automatización Junior con Alemán",
+      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-de-documentaci%C3%B3n-y-automatizaci%C3%B3n-junior-con-alem%C3%A1n-at-elecnor-group-4505152887",
+      "company": "Elecnor Group",
+      "location": "Bilbao, Basque Country, Spain",
+      "tags": [
+        "sql",
+        "junior",
+        "html",
+        "git"
+      ],
+      "source": "linkedin",
+      "score": 64,
+      "level": "junior",
+      "modality": "",
+      "missing": [
+        "Python"
+      ],
+      "added": "2026-12-24"
+    },
+    {
       "title": "Desarrolladores de Java y Angular (con flexibilidad de teletrabajo )",
       "url": "https://www.infojobs.net/sant-cugat-del-valles/desarrolladores-java-angular-con-flexibilidad-teletrabajo/of-ie1829c20754b1b83923643fc3897e3",
       "company": "Linecom Networks",
@@ -315,6 +354,23 @@
       "added": "2026-12-16"
     },
     {
+      "title": "DESARROLLADOR/A MUREX DATAMART JUNIOR - REMOTO",
+      "url": "https://www.infojobs.net/madrid/desarrollador-murex-datamart-junior-remoto/of-i5efe46288649f7aca039acd18a8ea8",
+      "company": "IRIUM SOLUCIONES Y SISTEMAS",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "junior",
+        "desarrollador",
+        "remoto"
+      ],
+      "source": "infojobs",
+      "score": 53,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-24"
+    },
+    {
       "title": "Desarrollador/a Frontend Angular | TypeScript, RxJS y APIs REST | 100% Remoto",
       "url": "https://www.infojobs.net/barcelona/desarrollador-frontend-angular-typescript-rxjs-apis-rest-100-remoto/of-i9df9dfa30248688772108fae53825e",
       "company": "KEAPPS",
@@ -332,6 +388,23 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-19"
+    },
+    {
+      "title": "Elixir Software Engineer (Junior) 25-35k - Remote",
+      "url": "https://es.linkedin.com/jobs/view/elixir-software-engineer-junior-25-35k-remote-at-bizneo-hr-4492597138",
+      "company": "Bizneo HR",
+      "location": "Spain",
+      "tags": [
+        "junior",
+        "desarrollador",
+        "teletrabajo"
+      ],
+      "source": "linkedin",
+      "score": 53,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-24"
     },
     {
       "title": "Desarrollador/a Java Spring Boot - 100% REMOTO",
@@ -425,6 +498,24 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-16"
+    },
+    {
+      "title": "Técnico/a DevOps de soporte L2 (junior) | 100 % remoto desde España",
+      "url": "https://www.infojobs.net/madrid/tecnico-devops-soporte-l2-junior-100-remoto-desde-espana/of-i93820a88324393b1b314dfd7d272e5",
+      "company": "METRICA CONSULTING",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "junior",
+        "remoto"
+      ],
+      "source": "infojobs",
+      "score": 49,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [
+        "DevOps/CI"
+      ],
+      "added": "2026-12-24"
     },
     {
       "title": "Desarrollador/a Full Stack Java (APX / ASO / CELLS) - 100% Teletrabajo",
@@ -531,6 +622,27 @@
       "added": "2026-12-23"
     },
     {
+      "title": "Analista Programador/a Java. Remoto",
+      "url": "https://es.linkedin.com/jobs/view/analista-programador-a-java-remoto-at-experience-it-solutions-4501941886",
+      "company": "eXperience IT Solutions",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "angular",
+        "java",
+        "spring boot",
+        "spring",
+        "oracle"
+      ],
+      "source": "linkedin",
+      "score": 47,
+      "level": "",
+      "modality": "remoto",
+      "missing": [
+        "Kubernetes"
+      ],
+      "added": "2026-12-16"
+    },
+    {
       "title": "Programadores y Analistas Java",
       "url": "https://www.tecnoempleo.com/programadores-analistas-java-arelance/sql-git/rf-501612818262f3595e47",
       "company": "Arelance",
@@ -589,6 +701,25 @@
       "added": "2026-12-16"
     },
     {
+      "title": "Programador/a Junior COBOL AS/400 - Teletrabajo",
+      "url": "https://www.infojobs.net/vacante/programador-junior-cobol-400-teletrabajo/of-if2bd0e2cda41aa80f7807d507858c3",
+      "company": "KRELL CONSULTING & TRAINING",
+      "location": "Alacant/Alicante (Alicante/Alacant)",
+      "tags": [
+        "junior",
+        "programador",
+        "teletrabajo"
+      ],
+      "source": "infojobs",
+      "score": 45,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [
+        "COBOL"
+      ],
+      "added": "2026-12-24"
+    },
+    {
       "title": "Programador/a Java, Oracle y Shell Script (Inglés B2) - 100% Teletrabajo",
       "url": "https://www.infojobs.net/madrid/programador-java-oracle-shell-script-ingles-b2-100-teletrabajo/of-ie77294bd9548cebeec591eebf3de38",
       "company": "Second Window",
@@ -607,6 +738,45 @@
       "added": "2026-12-16"
     },
     {
+      "title": "Programador/a Junior COBOL AS/400 – Teletrabajo",
+      "url": "https://es.linkedin.com/jobs/view/programador-a-junior-cobol-as-400-%E2%80%93-teletrabajo-at-krell-4505928042",
+      "company": "Krell",
+      "location": "Spain",
+      "tags": [
+        "junior",
+        "programador",
+        "remoto",
+        "teletrabajo"
+      ],
+      "source": "linkedin",
+      "score": 45,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [
+        "COBOL"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "title": "Full-Stack Engineer - Creative Agents",
+      "url": "https://jobicy.com/jobs/170160-full-stack-engineer-creative-agents-2",
+      "company": "Elevenlabs",
+      "location": "Europe",
+      "tags": [
+        "full stack",
+        "full-stack",
+        "developer",
+        "backend",
+        "frontend"
+      ],
+      "source": "jobicy",
+      "score": 43,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-24"
+    },
+    {
       "title": "Desarrollador/a Java (UDA)",
       "url": "https://careers.soprasteria.es/job/desarrollador-a-java-uda-in-bilbao-spain-jid-10200",
       "company": "Sopra Steria",
@@ -622,6 +792,25 @@
       "score": 42,
       "level": "",
       "modality": "híbrido",
+      "missing": [],
+      "added": "2026-12-16"
+    },
+    {
+      "title": "Desarrollador/a Backend experiencia Tesorería",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-backend-experiencia-tesorer%C3%ADa-at-sopra-steria-4501999130",
+      "company": "Sopra Steria",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "java",
+        "spring",
+        "desarrollador",
+        "remoto",
+        "backend"
+      ],
+      "source": "linkedin",
+      "score": 41,
+      "level": "",
+      "modality": "remoto",
       "missing": [],
       "added": "2026-12-16"
     },
@@ -683,26 +872,6 @@
       "added": "2026-12-22"
     },
     {
-      "title": "Tecnico/a DevOps CI/CD",
-      "url": "https://www.tecnoempleo.com/tecnico-devops-ci-cd-grupo-digital/ci-cd-java/rf-de151e6452ec13d4294f",
-      "company": "Grupo Digital",
-      "location": "",
-      "tags": [
-        "java",
-        "spring boot",
-        "spring",
-        "remoto"
-      ],
-      "source": "tecnoempleo",
-      "score": 38,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "DevOps/CI"
-      ],
-      "added": "2026-12-23"
-    },
-    {
       "title": "Desarrollador/a Java | Entorno Industrial",
       "url": "https://www.infojobs.net/onati/desarrollador-java-entorno-industrial/of-i9d70a58ecf46f69befa0198f09364e",
       "company": "BETWEEN Group",
@@ -717,6 +886,47 @@
       "modality": "",
       "missing": [],
       "added": "2026-12-16"
+    },
+    {
+      "title": "Deloitte SW Engineer - Experience Cloud Native AWS Bilbao",
+      "url": "https://es.linkedin.com/jobs/view/deloitte-sw-engineer-experience-cloud-native-aws-bilbao-at-deloitte-4500746172",
+      "company": "Deloitte",
+      "location": "Greater Bilbao Metropolitan Area",
+      "tags": [
+        "java",
+        "docker",
+        "junior",
+        "desarrollador",
+        "developer"
+      ],
+      "source": "linkedin",
+      "score": 37,
+      "level": "junior",
+      "modality": "híbrido",
+      "missing": [
+        "Python",
+        "AWS",
+        "Kubernetes",
+        "IA/ML"
+      ],
+      "added": "2026-12-16"
+    },
+    {
+      "title": "Desarrollador/a Java - APX",
+      "url": "https://www.infojobs.net/madrid/desarrollador-java-apx/of-ifb5295b7254f6bb561b5a6e530b82f",
+      "company": "M & GT Consulting",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "desarrollador",
+        "remoto"
+      ],
+      "source": "infojobs",
+      "score": 36,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-24"
     },
     {
       "title": "Programador/a Java",
@@ -747,215 +957,6 @@
       ],
       "source": "tecnoempleo",
       "score": 36,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Java developer",
-      "url": "https://www.tecnoempleo.com/java-developer-ust/api-sdlc/rf-d5de1f4272ae93fb324b",
-      "company": "UST",
-      "location": "",
-      "tags": [
-        "java",
-        "developer",
-        "remoto"
-      ],
-      "source": "tecnoempleo",
-      "score": 36,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Java Developer 100% Remote",
-      "url": "https://www.tecnoempleo.com/java-developer-100-remote-ust/rest-apis-microservices/rf-0b51141582932353b340",
-      "company": "UST",
-      "location": "",
-      "tags": [
-        "java",
-        "developer",
-        "remoto"
-      ],
-      "source": "tecnoempleo",
-      "score": 36,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Ing desarrollo SW (JAVA)",
-      "url": "https://es.linkedin.com/jobs/view/ing-desarrollo-sw-java-at-caf-construcciones-y-auxiliar-de-ferrocarriles-4502447982",
-      "company": "CAF (Construcciones y Auxiliar de Ferrocarriles)",
-      "location": "Amorebieta-Etxano, Basque Country, Spain",
-      "tags": [
-        "java",
-        "sql",
-        "javafx",
-        "teletrabajo",
-        "hibrido"
-      ],
-      "source": "linkedin",
-      "score": 35,
-      "level": "",
-      "modality": "híbrido",
-      "missing": [],
-      "added": "2026-12-18"
-    },
-    {
-      "title": "Analista Programador Full Stack (100% teletrabajo)",
-      "url": "https://www.infojobs.net/madrid/analista-programador-full-stack-100-teletrabajo/of-if67cf067c44877b0bfbe4c5aeb4223",
-      "company": "Infortec Consultores, S.A.U",
-      "location": "Madrid (Madrid)",
-      "tags": [
-        "full stack",
-        "programador",
-        "teletrabajo"
-      ],
-      "source": "infojobs",
-      "score": 34,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Ingeniero/a Backend (Kotlin / Spring Boot)",
-      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-backend-kotlin-spring-boot-at-agiletv-4503989181",
-      "company": "AgileTV",
-      "location": "Bizkaia, Basque Country, Spain",
-      "tags": [
-        "java",
-        "spring boot",
-        "spring",
-        "javascript",
-        "sql"
-      ],
-      "source": "linkedin",
-      "score": 33,
-      "level": "",
-      "modality": "híbrido",
-      "missing": [
-        "Python",
-        "DevOps/CI"
-      ],
-      "added": "2026-12-19"
-    },
-    {
-      "title": "Fullstack Developer - €25.000 Al Año - Remoto",
-      "url": "https://es.linkedin.com/jobs/view/fullstack-developer-%E2%82%AC25-000-al-a%C3%B1o-remoto-at-landra-sistemas-4502964532",
-      "company": "Landra Sistemas",
-      "location": "A Coruña, Galicia, Spain",
-      "tags": [
-        "java",
-        "spring boot",
-        "spring",
-        "fullstack",
-        "docker"
-      ],
-      "source": "linkedin",
-      "score": 31,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "React",
-        "Kubernetes",
-        "Terraform/Ansible",
-        "DevOps/CI"
-      ],
-      "added": "2026-12-19"
-    },
-    {
-      "title": "Application & Integration Engineer JAVA",
-      "url": "https://www.tecnoempleo.com/application-integration-engineer-java-grupo-digita/ibm-itx-service-now/rf-860413731228832ae94e",
-      "company": "Grupo Digital",
-      "location": "",
-      "tags": [
-        "java",
-        "remoto"
-      ],
-      "source": "tecnoempleo",
-      "score": 29,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "DESARROLLADOR/A FRONTEND - ANGULAR, REACT, TYPESCRIPT - REMOTO",
-      "url": "https://www.infojobs.net/madrid/desarrollador-frontend-angular-react-typescript-remoto/of-i1812eea0fb4407b08f076ea7707380",
-      "company": "IRIUM SOLUCIONES Y SISTEMAS",
-      "location": "Madrid (Madrid)",
-      "tags": [
-        "angular",
-        "typescript",
-        "desarrollador",
-        "remoto",
-        "frontend"
-      ],
-      "source": "infojobs",
-      "score": 25,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "React"
-      ],
-      "added": "2026-12-18"
-    },
-    {
-      "title": "Desarrollador/a Java",
-      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-java-at-plexus-tech-4503180566",
-      "company": "Plexus Tech",
-      "location": "Spain",
-      "tags": [
-        "java",
-        "sql",
-        "desarrollador",
-        "programador",
-        "teletrabajo"
-      ],
-      "source": "linkedin",
-      "score": 24,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-23"
-    },
-    {
-      "title": "Desarrollador/a Java e Informatica PowerCenter | ETL · Azure  con inglés (100% remoto, teletrabajo) (NI03)",
-      "url": "https://www.infojobs.net/madrid/desarrollador-java-informatica-powercenter-etl-azure-con-ingles-100-remoto-teletrabajo-ni03/of-i31ccf0cee34ecd82c9ac60ac92c8d3",
-      "company": "Mensoft Consultores, S.L",
-      "location": "Madrid (Madrid)",
-      "tags": [
-        "java",
-        "desarrollador",
-        "remoto",
-        "teletrabajo"
-      ],
-      "source": "infojobs",
-      "score": 23,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "Azure"
-      ],
-      "added": "2026-12-22"
-    },
-    {
-      "title": "Desarrollador/a Frontend Cells - 100 % Remoto",
-      "url": "https://www.infojobs.net/madrid/desarrollador-frontend-cells-100-remoto/of-i244db5b4de44dcb3c57e012e71599c",
-      "company": "SEREM Consultoría Empresarial",
-      "location": "Madrid (Madrid)",
-      "tags": [
-        "desarrollador",
-        "remoto",
-        "frontend"
-      ],
-      "source": "infojobs",
-      "score": 23,
       "level": "",
       "modality": "remoto",
       "missing": [],
