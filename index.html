@@ -164,6 +164,27 @@
             margin: .2rem .3rem;
         }
 
+        .tools {
+            display: flex;
+            justify-content: center;
+            margin-bottom: .5rem;
+        }
+
+        .wipe-btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--muted);
+            border-radius: 999px;
+            padding: .4rem 1rem;
+            font-size: .85rem;
+            cursor: pointer;
+        }
+
+        .wipe-btn:hover {
+            background: var(--chip);
+            color: var(--text);
+        }
+
         /* ---------- cuadrícula ---------- */
         main {
             display: grid;
@@ -665,6 +686,7 @@
         </div>
 
         <section class="mission" id="mission"></section>
+        <div class="tools"><button class="wipe-btn" id="wipe">🧹 Vaciar ofertas</button></div>
 
         <main id="main"></main>
         <div class="toast" id="toast"></div>
@@ -673,6 +695,7 @@
             <p>Ordenadas por encaje con tu perfil. Fuentes: InfoJobs, LinkedIn, Indeed, Tecnoempleo, getManfred,
                 <a href="https://remoteok.com" target="_blank" rel="noopener">Remote OK</a>, Jobicy y Remotive.</p>
             <p id="hidden-note" style="margin-top:.4rem"></p>
+            <p id="wiped-note" style="margin-top:.4rem"></p>
         </footer>
     </div>
 
@@ -695,7 +718,7 @@
             get: k => { try { return new Set(JSON.parse(localStorage.getItem(k) || '[]')); } catch (e) { return new Set(); } },
             set: (k, v) => { try { localStorage.setItem(k, JSON.stringify([...v])); } catch (e) { } }
         };
-        const state = { offers: [], src: '', remote: false, junior: false, fav: false, showHidden: false, hideSeen: false,
+        const state = { all: [], offers: [], wiped: store.get('wiped'), src: '', remote: false, junior: false, fav: false, showHidden: false, hideSeen: false,
             favs: store.get('favs'), hidden: store.get('hidden'), seen: store.get('seen'),
             done: (() => { try { return JSON.parse(localStorage.getItem('done') || '{}') || {}; } catch (e) { return {}; } })(),
             };
@@ -705,14 +728,10 @@
         const inQueueScore = o => (o.score || 0) >= THRESH || ((o.score || 0) >= NEW_THRESH && (o.added || '') >= newCutoff);
         const saveDone = () => { try { localStorage.setItem('done', JSON.stringify(state.done)); } catch (e) { } };
         const today = new Date().toLocaleDateString('sv-SE');
-        // Borrón y cuenta nueva: lo publicado antes de CUTOFF se da por rellenado (una sola vez por navegador).
-        // Marca 'archivada': no cuenta para la racha ni para el total, y "Deshacer" funciona con normalidad.
-        const CUTOFF = '2026-12-21', SEED_KEY = 'seed-' + CUTOFF;
-        function seedOld() {
-            try { if (localStorage.getItem(SEED_KEY)) return; } catch (e) { return; }
-            state.offers.forEach(o => { if ((o.added || '') < CUTOFF && !state.done[o.url]) state.done[o.url] = 'archivada'; });
-            saveDone(); try { localStorage.setItem(SEED_KEY, '1'); } catch (e) { }
-        }
+        // Borrón y cuenta nueva en todos los dispositivos: lo publicado hasta WIPE_UNTIL (incluido) no se muestra.
+        const WIPE_UNTIL = '2026-12-25';
+        const fresh = () => state.all.filter(o => (o.added || '') > WIPE_UNTIL);
+        const applyWipe = () => { state.offers = fresh().filter(o => !state.wiped.has(o.url)); };
 
         const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
@@ -721,9 +740,9 @@
             try {
                 const res = await fetch('ofertas.json', { cache: 'no-store' });
                 const data = await res.json();
-                state.offers = (Array.isArray(data) ? data : (data.offers || [])).filter(o => o && o.url)
+                state.all = (Array.isArray(data) ? data : (data.offers || [])).filter(o => o && o.url)
                     .sort((a, b) => (b.score || 0) - (a.score || 0));
-                seedOld();
+                applyWipe();
                 const upd = data.updated || data.generated_at;
                 $('updated').textContent = upd
                     ? 'Actualizado el ' + new Date(upd).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' }) : '';
@@ -774,7 +793,7 @@
                     <span class="src">${esc(s.name)}</span>
                     <span class="actions">
                         ${isDone ? `<button class="done-btn undo" data-undo="${esc(o.url)}" title="Volver a Por rellenar">↺ Deshacer</button>`
-                    : `<button class="done-btn" data-done="${esc(o.url)}" title="Marcar como rellenada">✓ Rellenada</button>`}
+                    : `<button class="done-btn" data-done="${esc(o.url)}" title="Marcar como rellenada">Marcar rellenada</button>`}
                         <button class="icon-btn ${fav ? 'on' : ''}" data-fav="${esc(o.url)}" title="Favorita">${fav ? '★' : '☆'}</button>
                         <button class="icon-btn" data-hide="${esc(o.url)}" title="${hid ? 'Recuperar' : 'Descartar'}">${hid ? '↺' : '✕'}</button>
                     </span>
@@ -797,6 +816,9 @@
             $('stats').innerHTML = `<b>${all.length}</b> ofertas · <b>${all.filter(o => o.level === 'junior').length}</b> junior · <b>${all.filter(o => o.modality === 'remoto').length}</b> remotas · <b>${all.filter(o => o.added === today).length}</b> nuevas hoy`;
             const nh = state.hidden.size;
             $('hidden-note').innerHTML = nh ? `<button id="toggle-hidden">${state.showHidden ? 'Ocultar' : 'Mostrar'} ${nh} descartada${nh > 1 ? 's' : ''}</button>` : '';
+            const nw = fresh().length - state.offers.length;
+            $('wiped-note').innerHTML = nw ? `<button id="unwipe">Recuperar ${nw} vaciada${nw > 1 ? 's' : ''}</button>` : '';
+            $('wipe').hidden = !state.offers.length;
             const sc = o => o.score || 0;
             const queue = list.filter(o => !state.done[o.url] && !state.hidden.has(o.url) && inQueueScore(o));
             const dn = list.filter(o => state.done[o.url]).sort((a, b) => (state.done[b.url] === 'archivada' ? '' : state.done[b.url]).localeCompare(state.done[a.url] === 'archivada' ? '' : state.done[a.url]));
@@ -806,7 +828,7 @@
             const rowTop = document.getElementById('queue') ? document.getElementById('queue').scrollLeft : 0;
             let h = sec('🎯 Cola de hoy', `${queue.length} con encaje ≥ ${THRESH}% o nuevas ≥ ${NEW_THRESH}%`, queue.length > 1 ? arrows : '');
             h += queue.length ? `<div class="queue" id="queue">${queue.map(card).join('')}</div>`
-                : `<div class="empty">${list.length ? 'Cola vaciada ✨ Vuelve cuando entren ofertas nuevas.' : 'No hay ofertas con estos filtros.'}</div>`;
+                : `<div class="empty">${list.length ? 'Cola vaciada ✨ Vuelve cuando entren ofertas nuevas.' : state.offers.length ? 'No hay ofertas con estos filtros.' : 'Todo limpio ✨ Las ofertas nuevas aparecerán aquí.'}</div>`;
             if (dn.length) h += sec('✅ Rellenadas', `${dn.length}`) + dn.map(card).join('');
             if (rest.length) h += sec('📂 Resto de ofertas', `${rest.length}`) + rest.map(card).join('');
             $('main').innerHTML = h;
@@ -879,6 +901,11 @@
             else if (b.dataset.scroll) { const q = document.getElementById('queue'); if (q) q.scrollBy({ left: b.dataset.scroll * q.clientWidth * .8, behavior: 'smooth' }); }
             else if (b.dataset.fav) toggle(state.favs, 'favs', b.dataset.fav);
             else if (b.dataset.hide) toggle(state.hidden, 'hidden', b.dataset.hide);
+            else if (b.id === 'wipe') {
+                if (!confirm(`¿Vaciar las ${state.offers.length} ofertas en este dispositivo? Las nuevas seguirán entrando.`)) return;
+                state.offers.forEach(o => state.wiped.add(o.url)); store.set('wiped', state.wiped); applyWipe(); render();
+            }
+            else if (b.id === 'unwipe') { state.wiped.clear(); store.set('wiped', state.wiped); applyWipe(); render(); }
             else if (b.id === 'toggle-hidden') { state.showHidden = !state.showHidden; render(); }
         });
         // al abrir una oferta (clic, clic central o teclado) se guarda como abierta al instante
