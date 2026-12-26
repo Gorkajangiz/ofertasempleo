@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T07:24:59Z",
+  "updated": "2026-12-26T07:27:12Z",
   "offers": [
     {
       "title": "Desarrollador/a Junior IA & GenAI| Barcelona, Madrid o Bilbao",
@@ -176,23 +176,25 @@
       "added": "2026-12-16"
     },
     {
-      "title": "FullStack Developers",
-      "url": "https://www.tecnoempleo.com/fullstack-developers-seltime/java-angular/rf-313a1dc332208366774d",
-      "company": "Seltime",
-      "location": "",
+      "title": "INGENIERO/A FULL - STACK - AUTOMATION DEVICES",
+      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-full-stack-automation-devices-at-ingeteam-4498516903",
+      "company": "Ingeteam",
+      "location": "Zamudio, Basque Country, Spain",
       "tags": [
         "angular",
+        "typescript",
         "java",
-        "fullstack",
-        "developer",
-        "remoto"
+        "javascript",
+        "docker"
       ],
-      "source": "tecnoempleo",
-      "score": 73,
+      "source": "linkedin",
+      "score": 69,
       "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
+      "modality": "",
+      "missing": [
+        "Python"
+      ],
+      "added": "2026-12-26"
     },
     {
       "title": "Full Stack Developer – Java / Spring Boot / Angular",
@@ -295,26 +297,6 @@
       "added": "2026-12-16"
     },
     {
-      "title": "Ingeniero/a de Documentación y Automatización Junior con Alemán",
-      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-de-documentaci%C3%B3n-y-automatizaci%C3%B3n-junior-con-alem%C3%A1n-at-elecnor-group-4505152887",
-      "company": "Elecnor Group",
-      "location": "Bilbao, Basque Country, Spain",
-      "tags": [
-        "sql",
-        "junior",
-        "html",
-        "git"
-      ],
-      "source": "linkedin",
-      "score": 64,
-      "level": "junior",
-      "modality": "",
-      "missing": [
-        "Python"
-      ],
-      "added": "2026-12-24"
-    },
-    {
       "title": "Desarrolladores de Java y Angular (con flexibilidad de teletrabajo )",
       "url": "https://www.infojobs.net/sant-cugat-del-valles/desarrolladores-java-angular-con-flexibilidad-teletrabajo/of-ie1829c20754b1b83923643fc3897e3",
       "company": "Linecom Networks",
@@ -354,6 +336,25 @@
         "Azure"
       ],
       "added": "2026-12-19"
+    },
+    {
+      "title": "Full Stack Developer",
+      "url": "https://www.tecnoempleo.com/full-stack-developer-serem/java-spring-boot/rf-a4641c5ed22d83bf6c40",
+      "company": "Serem",
+      "location": "",
+      "tags": [
+        "java",
+        "spring boot",
+        "spring",
+        "full stack",
+        "developer"
+      ],
+      "source": "tecnoempleo",
+      "score": 62,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-18"
     },
     {
       "title": "Desarrollador/a Angular Java Claude Code",
@@ -412,6 +413,46 @@
       "added": "2026-12-16"
     },
     {
+      "title": "Full-Stack Software Engineer",
+      "url": "https://es.linkedin.com/jobs/view/full-stack-software-engineer-at-jobgether-4504427347",
+      "company": "Jobgether",
+      "location": "Spain",
+      "tags": [
+        "typescript",
+        "java",
+        "spring",
+        "full-stack",
+        "sql"
+      ],
+      "source": "linkedin",
+      "score": 54,
+      "level": "",
+      "modality": "remoto",
+      "missing": [
+        "React",
+        "Kafka/RabbitMQ",
+        "IA/ML",
+        "DevOps/CI"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "title": "SAP TM",
+      "url": "https://es.linkedin.com/jobs/view/sap-tm-at-amaris-consulting-part-of-mantu-4479418792",
+      "company": "Amaris Consulting | Part of Mantu",
+      "location": "Barcelona, Catalonia, Spain",
+      "tags": [
+        "abap",
+        "sap"
+      ],
+      "source": "linkedin",
+      "score": 54,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-25"
+    },
+    {
       "title": "DESARROLLADOR/A MUREX DATAMART JUNIOR - REMOTO",
       "url": "https://www.infojobs.net/madrid/desarrollador-murex-datamart-junior-remoto/of-i5efe46288649f7aca039acd18a8ea8",
       "company": "IRIUM SOLUCIONES Y SISTEMAS",
@@ -448,22 +489,6 @@
       "added": "2026-12-19"
     },
     {
-      "title": "Consultor/a Junior SAP PP",
-      "url": "https://es.linkedin.com/jobs/view/consultor-a-junior-sap-pp-at-idom-consulting-engineering-architecture-4450159061",
-      "company": "IDOM Consulting, Engineering, Architecture",
-      "location": "Greater Bilbao Metropolitan Area",
-      "tags": [
-        "sap",
-        "junior"
-      ],
-      "source": "linkedin",
-      "score": 53,
-      "level": "junior",
-      "modality": "",
-      "missing": [],
-      "added": "2026-12-25"
-    },
-    {
       "title": "Elixir Software Engineer (Junior) 25-35k - Remote",
       "url": "https://es.linkedin.com/jobs/view/elixir-software-engineer-junior-25-35k-remote-at-bizneo-hr-4492597138",
       "company": "Bizneo HR",
@@ -479,6 +504,22 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-24"
+    },
+    {
+      "title": "Consultor/a Junior SAP PP",
+      "url": "https://es.linkedin.com/jobs/view/consultor-a-junior-sap-pp-at-idom-consulting-engineering-architecture-4450159061",
+      "company": "IDOM Consulting, Engineering, Architecture",
+      "location": "Greater Bilbao Metropolitan Area",
+      "tags": [
+        "sap",
+        "junior"
+      ],
+      "source": "linkedin",
+      "score": 53,
+      "level": "junior",
+      "modality": "",
+      "missing": [],
+      "added": "2026-12-25"
     },
     {
       "title": "Desarrollador/a Java Spring Boot - 100% REMOTO",
@@ -556,6 +597,24 @@
       "added": "2026-12-16"
     },
     {
+      "title": "Desarrollador/a Full Stack Java (APX / ASO / CELLS) - 100% Teletrabajo",
+      "url": "https://www.infojobs.net/madrid/desarrollador-full-stack-java-apx-aso-cells-100-teletrabajo/of-i9073f8b7be49608180576c8c9b88ff",
+      "company": "Sphera-TI, SA",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "full stack",
+        "desarrollador",
+        "teletrabajo"
+      ],
+      "source": "infojobs",
+      "score": 49,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-16"
+    },
+    {
       "title": "Programador/a Fullstack Java | APX, ASO, CELLS y Ciberseguridad | 100% Remoto",
       "url": "https://www.infojobs.net/barcelona/programador-fullstack-java-apx-aso-cells-ciberseguridad-100-remoto/of-ie2c5618f9c42e5b71dc56cb3ab8959",
       "company": "KEAPPS",
@@ -590,24 +649,6 @@
         "DevOps/CI"
       ],
       "added": "2026-12-24"
-    },
-    {
-      "title": "Desarrollador/a Full Stack Java (APX / ASO / CELLS) - 100% Teletrabajo",
-      "url": "https://www.infojobs.net/madrid/desarrollador-full-stack-java-apx-aso-cells-100-teletrabajo/of-i9073f8b7be49608180576c8c9b88ff",
-      "company": "Sphera-TI, SA",
-      "location": "Madrid (Madrid)",
-      "tags": [
-        "java",
-        "full stack",
-        "desarrollador",
-        "teletrabajo"
-      ],
-      "source": "infojobs",
-      "score": 49,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
     },
     {
       "title": "Consultor/a RPA - Junior UiPath",
@@ -672,28 +713,26 @@
       "added": "2026-12-23"
     },
     {
-      "title": "Fullstack Java Developer (m/w/d)",
-      "url": "https://es.linkedin.com/jobs/view/fullstack-java-developer-m-w-d-at-akens-nordburg-4480651456",
-      "company": "Akens\\Nordburg",
-      "location": "Spain",
+      "title": "Ingeniero/a Backend (Kotlin / Spring Boot)",
+      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-backend-kotlin-spring-boot-at-agiletv-4503989181",
+      "company": "AgileTV",
+      "location": "Bizkaia, Basque Country, Spain",
       "tags": [
-        "angular",
-        "typescript",
         "java",
         "spring boot",
-        "spring"
+        "spring",
+        "javascript",
+        "sql"
       ],
       "source": "linkedin",
       "score": 48,
       "level": "",
-      "modality": "remoto",
+      "modality": "híbrido",
       "missing": [
-        "React",
-        "Vue",
-        "AWS",
-        "Azure"
+        "Python",
+        "DevOps/CI"
       ],
-      "added": "2026-12-23"
+      "added": "2026-12-19"
     },
     {
       "title": "Desarrollador Técnico – Fircosoft (Fraude y FinCrime) ( Remoto) 02CC",
@@ -713,27 +752,6 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-24"
-    },
-    {
-      "title": "Analista Programador/a Java. Remoto",
-      "url": "https://es.linkedin.com/jobs/view/analista-programador-a-java-remoto-at-experience-it-solutions-4501941886",
-      "company": "eXperience IT Solutions",
-      "location": "Madrid, Community of Madrid, Spain",
-      "tags": [
-        "angular",
-        "java",
-        "spring boot",
-        "spring",
-        "oracle"
-      ],
-      "source": "linkedin",
-      "score": 47,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "Kubernetes"
-      ],
-      "added": "2026-12-16"
     },
     {
       "title": "Programadores y Analistas Java",
@@ -756,7 +774,7 @@
     },
     {
       "title": "Java Software Engineer + Inglés (100% teletrabajo)",
-      "url": "https://es.linkedin.com/jobs/view/java-software-engineer-%2B-ingl%C3%A9s-100%25-teletrabajo-at-knowmad-mood-4504616221",
+      "url": "https://es.linkedin.com/jobs/view/java-software-engineer-%2B-ingl%C3%A9s-100%25-teletrabajo-at-knowmad-mood-4504604621",
       "company": "knowmad mood",
       "location": "Spain",
       "tags": [
@@ -773,7 +791,7 @@
       "missing": [
         "DevOps/CI"
       ],
-      "added": "2026-12-23"
+      "added": "2026-12-26"
     },
     {
       "title": "Junior Consultant in SAP Product Lifecycle Management",
@@ -905,60 +923,39 @@
       "added": "2026-12-24"
     },
     {
-      "title": "Desarrollador/a Java (UDA)",
-      "url": "https://careers.soprasteria.es/job/desarrollador-a-java-uda-in-bilbao-spain-jid-10200",
-      "company": "Sopra Steria",
-      "location": "Calle Gran Vía, 35, Bilbao, Spain (Bizkaia)",
+      "title": "Java Software Developer + Inglés (100% teletrabajo)",
+      "url": "https://es.linkedin.com/jobs/view/java-software-developer-%2B-ingl%C3%A9s-100%25-teletrabajo-at-knowmad-mood-4504615264",
+      "company": "knowmad mood",
+      "location": "Spain",
       "tags": [
         "java",
-        "spring",
-        "javascript",
-        "sql",
-        "desarrollador"
-      ],
-      "source": "indeed",
-      "score": 42,
-      "level": "",
-      "modality": "híbrido",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
-      "title": "Desarrollador/a Backend experiencia Tesorería",
-      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-backend-experiencia-tesorer%C3%ADa-at-sopra-steria-4501999130",
-      "company": "Sopra Steria",
-      "location": "Madrid, Community of Madrid, Spain",
-      "tags": [
-        "java",
+        "spring boot",
         "spring",
         "desarrollador",
-        "remoto",
-        "backend"
+        "developer"
       ],
       "source": "linkedin",
-      "score": 41,
+      "score": 42,
       "level": "",
       "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
+      "missing": [
+        "Kafka/RabbitMQ",
+        "DevOps/CI"
+      ],
+      "added": "2026-12-26"
     },
     {
-      "title": "Analista Programador/a PL/SQL y Unix | TELETRABAJO",
-      "url": "https://www.infojobs.net/madrid/analista-programador-pl-sql-unix-teletrabajo/of-ia20208f4d447709d0fad1ad64f2a81",
-      "company": "Grupo Hasten",
-      "location": "Madrid (Madrid)",
-      "tags": [
-        "sql",
-        "pl/sql",
-        "programador",
-        "teletrabajo"
-      ],
-      "source": "infojobs",
-      "score": 39,
-      "level": "",
-      "modality": "remoto",
+      "title": "Técnica/o de Servicios Jurídicos",
+      "url": "https://es.linkedin.com/jobs/view/t%C3%A9cnica-o-de-servicios-jur%C3%ADdicos-at-energiaren-euskal-erakundea-ente-vasco-de-la-energ%C3%ADa-4505427145",
+      "company": "Energiaren Euskal Erakundea / Ente Vasco de la Energía",
+      "location": "Bilbao, Basque Country, Spain",
+      "tags": [],
+      "source": "linkedin",
+      "score": 42,
+      "level": "junior",
+      "modality": "",
       "missing": [],
-      "added": "2026-12-16"
+      "added": "2026-12-26"
     }
   ]
 }
