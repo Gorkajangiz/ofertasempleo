@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T07:22:16Z",
+  "updated": "2026-12-28T07:28:06Z",
   "offers": [
     {
       "title": "Desarrollador/a Junior IA & GenAI| Barcelona, Madrid o Bilbao",
@@ -259,6 +259,25 @@
       "added": "2026-12-22"
     },
     {
+      "title": "DESARROLLADORES JAVA",
+      "url": "http://www.agmsoft.biz/empleo.html",
+      "company": "AGMSOFT Consulting",
+      "location": "Avenida Madariaga 1, Bilbao, Spain (Bizkaia)",
+      "tags": [
+        "java",
+        "javascript",
+        "sql",
+        "pl/sql",
+        "oracle"
+      ],
+      "source": "indeed",
+      "score": 68,
+      "level": "",
+      "modality": "",
+      "missing": [],
+      "added": "2026-12-16"
+    },
+    {
       "title": "Full Stack en Java",
       "url": "https://lynxview.es/full-stack-java",
       "company": "Lynx View",
@@ -281,25 +300,6 @@
       "added": "2026-12-16"
     },
     {
-      "title": "DESARROLLADORES JAVA",
-      "url": "http://www.agmsoft.biz/empleo.html",
-      "company": "AGMSOFT Consulting",
-      "location": "Avenida Madariaga 1, Bilbao, Spain (Bizkaia)",
-      "tags": [
-        "java",
-        "javascript",
-        "sql",
-        "pl/sql",
-        "oracle"
-      ],
-      "source": "indeed",
-      "score": 68,
-      "level": "",
-      "modality": "",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
       "title": "Full Stack(Java/Angular)",
       "url": "https://www.tecnoempleo.com/full-stack-java-angular-second-window/springboot/rf-a9e2182a624843761947",
       "company": "Second Window",
@@ -319,9 +319,9 @@
     },
     {
       "title": "Desarrollador/a Backend Java Junior (A Coruña)",
-      "url": "https://knowmadmood.teamtailor.com/jobs/8919779-desarrollador-a-backend-java-junior-a-coruna",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-backend-java-junior-a-coru%C3%B1a-at-knowmad-mood-4504082337",
       "company": "knowmad mood",
-      "location": "Rúa Ferrol,15004 A Coruña,Spain, A Coruña, Spain",
+      "location": "A Coruña, Galicia, Spain",
       "tags": [
         "java",
         "spring boot",
@@ -329,7 +329,7 @@
         "sql",
         "docker"
       ],
-      "source": "indeed",
+      "source": "linkedin",
       "score": 65,
       "level": "junior",
       "modality": "remoto",
@@ -339,7 +339,7 @@
         "Kafka/RabbitMQ",
         "DevOps/CI"
       ],
-      "added": "2026-12-27"
+      "added": "2026-12-28"
     },
     {
       "title": "Desarrolladores de Java y Angular (con flexibilidad de teletrabajo )",
@@ -666,6 +666,24 @@
       "added": "2026-12-16"
     },
     {
+      "title": "Desarrollador/a Full Stack Java  (APX & CELLS) | 100% Teletrabajo",
+      "url": "https://www.infojobs.net/madrid/desarrollador-full-stack-java-apx-amp-cells-100-teletrabajo/of-i6a3c47f62244a2af08fe8b266027b0",
+      "company": "AgioGlobal Technology",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "full stack",
+        "desarrollador",
+        "teletrabajo"
+      ],
+      "source": "infojobs",
+      "score": 49,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-16"
+    },
+    {
       "title": "Programador/a Fullstack Java | APX, ASO, CELLS y Ciberseguridad | 100% Remoto",
       "url": "https://www.infojobs.net/barcelona/programador-fullstack-java-apx-aso-cells-ciberseguridad-100-remoto/of-ie2c5618f9c42e5b71dc56cb3ab8959",
       "company": "KEAPPS",
@@ -700,24 +718,6 @@
         "DevOps/CI"
       ],
       "added": "2026-12-24"
-    },
-    {
-      "title": "Desarrollador/a Full Stack Java  (APX & CELLS) | 100% Teletrabajo",
-      "url": "https://www.infojobs.net/madrid/desarrollador-full-stack-java-apx-amp-cells-100-teletrabajo/of-i6a3c47f62244a2af08fe8b266027b0",
-      "company": "AgioGlobal Technology",
-      "location": "Madrid (Madrid)",
-      "tags": [
-        "java",
-        "full stack",
-        "desarrollador",
-        "teletrabajo"
-      ],
-      "source": "infojobs",
-      "score": 49,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
     },
     {
       "title": "Desarrollador/a Full Stack Java (APX / ASO / CELLS) - 100% Teletrabajo",
@@ -757,23 +757,6 @@
         "C#"
       ],
       "added": "2026-12-23"
-    },
-    {
-      "title": "Consultor/a Junior SAP Product Lifecycle Management",
-      "url": "https://es.linkedin.com/jobs/view/consultor-a-junior-sap-product-lifecycle-management-at-idom-consulting-engineering-architecture-4501188784",
-      "company": "IDOM Consulting, Engineering, Architecture",
-      "location": "Greater Bilbao Metropolitan Area",
-      "tags": [
-        "abap",
-        "sap",
-        "junior"
-      ],
-      "source": "linkedin",
-      "score": 49,
-      "level": "junior",
-      "modality": "",
-      "missing": [],
-      "added": "2026-12-17"
     },
     {
       "title": "Java Backend Developer | Spring Boot, Microservicios, IA | Híbrido",
@@ -824,21 +807,6 @@
       "added": "2026-12-23"
     },
     {
-      "title": "Ingeniero/a Junior Automática y Electrónica Industrial",
-      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-junior-autom%C3%A1tica-y-electr%C3%B3nica-industrial-at-idom-consulting-engineering-architecture-4486243989",
-      "company": "IDOM Consulting, Engineering, Architecture",
-      "location": "Greater Bilbao Metropolitan Area",
-      "tags": [
-        "junior"
-      ],
-      "source": "linkedin",
-      "score": 48,
-      "level": "junior",
-      "modality": "",
-      "missing": [],
-      "added": "2026-12-27"
-    },
-    {
       "title": "Ingeniero/a Backend (Kotlin / Spring Boot)",
       "url": "https://es.linkedin.com/jobs/view/ingeniero-a-backend-kotlin-spring-boot-at-agiletv-4503989181",
       "company": "AgileTV",
@@ -861,23 +829,19 @@
       "added": "2026-12-19"
     },
     {
-      "title": "Desarrollador Técnico – Fircosoft (Fraude y FinCrime) ( Remoto) 02CC",
-      "url": "https://es.linkedin.com/jobs/view/desarrollador-t%C3%A9cnico-%E2%80%93-fircosoft-fraude-y-fincrime-remoto-02cc-at-abalia-4503599483",
-      "company": "Abalia",
-      "location": "Spain",
+      "title": "Ingeniero/a Junior Automática y Electrónica Industrial",
+      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-junior-autom%C3%A1tica-y-electr%C3%B3nica-industrial-at-idom-consulting-engineering-architecture-4486243989",
+      "company": "IDOM Consulting, Engineering, Architecture",
+      "location": "Greater Bilbao Metropolitan Area",
       "tags": [
-        "java",
-        "sql",
-        "pl/sql",
-        "oracle",
-        "desarrollador"
+        "junior"
       ],
       "source": "linkedin",
       "score": 48,
-      "level": "",
-      "modality": "remoto",
+      "level": "junior",
+      "modality": "",
       "missing": [],
-      "added": "2026-12-24"
+      "added": "2026-12-27"
     },
     {
       "title": "Java and Angular Developer, Far-site – European Commission (JUST H.4)",
@@ -921,7 +885,7 @@
     },
     {
       "title": "Java Software Engineer + Inglés (100% teletrabajo)",
-      "url": "https://es.linkedin.com/jobs/view/java-software-engineer-%2B-ingl%C3%A9s-100%25-teletrabajo-at-knowmad-mood-4504616221",
+      "url": "https://es.linkedin.com/jobs/view/java-software-engineer-%2B-ingl%C3%A9s-100%25-teletrabajo-at-knowmad-mood-4504604621",
       "company": "knowmad mood",
       "location": "Spain",
       "tags": [
@@ -938,7 +902,7 @@
       "missing": [
         "DevOps/CI"
       ],
-      "added": "2026-12-23"
+      "added": "2026-12-26"
     },
     {
       "title": "Junior Consultant in SAP Product Lifecycle Management",
@@ -970,6 +934,43 @@
       ],
       "source": "tecnoempleo",
       "score": 46,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-16"
+    },
+    {
+      "title": "Programador/a Junior COBOL AS/400 - Teletrabajo",
+      "url": "https://www.infojobs.net/vacante/programador-junior-cobol-400-teletrabajo/of-if2bd0e2cda41aa80f7807d507858c3",
+      "company": "KRELL CONSULTING & TRAINING",
+      "location": "Alacant/Alicante (Alicante/Alacant)",
+      "tags": [
+        "junior",
+        "programador",
+        "teletrabajo"
+      ],
+      "source": "infojobs",
+      "score": 45,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [
+        "COBOL"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "title": "Programador/a Java, Oracle y Shell Script (Inglés B2) - 100% Teletrabajo",
+      "url": "https://www.infojobs.net/madrid/programador-java-oracle-shell-script-ingles-b2-100-teletrabajo/of-ie77294bd9548cebeec591eebf3de38",
+      "company": "Second Window",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "oracle",
+        "programador",
+        "teletrabajo"
+      ],
+      "source": "infojobs",
+      "score": 45,
       "level": "",
       "modality": "remoto",
       "missing": [],
