@@ -1,44 +1,6 @@
 {
-  "updated": "2026-12-28T07:28:06Z",
+  "updated": "2026-12-29T07:20:51Z",
   "offers": [
-    {
-      "title": "Desarrollador/a Junior IA & GenAI| Barcelona, Madrid o Bilbao",
-      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-junior-ia-genai-barcelona-madrid-o-bilbao-at-knowmad-mood-4502479396",
-      "company": "knowmad mood",
-      "location": "Bilbao, Basque Country, Spain",
-      "tags": [
-        "angular",
-        "java",
-        "spring boot",
-        "spring",
-        "junior"
-      ],
-      "source": "linkedin",
-      "score": 105,
-      "level": "junior",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-24"
-    },
-    {
-      "title": "Junior Java Engineer + IA (100% teletrabajo)",
-      "url": "https://es.linkedin.com/jobs/view/junior-java-engineer-%2B-ia-100%25-teletrabajo-at-knowmad-mood-4502488115",
-      "company": "knowmad mood",
-      "location": "Spain",
-      "tags": [
-        "angular",
-        "java",
-        "spring boot",
-        "spring",
-        "full stack"
-      ],
-      "source": "linkedin",
-      "score": 105,
-      "level": "junior",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-24"
-    },
     {
       "title": "DESARROLLADOR JAVA/ANDROID PERFIL JUNIOR",
       "url": "https://kernet.es/bolsa-de-trabajo/desarrollador-java-android",
@@ -383,25 +345,6 @@
       "added": "2026-12-19"
     },
     {
-      "title": "Full Stack Developer",
-      "url": "https://www.tecnoempleo.com/full-stack-developer-serem/java-spring-boot/rf-a4641c5ed22d83bf6c40",
-      "company": "Serem",
-      "location": "",
-      "tags": [
-        "java",
-        "spring boot",
-        "spring",
-        "full stack",
-        "developer"
-      ],
-      "source": "tecnoempleo",
-      "score": 62,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-18"
-    },
-    {
       "title": "Desarrollador/a Angular Java Claude Code",
       "url": "https://www.tecnoempleo.com/desarrollador-angular-java-claude-code-cas-trainin/springboot-ia/rf-6a7e1d0ee29083dad948",
       "company": "CAS TRAINING",
@@ -418,6 +361,25 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-16"
+    },
+    {
+      "title": "Desarrollador/a SAP ABAP Junior | S/4HANA · CFM/TRM · CDS y OData 100% REMOTO",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-sap-abap-junior-s-4hana-%C2%B7-cfm-trm-%C2%B7-cds-y-odata-100%25-remoto-at-metrica-4505590132",
+      "company": "METRICA",
+      "location": "Madrid, Community of Madrid, Spain",
+      "tags": [
+        "abap",
+        "sap",
+        "junior",
+        "desarrollador",
+        "remoto"
+      ],
+      "source": "linkedin",
+      "score": 60,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-29"
     },
     {
       "title": "Desarrollador/a java Spring Boot  WebFlux",
@@ -500,22 +462,6 @@
       "added": "2026-12-27"
     },
     {
-      "title": "SAP TM",
-      "url": "https://es.linkedin.com/jobs/view/sap-tm-at-amaris-consulting-part-of-mantu-4479418792",
-      "company": "Amaris Consulting | Part of Mantu",
-      "location": "Barcelona, Catalonia, Spain",
-      "tags": [
-        "abap",
-        "sap"
-      ],
-      "source": "linkedin",
-      "score": 54,
-      "level": "junior",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-25"
-    },
-    {
       "title": "Full-Stack Software Engineer",
       "url": "https://es.linkedin.com/jobs/view/full-stack-software-engineer-at-jobgether-4504427347",
       "company": "Jobgether",
@@ -574,23 +520,6 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-19"
-    },
-    {
-      "title": "Elixir Software Engineer (Junior) 25-35k - Remote",
-      "url": "https://es.linkedin.com/jobs/view/elixir-software-engineer-junior-25-35k-remote-at-bizneo-hr-4492597138",
-      "company": "Bizneo HR",
-      "location": "Spain",
-      "tags": [
-        "junior",
-        "desarrollador",
-        "teletrabajo"
-      ],
-      "source": "linkedin",
-      "score": 53,
-      "level": "junior",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-24"
     },
     {
       "title": "Consultor/a Junior SAP PP",
@@ -684,6 +613,42 @@
       "added": "2026-12-16"
     },
     {
+      "title": "Desarrollador/a full stack con base en Java y experiencia previa en BBVA (CELLS, ASO O APX). 100% Remoto.",
+      "url": "https://www.infojobs.net/madrid/desarrollador-full-stack-con-base-java-experiencia-previa-bbva-cells-aso-apx-.-100-remoto./of-i6ea0f297524f0a9baf093a616785c5",
+      "company": "EXIS-TI",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "full stack",
+        "desarrollador",
+        "remoto"
+      ],
+      "source": "infojobs",
+      "score": 49,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-29"
+    },
+    {
+      "title": "Desarrollador/a Full Stack Java (APX / ASO / CELLS) - 100% Teletrabajo",
+      "url": "https://www.infojobs.net/madrid/desarrollador-full-stack-java-apx-aso-cells-100-teletrabajo/of-i9073f8b7be49608180576c8c9b88ff",
+      "company": "Sphera-TI, SA",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "java",
+        "full stack",
+        "desarrollador",
+        "teletrabajo"
+      ],
+      "source": "infojobs",
+      "score": 49,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-16"
+    },
+    {
       "title": "Programador/a Fullstack Java | APX, ASO, CELLS y Ciberseguridad | 100% Remoto",
       "url": "https://www.infojobs.net/barcelona/programador-fullstack-java-apx-aso-cells-ciberseguridad-100-remoto/of-ie2c5618f9c42e5b71dc56cb3ab8959",
       "company": "KEAPPS",
@@ -718,24 +683,6 @@
         "DevOps/CI"
       ],
       "added": "2026-12-24"
-    },
-    {
-      "title": "Desarrollador/a Full Stack Java (APX / ASO / CELLS) - 100% Teletrabajo",
-      "url": "https://www.infojobs.net/madrid/desarrollador-full-stack-java-apx-aso-cells-100-teletrabajo/of-i9073f8b7be49608180576c8c9b88ff",
-      "company": "Sphera-TI, SA",
-      "location": "Madrid (Madrid)",
-      "tags": [
-        "java",
-        "full stack",
-        "desarrollador",
-        "teletrabajo"
-      ],
-      "source": "infojobs",
-      "score": 49,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-16"
     },
     {
       "title": "Consultor/a RPA - Junior UiPath",
@@ -827,6 +774,25 @@
         "DevOps/CI"
       ],
       "added": "2026-12-19"
+    },
+    {
+      "title": "Desarrollador Técnico – Fircosoft (Fraude y FinCrime) ( Remoto) 02CC",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-t%C3%A9cnico-%E2%80%93-fircosoft-fraude-y-fincrime-remoto-02cc-at-abalia-4503599483",
+      "company": "Abalia",
+      "location": "Spain",
+      "tags": [
+        "java",
+        "sql",
+        "pl/sql",
+        "oracle",
+        "desarrollador"
+      ],
+      "source": "linkedin",
+      "score": 48,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-24"
     },
     {
       "title": "Ingeniero/a Junior Automática y Electrónica Industrial",
@@ -975,6 +941,44 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-16"
+    },
+    {
+      "title": "Programador/a Junior COBOL AS/400 – Teletrabajo",
+      "url": "https://es.linkedin.com/jobs/view/programador-a-junior-cobol-as-400-%E2%80%93-teletrabajo-at-krell-4505928042",
+      "company": "Krell",
+      "location": "Spain",
+      "tags": [
+        "junior",
+        "programador",
+        "remoto",
+        "teletrabajo"
+      ],
+      "source": "linkedin",
+      "score": 45,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [
+        "COBOL"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "title": "Design Engineer - EU",
+      "url": "https://es.linkedin.com/jobs/view/design-engineer-eu-at-ashby-4427223398",
+      "company": "Ashby",
+      "location": "Spain",
+      "tags": [
+        "junior",
+        "frontend"
+      ],
+      "source": "linkedin",
+      "score": 45,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [
+        "Big Data"
+      ],
+      "added": "2026-12-24"
     }
   ]
 }
