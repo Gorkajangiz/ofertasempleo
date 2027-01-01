@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T07:26:37Z",
+  "updated": "2027-01-01T07:29:45Z",
   "offers": [
     {
       "title": "Desarrollador/a Junior IA & GenAI| Barcelona, Madrid o Bilbao",
@@ -106,27 +106,6 @@
         "Kafka/RabbitMQ"
       ],
       "added": "2026-12-16"
-    },
-    {
-      "title": "Fullstack Engineer (Java/Angular) + IA (Remoto)",
-      "url": "https://es.linkedin.com/jobs/view/fullstack-engineer-java-angular-%2B-ia-remoto-at-knowmad-mood-4504610398",
-      "company": "knowmad mood",
-      "location": "Spain",
-      "tags": [
-        "angular",
-        "java",
-        "spring boot",
-        "spring",
-        "fullstack"
-      ],
-      "source": "linkedin",
-      "score": 78,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "DevOps/CI"
-      ],
-      "added": "2026-12-27"
     },
     {
       "title": "Desarrollador/a Java Full Stack (Remoto)",
@@ -305,22 +284,6 @@
       "added": "2026-12-16"
     },
     {
-      "title": "Ingeniero/a de Telecomunicación Junior (Bilbao)",
-      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-de-telecomunicaci%C3%B3n-junior-bilbao-at-idom-consulting-engineering-architecture-4481435625",
-      "company": "IDOM Consulting, Engineering, Architecture",
-      "location": "Greater Bilbao Metropolitan Area",
-      "tags": [
-        "junior",
-        "teletrabajo"
-      ],
-      "source": "linkedin",
-      "score": 67,
-      "level": "junior",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-31"
-    },
-    {
       "title": "Full Stack(Java/Angular)",
       "url": "https://www.tecnoempleo.com/full-stack-java-angular-second-window/springboot/rf-a9e2182a624843761947",
       "company": "Second Window",
@@ -474,6 +437,21 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-24"
+    },
+    {
+      "title": "Ingeniero/a de Telecomunicación Junior (Bilbao)",
+      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-de-telecomunicaci%C3%B3n-junior-bilbao-at-idom-consulting-engineering-architecture-4481435625",
+      "company": "IDOM Consulting, Engineering, Architecture",
+      "location": "Greater Bilbao Metropolitan Area",
+      "tags": [
+        "junior"
+      ],
+      "source": "linkedin",
+      "score": 53,
+      "level": "junior",
+      "modality": "",
+      "missing": [],
+      "added": "2026-12-31"
     },
     {
       "title": "Perfil Desarrollador/a full stack con base en java",
@@ -693,21 +671,6 @@
       "added": "2026-12-24"
     },
     {
-      "title": "Ingeniero/a Junior Automática y Electrónica Industrial",
-      "url": "https://es.linkedin.com/jobs/view/ingeniero-a-junior-autom%C3%A1tica-y-electr%C3%B3nica-industrial-at-idom-consulting-engineering-architecture-4486243989",
-      "company": "IDOM Consulting, Engineering, Architecture",
-      "location": "Greater Bilbao Metropolitan Area",
-      "tags": [
-        "junior"
-      ],
-      "source": "linkedin",
-      "score": 48,
-      "level": "junior",
-      "modality": "",
-      "missing": [],
-      "added": "2026-12-27"
-    },
-    {
       "title": "Java and Angular Developer, Far-site – European Commission (JUST H.4)",
       "url": "https://careers.twtspain.com/jobs/8835191-java-and-angular-developer-far-site-european-commission-just-h-4",
       "company": "The Whiteam",
@@ -840,27 +803,6 @@
       "added": "2026-12-24"
     },
     {
-      "title": "Full Stack Developer",
-      "url": "https://www.tecnoempleo.com/full-stack-developer-baoss/java-angular/rf-5c771d6f12a013271945",
-      "company": "Baoss",
-      "location": "",
-      "tags": [
-        "angular",
-        "java",
-        "full stack",
-        "developer",
-        "remoto"
-      ],
-      "source": "tecnoempleo",
-      "score": 45,
-      "level": "",
-      "modality": "remoto",
-      "missing": [
-        "React"
-      ],
-      "added": "2026-12-30"
-    },
-    {
       "title": "Desarrollador/a Java APX/ASO/LRBA - REMOTO (H/M/X)",
       "url": "https://es.linkedin.com/jobs/view/desarrollador-a-java-apx-aso-lrba-remoto-h-m-x-at-experis-espa%C3%B1a-4505087886",
       "company": "Experis España",
@@ -976,6 +918,64 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-30"
+    },
+    {
+      "title": "Full-Stack Engineer",
+      "url": "https://jobicy.com/jobs/171520-full-stack-engineer-14",
+      "company": "saas.group",
+      "location": "Europe",
+      "tags": [
+        "java",
+        "full-stack",
+        "developer",
+        "backend"
+      ],
+      "source": "jobicy",
+      "score": 41,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-26"
+    },
+    {
+      "title": "Full stack .NET Core & Angular",
+      "url": "https://es.linkedin.com/jobs/view/full-stack-net-core-angular-at-claire-joster-4504216267",
+      "company": "Claire Joster",
+      "location": "Bilbao, Basque Country, Spain",
+      "tags": [
+        "angular",
+        "full stack",
+        "junior",
+        "programador",
+        "backend"
+      ],
+      "source": "linkedin",
+      "score": 40,
+      "level": "junior",
+      "modality": "presencial",
+      "missing": [
+        ".NET",
+        "C#"
+      ],
+      "added": "2026-12-25"
+    },
+    {
+      "title": "Analista Programador PL/SQL - Unix, Shell Scripting (Inglés alto)",
+      "url": "https://www.infojobs.net/madrid/analista-programador-pl-sql-unix-shell-scripting-ingles-alto/of-i8d9dced6c94997ba5523e33b523d3b",
+      "company": "M & GT Consulting",
+      "location": "Madrid (Madrid)",
+      "tags": [
+        "sql",
+        "pl/sql",
+        "programador",
+        "remoto"
+      ],
+      "source": "infojobs",
+      "score": 38,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-22"
     }
   ]
 }
