@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T07:29:45Z",
+  "updated": "2027-01-02T07:24:52Z",
   "offers": [
     {
       "title": "Desarrollador/a Junior IA & GenAI| Barcelona, Madrid o Bilbao",
@@ -181,6 +181,25 @@
       "added": "2026-12-16"
     },
     {
+      "title": "FullStack Developers",
+      "url": "https://www.tecnoempleo.com/fullstack-developers-seltime/java-angular/rf-313a1dc332208366774d",
+      "company": "Seltime",
+      "location": "",
+      "tags": [
+        "angular",
+        "java",
+        "fullstack",
+        "developer",
+        "remoto"
+      ],
+      "source": "tecnoempleo",
+      "score": 73,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-16"
+    },
+    {
       "title": "INGENIERO/A FULL - STACK - AUTOMATION DEVICES",
       "url": "https://es.linkedin.com/jobs/view/ingeniero-a-full-stack-automation-devices-at-ingeteam-4498516903",
       "company": "Ingeteam",
@@ -243,6 +262,25 @@
       "added": "2026-12-22"
     },
     {
+      "title": "DESARROLLADORES JAVA",
+      "url": "http://www.agmsoft.biz/empleo.html",
+      "company": "AGMSOFT Consulting",
+      "location": "Avenida Madariaga 1, Bilbao, Spain (Bizkaia)",
+      "tags": [
+        "java",
+        "javascript",
+        "sql",
+        "pl/sql",
+        "oracle"
+      ],
+      "source": "indeed",
+      "score": 68,
+      "level": "",
+      "modality": "",
+      "missing": [],
+      "added": "2026-12-16"
+    },
+    {
       "title": "Full Stack en Java",
       "url": "https://lynxview.es/full-stack-java",
       "company": "Lynx View",
@@ -265,25 +303,6 @@
       "added": "2026-12-16"
     },
     {
-      "title": "DESARROLLADORES JAVA",
-      "url": "http://www.agmsoft.biz/empleo.html",
-      "company": "AGMSOFT Consulting",
-      "location": "Avenida Madariaga 1, Bilbao, Spain (Bizkaia)",
-      "tags": [
-        "java",
-        "javascript",
-        "sql",
-        "pl/sql",
-        "oracle"
-      ],
-      "source": "indeed",
-      "score": 68,
-      "level": "",
-      "modality": "",
-      "missing": [],
-      "added": "2026-12-16"
-    },
-    {
       "title": "Full Stack(Java/Angular)",
       "url": "https://www.tecnoempleo.com/full-stack-java-angular-second-window/springboot/rf-a9e2182a624843761947",
       "company": "Second Window",
@@ -300,30 +319,6 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-16"
-    },
-    {
-      "title": "Desarrollador/a Backend Java Junior (A Coruña)",
-      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-backend-java-junior-a-coru%C3%B1a-at-knowmad-mood-4504082337",
-      "company": "knowmad mood",
-      "location": "A Coruña, Galicia, Spain",
-      "tags": [
-        "java",
-        "spring boot",
-        "spring",
-        "sql",
-        "docker"
-      ],
-      "source": "linkedin",
-      "score": 65,
-      "level": "junior",
-      "modality": "remoto",
-      "missing": [
-        "Azure",
-        "Kubernetes",
-        "Kafka/RabbitMQ",
-        "DevOps/CI"
-      ],
-      "added": "2026-12-28"
     },
     {
       "title": "Desarrolladores de Java y Angular (con flexibilidad de teletrabajo )",
@@ -343,6 +338,25 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-16"
+    },
+    {
+      "title": "Desarrollador/a Junior Calypso",
+      "url": "https://es.linkedin.com/jobs/view/desarrollador-a-junior-calypso-at-jv-code-lab-4505728791",
+      "company": "JV CODE LAB",
+      "location": "Andalusia, Spain",
+      "tags": [
+        "java",
+        "sql",
+        "junior",
+        "desarrollador",
+        "remoto"
+      ],
+      "source": "linkedin",
+      "score": 61,
+      "level": "junior",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2027-01-02"
     },
     {
       "title": "Desarrollador/a SAP ABAP Junior | S/4HANA · CFM/TRM · CDS y OData 100% REMOTO",
@@ -652,25 +666,6 @@
       "added": "2026-12-23"
     },
     {
-      "title": "Desarrollador Técnico – Fircosoft (Fraude y FinCrime) ( Remoto) 02CC",
-      "url": "https://es.linkedin.com/jobs/view/desarrollador-t%C3%A9cnico-%E2%80%93-fircosoft-fraude-y-fincrime-remoto-02cc-at-abalia-4503599483",
-      "company": "Abalia",
-      "location": "Spain",
-      "tags": [
-        "java",
-        "sql",
-        "pl/sql",
-        "oracle",
-        "desarrollador"
-      ],
-      "source": "linkedin",
-      "score": 48,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-24"
-    },
-    {
       "title": "Java and Angular Developer, Far-site – European Commission (JUST H.4)",
       "url": "https://careers.twtspain.com/jobs/8835191-java-and-angular-developer-far-site-european-commission-just-h-4",
       "company": "The Whiteam",
@@ -761,44 +756,6 @@
       "modality": "remoto",
       "missing": [
         "COBOL"
-      ],
-      "added": "2026-12-24"
-    },
-    {
-      "title": "Programador/a Junior COBOL AS/400 – Teletrabajo",
-      "url": "https://es.linkedin.com/jobs/view/programador-a-junior-cobol-as-400-%E2%80%93-teletrabajo-at-krell-4505928042",
-      "company": "Krell",
-      "location": "Spain",
-      "tags": [
-        "junior",
-        "programador",
-        "remoto",
-        "teletrabajo"
-      ],
-      "source": "linkedin",
-      "score": 45,
-      "level": "junior",
-      "modality": "remoto",
-      "missing": [
-        "COBOL"
-      ],
-      "added": "2026-12-24"
-    },
-    {
-      "title": "Design Engineer - EU",
-      "url": "https://es.linkedin.com/jobs/view/design-engineer-eu-at-ashby-4427223398",
-      "company": "Ashby",
-      "location": "Spain",
-      "tags": [
-        "junior",
-        "frontend"
-      ],
-      "source": "linkedin",
-      "score": 45,
-      "level": "junior",
-      "modality": "remoto",
-      "missing": [
-        "Big Data"
       ],
       "added": "2026-12-24"
     },
@@ -920,24 +877,6 @@
       "added": "2026-12-30"
     },
     {
-      "title": "Full-Stack Engineer",
-      "url": "https://jobicy.com/jobs/171520-full-stack-engineer-14",
-      "company": "saas.group",
-      "location": "Europe",
-      "tags": [
-        "java",
-        "full-stack",
-        "developer",
-        "backend"
-      ],
-      "source": "jobicy",
-      "score": 41,
-      "level": "",
-      "modality": "remoto",
-      "missing": [],
-      "added": "2026-12-26"
-    },
-    {
       "title": "Full stack .NET Core & Angular",
       "url": "https://es.linkedin.com/jobs/view/full-stack-net-core-angular-at-claire-joster-4504216267",
       "company": "Claire Joster",
@@ -976,6 +915,58 @@
       "modality": "remoto",
       "missing": [],
       "added": "2026-12-22"
+    },
+    {
+      "title": "Desarrollador Backend Java",
+      "url": "https://www.iapsolutions.com/oferta/desarrollador-backend-java",
+      "company": "IAP Solutions",
+      "location": "Madrid, Spain",
+      "tags": [
+        "java",
+        "desarrollador",
+        "remoto",
+        "backend"
+      ],
+      "source": "indeed",
+      "score": 38,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-27"
+    },
+    {
+      "title": "Desarrollador/a Java – ASO / APX",
+      "url": "https://empleo.fistrek.es/jobs/7917511-desarrollador-a-java-aso-apx",
+      "company": "Fistrek",
+      "location": "Madrid,Spain, Madrid, Spain",
+      "tags": [
+        "java",
+        "desarrollador",
+        "remoto",
+        "backend"
+      ],
+      "source": "indeed",
+      "score": 38,
+      "level": "",
+      "modality": "remoto",
+      "missing": [],
+      "added": "2026-12-27"
+    },
+    {
+      "title": "Desarrollador/a Java | Entorno Industrial",
+      "url": "https://www.infojobs.net/onati/desarrollador-java-entorno-industrial/of-i9d70a58ecf46f69befa0198f09364e",
+      "company": "BETWEEN Group",
+      "location": "Oñati (Guipúzcoa/Gipuzkoa)",
+      "tags": [
+        "java",
+        "desarrollador"
+      ],
+      "source": "infojobs",
+      "score": 37,
+      "level": "",
+      "modality": "",
+      "missing": [],
+      "added": "2026-12-16"
     }
   ]
 }
